@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-LMNArnRx4bCz86n8tDq0ztBo1Oq3an7VsS1n/3kJcvs=' 'sha256-AtW5Plu9gN3TzUxFV8l52VZYfIgE3/ZR7aCfTIlkICs=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-UW+mUQglslY2z1qR+lpIY7aRwqOpMA5i79uNWyl+6JM=' 'sha256-3DmT7g1t13Q6r1mPylkH4v8xHOzFwDch0Guszdv7BLU=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-MuHkMChCSwpUqld211v9k9Y25962YnGUmlXQJs2PUIE=' 'sha256-ogatBsqAy0SP4VxUUk5BF6r2HGVrR7NVk2oTE0PjC/I=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-M8rEEZlewgvqi5KP9kWouOgtuyBOKiLT6cTy+yVHmlc='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-LMNArnRx4bCz86n8tDq0ztBo1Oq3an7VsS1n/3kJcvs=' 'sha256-+sfNPlJr+d3nvqeq/55NM4R8O18m7wtqUGZtTsDKiTo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-UW+mUQglslY2z1qR+lpIY7aRwqOpMA5i79uNWyl+6JM=' 'sha256-3DmT7g1t13Q6r1mPylkH4v8xHOzFwDch0Guszdv7BLU=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-MuHkMChCSwpUqld211v9k9Y25962YnGUmlXQJs2PUIE=' 'sha256-ogatBsqAy0SP4VxUUk5BF6r2HGVrR7NVk2oTE0PjC/I=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-seMJTY/dSqAI61C+9uqYVJF5fe851NyPoL08/vDqll0='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -238,8 +238,14 @@ html { scroll-padding-bottom: 3rem; }
 .omades { max-height: calc(100vh - 10.2rem); }
 .xarti { height: calc(100vh - 13.4rem); }
 .eisagogi > .xarti, .eisagogi > .forma { max-height: calc(100vh - 15.2rem); }
-.adikimata { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1.1rem; margin-bottom: 1.6rem; align-items: start; }
-.adikima ol { margin: .6rem 0 0; padding-left: 1.4rem; }
+.epilogi { max-width: 560px; margin-bottom: 1.6rem; }
+.epilogi-pedio { position: relative; }
+.epilogi-pedio input[type=text] { min-height: 52px; font-size: 1.15rem; padding: .6rem 3.2rem .6rem .9rem; }
+.epilogi-pedio > .apla { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; padding: 0; font-size: 1.3rem; }
+.epilogi ul { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: .3rem; list-style: none; max-height: 60vh; overflow: auto; background: var(--karta); border: 1px solid var(--pedio-grammi); border-radius: 7px; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
+.epilogi li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; padding: .7rem .7rem; border-radius: 5px; cursor: pointer; font-size: 1.05rem; }
+.epilogi li span { color: var(--sigano); font-size: .9rem; }
+.epilogi li:hover, .epilogi li[aria-selected=true] { background: var(--apalo); }
 .arxiki > h2 { margin: 1.6rem 0 .7rem; }
 .egla { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .3rem; max-width: 1500px; margin: 0 auto 1rem; }
 .egla .apla { white-space: normal; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
@@ -1491,6 +1497,7 @@ window.KATALOGOS = {
  "periptoseis": [
   {
    "adikima": "Κλοπή",
+   "lexeis": "372 αφαίρεση κλέφτης",
    "arthro": "372",
    "onoma": "Κλοπή",
    "gen": "κλοπής",
@@ -1682,6 +1689,7 @@ window.KATALOGOS = {
   },
   {
    "adikima": "Ρευματοκλοπή",
+   "lexeis": "372 κλοπή ρεύμα ρεύματος ηλεκτρικής ενέργειας ηλεκτρικό ΔΕΔΔΗΕ ΔΕΗ",
    "arthro": "372",
    "onoma": "Κλοπή Ηλεκτρικής Ενέργειας",
    "gen": "κλοπής ηλεκτρικής ενέργειας",
@@ -1852,6 +1860,7 @@ window.KATALOGOS = {
   },
   {
    "adikima": "Απάτη",
+   "lexeis": "386 εξαπάτηση τηλεφωνική διαδικτυακή",
    "arthro": "386",
    "onoma": "Απάτη",
    "gen": "απάτης",
@@ -2056,6 +2065,7 @@ window.KATALOGOS = {
   },
   {
    "adikima": "Ληστεία",
+   "lexeis": "380 ληστής",
    "arthro": "380",
    "onoma": "Ληστεία",
    "gen": "ληστείας",
@@ -3981,6 +3991,36 @@ window.D = {};
   const COLS = [["title", "Υπόθεση"], ["category", "Κατηγορία"], ["number", "Αριθμός"], ["date", "Συμβάν"], ["first", "Πρώτο πρόσωπο"], ["gaps", "Εκκρεμότητες"], ["modified", "Τελευταία αλλαγή"]];
   const compare = D.collate;
 
+  /** Ένα πεδίο για το αδίκημα: με κλικ ανοίγει όλη η λίστα, με γράψιμο μένουν όσα ταιριάζουν. Ψάχνει και σε συγγενικές λέξεις και άρθρα (lexeis). */
+  function crimeBox(cats) {
+    let L = [], at = -1;
+    const all = cats.map((name) => { const r = D.rule({ category: name }), n = D.norm(name); return { name, n, words: n.split(/\s+/).concat(D.norm((r && r.lexeis) || "").split(/\s+/)), arthro: r && r.arthro }; });
+    const list = h("ul", { id: "adlista", role: "listbox", "aria-label": "Αδικήματα", hidden: true }), none = h("p", { class: "simeiosi", role: "status" });
+    const mark = () => {
+      [...list.children].forEach((e, i) => e.setAttribute("aria-selected", i === at ? "true" : "false"));
+      if (at >= 0) { box.setAttribute("aria-activedescendant", "ad" + at); list.children[at].scrollIntoView({ block: "nearest" }); } else box.removeAttribute("aria-activedescendant");
+    };
+    const close = () => { list.hidden = true; at = -1; box.setAttribute("aria-expanded", "false"); box.removeAttribute("aria-activedescendant"); };
+    const pick = (x) => { close(); box.value = ""; none.textContent = ""; newCase(x.name); };
+    function open() {
+      const q = D.norm(box.value).split(/\s+/).filter(Boolean), first = (x) => (q.length && x.n.startsWith(q[0]) ? 0 : 1);
+      L = all.filter((x) => q.every((w) => x.n.includes(w) || x.words.some((y) => y.startsWith(w)))).sort((x, y) => first(x) - first(y));
+      list.replaceChildren(...L.map((x, i) => h("li", { id: "ad" + i, role: "option", "aria-selected": "false", onmousedown: (e) => e.preventDefault(), onclick: () => pick(x) }, x.name, x.arthro && h("span", {}, "άρθρο " + x.arthro + " Π.Κ."))));
+      none.textContent = L.length ? "" : "Δεν υπάρχει ακόμα τέτοιο αδίκημα. Υπάρχουν: " + cats.join(", ") + ".";
+      list.hidden = !L.length; box.setAttribute("aria-expanded", L.length ? "true" : "false");
+      at = q.length && L.length ? 0 : -1; mark();
+    }
+    const box = h("input", { id: "adikima", type: "text", role: "combobox", autocomplete: "off", spellcheck: "false", "aria-labelledby": "adtitlos", "aria-controls": "adlista", "aria-autocomplete": "list", "aria-expanded": "false",
+      placeholder: "Γράψε ή διάλεξε, π.χ. κλοπή", onclick: open, oninput: open, onblur: close, onkeydown: (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault(); if (list.hidden) open(); if (list.hidden) return;
+          const d = e.key === "ArrowDown" ? 1 : -1; at = at < 0 ? (d > 0 ? 0 : L.length - 1) : (at + d + L.length) % L.length; mark();
+        } else if (e.key === "Enter") { e.preventDefault(); if (!list.hidden && at >= 0) pick(L[at]); else open(); } else if (e.key === "Escape") close();
+      } });
+    return h("div", { class: "epilogi" }, h("div", { class: "epilogi-pedio" }, box,
+      h("button", { type: "button", class: "apla", tabindex: "-1", "aria-label": "Όλα τα αδικήματα", onmousedown: (e) => e.preventDefault(), onclick: () => { const was = list.hidden; box.focus(); if (was) { box.value = ""; open(); } else close(); } }, "▾"), list), none);
+  }
+
   function homeView() {
     const years = [...new Set(S.list.map((x) => x.year))].sort().reverse(), cats = [...new Set(S.list.map((x) => x.category))].sort(compare);
     if (!years.includes(V.year)) V.year = "";
@@ -4008,14 +4048,7 @@ window.D = {};
       count.textContent = on ? L.length + " από " + S.list.length + " υποθέσεις" : S.list.length === 1 ? "1 υπόθεση" : S.list.length + " υποθέσεις";
       clean.hidden = !on;
     }
-    const card = (cat) => {
-      const x = { category: cat, apantiseis: {} }, q = D.rule(x), L = D.templates.filter((t) => t.category === cat && (!q || q.eggrafa.some((e) => e.id === t.id && D.needed(x, e))));
-      return h("section", { class: "karta adikima" }, h("h2", {}, cat), q && h("p", { class: "simeiosi" }, "Με άγνωστο δράστη. Αλλάζει με τις απαντήσεις σου:"),
-        h("ol", {}, L.map((t) => h("li", {}, t.title))),
-        h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn kyrio", "aria-label": "Νέα υπόθεση: " + cat, onclick: () => newCase(cat) }, "Νέα υπόθεση")));
-    };
-    const cats2 = D.categories();
-    const choose = cats2.length > 0 && h("div", { class: "adikimata" }, cats2.map(card));
+    const cats2 = D.categories(), choose = cats2.length > 0 && crimeBox(cats2);
     const empty = !cats2.length && h("section", { class: "karta keni" }, h("h2", {}, "Τα έγγραφα δεν φόρτωσαν"), h("p", {}, "Τα έγγραφα βρίσκονται ήδη μέσα στη σελίδα. Άνοιξέ την ξανά με πρόσφατο Microsoft Edge ή Chrome."),
       ADMIN && h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn kyrio", onclick: () => goView("protypa") }, "Εισαγωγή πρωτοτύπων"), tplButton()));
     const folder = !S.root && S.can && h("section", { class: "karta xekinima" }, h("h2", {}, "Φάκελος υποθέσεων, προαιρετικά"),
@@ -4024,7 +4057,7 @@ window.D = {};
 
     const table = S.list.length ? [
       h("div", { class: "filtra" },
-        h("label", { class: "filtro anaz" }, "Αναζήτηση", h("input", { id: "anaz", type: "search", autocomplete: "off", value: V.q, placeholder: "Όνομα, αριθμός, τόπος, τίτλος", oninput: (e) => { V.q = e.target.value; rows(); } })),
+        h("label", { class: "filtro anaz" }, "Αναζήτηση στις υποθέσεις", h("input", { id: "anaz", type: "search", autocomplete: "off", value: V.q, placeholder: "Όνομα, αριθμός, τόπος, τίτλος", oninput: (e) => { V.q = e.target.value; rows(); } })),
         sel("Έτος", "year", [["", "Όλα"]].concat(years.map((y) => [y, y]))), sel("Κατηγορία", "cat", [["", "Όλες"]].concat(cats.map((y) => [y, y]))), sel("Πληρότητα", "gaps", [["", "Όλες"], ["nai", "Με εκκρεμότητες"], ["oxi", "Πλήρεις"]]), clean),
       count, h("div", { class: "pinakas" }, h("table", { onkeydown: (e) => {
         if (e.key !== "ArrowDown" && e.key !== "ArrowUp" || !e.target.classList.contains("titlos")) return;
@@ -4032,7 +4065,7 @@ window.D = {};
         e.preventDefault(); if (n) n.focus();
       } }, h("thead", {}, heads), body))]
       : S.root && h("p", { class: "simeiosi" }, "Ο φάκελος δεν έχει ακόμα υποθέσεις.");
-    const E = h("div", { class: "arxiki" }, h("div", { class: "titlobar" }, h("h1", {}, cats2.length ? "Διάλεξε αδίκημα" : "Δικογραφίες"),
+    const E = h("div", { class: "arxiki" }, h("div", { class: "titlobar" }, h("h1", { id: "adtitlos" }, cats2.length ? "Διάλεξε αδίκημα" : "Δικογραφίες"),
       S.root && h("button", { type: "button", class: "btn", onclick: () => trying(async () => { await S.scan(); render(); toast("Η λίστα διαβάστηκε ξανά."); }) }, "Ανανέωση λίστας"),
       h("button", { type: "button", class: "btn", onclick: openFiles }, "Άνοιγμα υπόθεσης από αρχείο")), choose, empty, (S.root || S.list.length > 0) && h("h2", {}, "Υποθέσεις"), table, folder);
     if (S.list.length) rows();
@@ -4313,7 +4346,7 @@ window.D = {};
     const run = (f) => { e.preventDefault(); if (!e.repeat) f(); };
     if (ctrl && e.code === "KeyS") return run(() => V.view === "case" && save());
     if (ctrl && e.code === "KeyP") return run(() => toast("Η εκτύπωση γίνεται από το Word: βγάλε πρώτα το έγγραφο και άνοιξέ το εκεί."));
-    if (alt && e.code === "KeyN") return run(async () => { if (V.view !== "home") await home(); const e = document.querySelector(".adikima .btn"); if (e) e.focus(); });
+    if (alt && e.code === "KeyN") return run(async () => { if (V.view !== "home") await home(); if ($("adikima")) $("adikima").focus(); });
     if (alt && e.code === "KeyA") return run(async () => { if (V.view !== "home") await home(); if ($("anaz")) $("anaz").focus(); });
     if (alt && V.view === "case" && /^Digit[1234]$/.test(e.code)) return run(() => go(null, SEIRA[+e.code[5] - 1]));
     if (V.view === "case" && e.key === "Enter" && !e.ctrlKey && !e.altKey && e.target.matches(".forma input[type=text]")) {

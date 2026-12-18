@@ -25,18 +25,18 @@ YP_KOINES = [
     dict(titlos="Έγγραφο για ιατρικό πιστοποιητικό", otan=["travmatismos"], logos="επειδή υπάρχει τραυματισμός. Δεν υπάρχει ακόμα πρωτότυπο στην εφαρμογή, ετοίμασέ το χωριστά"),
 ]
 ADIKIMATA = [
-    dict(adikima="Κλοπή", arthro="372", onoma="Κλοπή", gen="κλοπής", ait="κλοπή", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
+    dict(adikima="Κλοπή", lexeis="372 αφαίρεση κλέφτης", arthro="372", onoma="Κλοπή", gen="κλοπής", ait="κλοπή", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
         ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"), ("enorki", [], "πάντα, από τον παθόντα"),
         ("astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"), ("reyma_astynomikos", ["syllipsi"], "από τον αστυνομικό που συνέλαβε"), *SYLLIPSI,
         ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas_syllipsi", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
-    dict(adikima="Ρευματοκλοπή", arthro="372", onoma="Κλοπή Ηλεκτρικής Ενέργειας", gen="κλοπής ηλεκτρικής ενέργειας", ait="κλοπή ηλεκτρικής ενέργειας", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
+    dict(adikima="Ρευματοκλοπή", lexeis="372 κλοπή ρεύμα ρεύματος ηλεκτρικής ενέργειας ηλεκτρικό ΔΕΔΔΗΕ ΔΕΗ", arthro="372", onoma="Κλοπή Ηλεκτρικής Ενέργειας", gen="κλοπής ηλεκτρικής ενέργειας", ait="κλοπή ηλεκτρικής ενέργειας", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
         ("reyma_diavivastiko", ["syllipsi"], "πάντα"), ("diavivastiko_syllipsi", ["gnostos", "!syllipsi"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"),
         ("reyma_astynomikos", [], "πάντα, από τον αστυνομικό που διαπίστωσε την παράνομη σύνδεση"), *SYLLIPSI, ("reyma_vas", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
-    dict(adikima="Απάτη", arthro="386", onoma="Απάτη", gen="απάτης", ait="απάτη", erotiseis=KOINES + ["tilefono"], ypenthymiseis=YP_KOINES, eggrafa=[
+    dict(adikima="Απάτη", lexeis="386 εξαπάτηση τηλεφωνική διαδικτυακή", arthro="386", onoma="Απάτη", gen="απάτης", ait="απάτη", erotiseis=KOINES + ["tilefono"], ypenthymiseis=YP_KOINES, eggrafa=[
         ("apati_diavivastiko", [], "πάντα"), ("apati_minysi", [], "πάντα, από τον παθόντα"), ("enorki", None, "προαιρετικό, αν ο παθών καταθέσει και ως μάρτυρας"),
         ("apati_astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"), ("reyma_astynomikos", ["syllipsi"], "από τον αστυνομικό που συνέλαβε"), ("apati_parochos", ["tilefono"], "για τα στοιχεία του αριθμού"), *SYLLIPSI,
         ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas_syllipsi", ["syllipsi"], "πάντα"), ("apati_vas", ["!syllipsi"], "πάντα")]),
-    dict(adikima="Ληστεία", arthro="380", onoma="Ληστεία", gen="ληστείας", ait="ληστεία", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
+    dict(adikima="Ληστεία", lexeis="380 ληστής", arthro="380", onoma="Ληστεία", gen="ληστείας", ait="ληστεία", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
         ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("listeia_diavivastiko", ["!gnostos"], "πάντα"), ("listeia_enorki", [], "πάντα, από τον παθόντα"),
         ("listeia_astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"), ("reyma_astynomikos", ["syllipsi"], "από τον αστυνομικό που συνέλαβε"), *SYLLIPSI,
         ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas_syllipsi", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
