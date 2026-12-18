@@ -59,8 +59,15 @@ def prosopo(r, end, group):
     return out
 
 
+# Σταθερά της υπηρεσίας: μπαίνουν μόνα τους σε κάθε νέα υπόθεση. Για άλλη υπηρεσία αλλάζουν μόνο εδώ.
+PANTA = {
+    "service.name": "Α.Τ. Σικυωνίων", "service.department": "ΑΣΤΥΝ. ΤΜΗΜΑ ΣΙΚΥΩΝΙΩΝ", "service.directorate": "Δ/ΝΣΗ ΑΣΤΥΝ. ΚΟΡΙΝΘΙΑΣ",
+    "service.court_gen": "Κορίνθου", "service.court_city": "Κόρινθο", "place.report_city": "Κιάτο",
+}
+
 Y, S, X, T = "υπηρεσία", "συντάκτης", "χρόνος", "τόπος"
 PEDIA = [
+    f("service.name", "Ονομασία υπηρεσίας", Y), f("service.department", "Τμήμα / Γραφείο", Y), f("place.report_city", "Τόπος σύνταξης (πόλη / περιοχή)", T),
     f("service.full", "Πλήρης ονομασία υπηρεσίας", Y, exei=["service.name"]), f("service.directorate", "Διεύθυνση στην επικεφαλίδα (π.χ. Δ/ΝΣΗ ΑΣΤΥΝ. ΝΟΜΟΥ)", Y),
     f("service.directorate_short", "Διεύθυνση, σύντομα (π.χ. Δ.Α. ΝΟΜΟΥ)", Y, exei=["service.directorate"]), f("service.phone", "Τηλέφωνο υπηρεσίας", Y), f("service.email", "Email υπηρεσίας", Y),
     f("service.court_gen", "Πόλη Πρωτοδικείου στη γενική (π.χ. Αθηνών)", Y), f("service.court_city", "Πόλη Εισαγγελίας στην αιτιατική (π.χ. Αθήνα)", Y),
@@ -95,6 +102,10 @@ PEDIA = [
     f("case.ti_diavivastiko", "Τι έγινε, στο διαβιβαστικό", "δικογραφία", exei=["case.dioti"]), f("case.ti_vas", "Τι έγινε, στο σήμα ΒΑΣ", "δικογραφία", exei=["case.dioti"]),
     f("case.ti_syllipsi", "Λόγος σύλληψης", "δικογραφία", exei=["case.dioti"]), f("case.ti_apologia", "Πράξη που αποδίδεται", "δικογραφία", exei=["case.dioti"]),
 ]
+
+for _x in PEDIA:
+    if _x["id"] in PANTA:
+        _x.update(apo=["*"], panta=PANTA[_x["id"]])
 
 
 def periptoseis():

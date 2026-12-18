@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-CRkF3ZI/O/rPWICsJb3CEEWmjI05U2/asfc6qc556HY=' 'sha256-AjmPg3TgO5qryXhVrr18dvaaqld9mOYqAok5nNhUbzM=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-71TimIxLGGbpr3CVN05/LRR0W9hu57H0kj/GKKzfDkA=' 'sha256-jb4ABORCBejjvn3ZXNI0sYWoV2ICt2sqkeEqeAARtqk=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-DWFH4OCMGo/PrLe9tKUB6Ix1+3Y2yeIA5eilQVRxaQE=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-0PMrrTOhu98VK9RhFQWyqCNE257SiltdpfWB2qt7q8w='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-CRkF3ZI/O/rPWICsJb3CEEWmjI05U2/asfc6qc556HY=' 'sha256-7Htrj6Ac8ypl/hDd9oJYsTBhOYqto6zbOhUv4R/5WqM=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-71TimIxLGGbpr3CVN05/LRR0W9hu57H0kj/GKKzfDkA=' 'sha256-jb4ABORCBejjvn3ZXNI0sYWoV2ICt2sqkeEqeAARtqk=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-xEXoJ+mloKr7fF6PXehD1xcVuN0imQAF8Ixj90R5yvE=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-NcIr9blbnTEs/CBXs7bmnnbcfLHANR2DVnAXJKwV7VQ='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -310,22 +310,6 @@ window.XRISI = [[0, "Κλοπή/diavivastiko_syllipsi", "Κλοπή"], [1, "Κλ
 window.KATALOGOS = {
  "pedia": [
   {
-   "id": "service.name",
-   "label": "Ονομασία υπηρεσίας",
-   "type": "text",
-   "group": "υπηρεσία",
-   "required": true,
-   "reuse": true
-  },
-  {
-   "id": "service.department",
-   "label": "Τμήμα / Γραφείο",
-   "type": "text",
-   "group": "υπηρεσία",
-   "required": false,
-   "reuse": true
-  },
-  {
    "id": "service.address",
    "label": "Διεύθυνση υπηρεσίας",
    "type": "text",
@@ -483,14 +467,6 @@ window.KATALOGOS = {
    "type": "time",
    "group": "χρόνος",
    "required": false,
-   "reuse": true
-  },
-  {
-   "id": "place.report_city",
-   "label": "Τόπος σύνταξης (πόλη / περιοχή)",
-   "type": "text",
-   "group": "τόπος",
-   "required": true,
    "reuse": true
   },
   {
@@ -830,6 +806,42 @@ window.KATALOGOS = {
    "reuse": true
   },
   {
+   "id": "service.name",
+   "label": "Ονομασία υπηρεσίας",
+   "type": "text",
+   "group": "υπηρεσία",
+   "required": false,
+   "reuse": true,
+   "apo": [
+    "*"
+   ],
+   "panta": "Α.Τ. Σικυωνίων"
+  },
+  {
+   "id": "service.department",
+   "label": "Τμήμα / Γραφείο",
+   "type": "text",
+   "group": "υπηρεσία",
+   "required": false,
+   "reuse": true,
+   "apo": [
+    "*"
+   ],
+   "panta": "ΑΣΤΥΝ. ΤΜΗΜΑ ΣΙΚΥΩΝΙΩΝ"
+  },
+  {
+   "id": "place.report_city",
+   "label": "Τόπος σύνταξης (πόλη / περιοχή)",
+   "type": "text",
+   "group": "τόπος",
+   "required": false,
+   "reuse": true,
+   "apo": [
+    "*"
+   ],
+   "panta": "Κιάτο"
+  },
+  {
    "id": "service.full",
    "label": "Πλήρης ονομασία υπηρεσίας",
    "type": "text",
@@ -846,7 +858,11 @@ window.KATALOGOS = {
    "type": "text",
    "group": "υπηρεσία",
    "required": false,
-   "reuse": true
+   "reuse": true,
+   "apo": [
+    "*"
+   ],
+   "panta": "Δ/ΝΣΗ ΑΣΤΥΝ. ΚΟΡΙΝΘΙΑΣ"
   },
   {
    "id": "service.directorate_short",
@@ -881,7 +897,11 @@ window.KATALOGOS = {
    "type": "text",
    "group": "υπηρεσία",
    "required": false,
-   "reuse": true
+   "reuse": true,
+   "apo": [
+    "*"
+   ],
+   "panta": "Κορίνθου"
   },
   {
    "id": "service.court_city",
@@ -889,7 +909,11 @@ window.KATALOGOS = {
    "type": "text",
    "group": "υπηρεσία",
    "required": false,
-   "reuse": true
+   "reuse": true,
+   "apo": [
+    "*"
+   ],
+   "panta": "Κόρινθο"
   },
   {
    "id": "service.commander",
@@ -3606,6 +3630,7 @@ window.D = {};
   }
   D.auto = function (c, doc, f, p) {
     const r = D.prefix(f.id), k = f.id.slice(r.length + 1), v = p ? p.values : c.values, g = (id) => { const x = D.val(c, doc, D.byId.get(id), null); return D.empty(x) ? "" : String(x).trim(); };
+    if (f.panta) return f.panta;                             // σταθερά της υπηρεσίας (PANTA στο kanones.py)
     if (f.fylo) return f.fylo[female(v, r) ? 1 : 0];
     if (k === "gender") return D.empty(v[r + ".first_name"]) ? "" : female(v, r) ? "Θ" : "Α";
     if (f.id === "witness.occupation") return "αστυνομικός";
@@ -4336,7 +4361,7 @@ window.D = {};
     let was = V.last;
     if (!was && S.list.length) { const x = S.list.slice().sort((a, b) => D.collate(b.modified || "", a.modified || ""))[0]; try { was = (await S.open(x)).c; } catch (e) { was = null; } }
     const from = was ? was.values : memory() || {};
-    for (const k in from) if (STABLE.test(k) && typeof from[k] === "string") c.values[k] = from[k];
+    for (const k in from) if (STABLE.test(k) && typeof from[k] === "string" && !(D.byId.get(k) || {}).panta) c.values[k] = from[k];
   }
   /** Ένα πρόσωπο για κάθε ρόλο που ζητούν τα έγγραφα. */
   function people(c) { for (const x of D.gaps(c)) if (x.key.startsWith("add|") && !c.roles[x.key.slice(4)].length) c.roles[x.key.slice(4)].push(D.newPerson()); spread(c); }
