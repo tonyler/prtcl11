@@ -70,10 +70,12 @@ PEDIA = [
     f("officer.gen", "Συντάκτης στη γενική", S, exei=["officer.rank", "officer.surname", "officer.first_name", "officer.gender"]), f("officer.emou", "Συντάκτης μετά το «ενώπιον»", S, exei=["officer.gen"]),
     f("officer.ait", "Συντάκτης στην αιτιατική", S, exei=["officer.rank", "officer.surname", "officer.first_name"]),
     f("officer2.gen", "Β' ανακριτικός υπάλληλος στη γενική", S, exei=["officer2.rank", "officer2.surname", "officer2.first_name", "officer2.gender"]),
-    f("time.doc_date", "Ημερομηνία του εγγράφου", X, "date", False, ["time.report_date"]), f("complaint.date", "Ημερομηνία καταγγελίας", X, "date"),
+    f("time.doc_date", "Ημερομηνία του εγγράφου", X, "date", False, ["time.report_date"]), f("complaint.date", "Ημερομηνία καταγγελίας", X, "date", exei=["time.report_date"]),
     f("place.report_in", "Τόπος σύνταξης στην αρχή της έκθεσης", T, exei=["place.report_city"]), f("place.incident_in", "Τόπος συμβάντος μέσα στο κείμενο", T, exei=["place.incident_area", "place.incident_address"]),
     f("arrest.date", "Ημερομηνία σύλληψης", "σύλληψη", "date"), f("arrest.time", "Ώρα σύλληψης", "σύλληψη", "time"), f("arrest.place_in", "Τόπος σύλληψης μέσα στο κείμενο", "σύλληψη", exei=["place.incident_in"]),
-    f("arrest.by", "Ποιος συνέλαβε (π.χ. τον Αρχιφύλακα ΕΠΩΝΥΜΟ Όνομα της Ο.Π.Κ.Ε.)", "σύλληψη"), f("arrest.unit", "Υπηρεσία που συνέλαβε, στη γενική (π.χ. της Ο.Π.Κ.Ε.)", "σύλληψη"),
+    f("arrest.by", "Ποιος συνέλαβε, μέσα στο κείμενο", "σύλληψη", exei=["witness.rank", "witness.surname", "witness.first_name", "arrest.unit"]),
+    f("arrest.who", "Ο αστυνομικός που συνέλαβε, στην ονομαστική", "σύλληψη", exei=["witness.rank", "witness.surname", "witness.first_name"]),
+    f("arrest.unit", "Υπηρεσία που συνέλαβε, στη γενική (π.χ. της Ο.Π.Κ.Ε.)", "σύλληψη", exei=["*"]),
     f("offence.article", "Άρθρο Π.Κ.", "αδίκημα", exei=["*"]), f("offence.name", "Αδίκημα", "αδίκημα", exei=["*"]), f("offence.gen", "Αδίκημα στη γενική", "αδίκημα", exei=["*"]), f("offence.acc", "Αδίκημα στην αιτιατική", "αδίκημα", exei=["*"]),
     f("case.against_gen", "Σε βάρος ποιου είναι η δικογραφία, στη γενική", "δικογραφία", exei=["*"]), f("case.against_gen_bare", "Κατά ποιων είναι η δικογραφία, στη γενική", "δικογραφία", exei=["*"]),
     f("case.result", "Αποτέλεσμα ερευνών για τον παθόντα (συνεχίζει το «που καταγγείλατε την …, …»)", "δικογραφία", "textarea", exei=["*"]),
@@ -83,6 +85,15 @@ PEDIA = [
     *prosopo("suspect", "κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης"), f("suspect.doy", "Δ.Ο.Υ. στη γενική (π.χ. Αθηνών) κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης"),
     f("suspect.doy_full", "Δ.Ο.Υ. μέσα στο κείμενο κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης", exei=["suspect.doy"]),
     *prosopo("witness", "μάρτυρα", "μάρτυρας"),
+    # Ο μάρτυρας των εντύπων είναι πάντα αστυνομικός: σε σύλληψη, ο ίδιος που συνέλαβε
+    f("witness.occupation", "Επάγγελμα μάρτυρα", "μάρτυρας", exei=["*"]),
+    f("suspect.marital", "Οικογενειακή κατάσταση (π.χ. άγαμος) κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης"), f("suspect.email", "Email κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης"),
+    f("suspect.loipa", "Οικογενειακή κατάσταση, Α.Φ.Μ., email και κινητό κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης", exei=["suspect.marital", "suspect.afm", "suspect.email", "suspect.phone"]),
+    # Η ιστορία γράφεται μία φορά και κάθε έντυπο την πιάνει από τη δική του αρχή
+    f("case.dioti", "Τι έκανε ο δράστης (ξεκίνα από το ρήμα, π.χ. αφαίρεσε από την οικία … ή κατελήφθη να …)", "δικογραφία", "textarea"),
+    f("case.egine", "Τι έγινε (π.χ. άγνωστος δράστης εισήλθε στην οικία … και αφαίρεσε …)", "δικογραφία", "textarea"),
+    f("case.ti_diavivastiko", "Τι έγινε, στο διαβιβαστικό", "δικογραφία", exei=["case.dioti"]), f("case.ti_vas", "Τι έγινε, στο σήμα ΒΑΣ", "δικογραφία", exei=["case.dioti"]),
+    f("case.ti_syllipsi", "Λόγος σύλληψης", "δικογραφία", exei=["case.dioti"]), f("case.ti_apologia", "Πράξη που αποδίδεται", "δικογραφία", exei=["case.dioti"]),
 ]
 
 
