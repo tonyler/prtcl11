@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="el" translate="no" spellcheck="false" writingsuggestions="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-6cB9//brMJQbT0At1gDMZYH8YBtmERGRtVnQ/rj6mms=' 'sha256-djXcHN0mDZMNt8pSxCQ2qm1TALJKEoSMjDXOHBzidJY=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-4rCCSr/FWSyt3D27tjywjtBa5h0AmElUzoy84RvRCE4=' 'sha256-3DmT7g1t13Q6r1mPylkH4v8xHOzFwDch0Guszdv7BLU=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-F3qD/4ry0GV8JpkRqA8B5Wn6X8R+ZVfQljcoLsYHfVk=' 'sha256-MuHkMChCSwpUqld211v9k9Y25962YnGUmlXQJs2PUIE=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-wRt8budeOO5NrUmlb23bW472Kw/J7KErGIrM82iUPi4='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="ekdosi" content="1.0">
+<title>Δικογραφίες</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --fonto: #f2f4f7; --karta: #fff; --grammi: #cfd6df; --keimeno: #17202e; --sigano: #4d5b70; --tonos: #1c4f8f; --tonos-pano: #153d70; --sta-tono: #fff;
+  --apalo: #e6eef8; --kako: #ad2019; --prosoxi: #7a4b00; --prosoxi-fonto: #fff1d6; --kalo: #17613a; --kalo-fonto: #e0f3e8; --pedio: #fff; --pedio-grammi: #8592a5; --skia: 0 1px 2px rgba(20, 32, 50, .08);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fonto: #11161d; --karta: #1a212b; --grammi: #333e4d; --keimeno: #e7ecf3; --sigano: #a9b5c6; --tonos: #8fbaf3; --tonos-pano: #b1cff8; --sta-tono: #0d1a2b;
+  --apalo: #22314a; --kako: #ff9d94; --prosoxi: #ffcf85; --prosoxi-fonto: #3a2c10; --kalo: #8bdcae; --kalo-fonto: #16351f; --pedio: #121820; --pedio-grammi: #6c7a8e; --skia: none;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 8.5rem; }
+body { margin: 0; background: var(--fonto); color: var(--keimeno); font: 15px/1.45 "Segoe UI", "Noto Sans", "Liberation Sans", Arial, sans-serif; }
+h1, h2, h3, p, ul, ol, dl { margin: 0; }
+h1 { font-size: 1.6rem; font-weight: 600; }
+h2 { font-size: 1.12rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--tonos); outline-offset: 1px; }
+main:focus { outline: none; }
+.kryfo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: -999px; top: 0; z-index: 9; background: var(--karta); padding: .6rem 1rem; }
+.skip:focus { left: 0; }
+
+#kefalida { display: flex; align-items: center; gap: .35rem; padding: .35rem 1.25rem; background: var(--karta); border-bottom: 1px solid var(--grammi); }
+.marka { border: 0; background: none; font-size: 1.1rem; font-weight: 700; color: var(--tonos); padding: .35rem 0; margin-right: 1rem; }
+.fakelos { flex: 1; min-width: 0; display: flex; align-items: center; gap: .25rem; color: var(--sigano); }
+.ftext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ftext strong { color: var(--keimeno); font-weight: 600; }
+main { padding: 1.1rem 1.25rem 3rem; }
+.arxiki { max-width: 1500px; margin: 0 auto; }
+
+.btn { border: 1px solid var(--pedio-grammi); background: var(--karta); border-radius: 5px; padding: .42rem .95rem; min-height: 36px; white-space: nowrap; }
+.btn:hover { border-color: var(--tonos); background: var(--apalo); }
+.btn.kyrio { background: var(--tonos); border-color: var(--tonos); color: var(--sta-tono); font-weight: 600; }
+.btn.kyrio:hover { background: var(--tonos-pano); border-color: var(--tonos-pano); }
+.btn.kindynos { color: var(--kako); border-color: var(--kako); }
+.apla { border: 0; background: none; color: var(--tonos); padding: .35rem .6rem; border-radius: 5px; white-space: nowrap; }
+.apla:hover { background: var(--apalo); }
+.koumpia { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.titlobar { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+.titlobar h1 { flex: 1; }
+
+.karta { background: var(--karta); border: 1px solid var(--grammi); border-radius: 7px; padding: 1rem 1.15rem 1.15rem; box-shadow: var(--skia); }
+.xekinima { max-width: 760px; margin-bottom: 1.2rem; }
+.xekinima p, .keni p { margin-top: .5rem; }
+.xekinima ul { margin: .6rem 0 0; padding-left: 1.2rem; color: var(--sigano); }
+.xekinima li + li { margin-top: .25rem; }
+.keni h2 + p { max-width: 62ch; }
+.keni p + h2 { margin-top: 1.4rem; }
+.arxiki > .keni { max-width: 760px; }
+.simeiosi { color: var(--sigano); margin-top: .7rem; overflow-wrap: anywhere; }
+
+.filtra { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.filtro { display: grid; gap: .2rem; color: var(--sigano); font-size: .9rem; }
+.filtro.anaz { flex: 1 1 260px; max-width: 460px; }
+input:not([type=checkbox]):not([type=file]), select, textarea { width: 100%; min-height: 36px; padding: .38rem .6rem; background: var(--pedio); color: var(--keimeno); border: 1px solid var(--pedio-grammi); border-radius: 5px; font-size: 15px; }
+select { max-width: 330px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--tonos); outline-offset: 0; border-color: var(--tonos); }
+::placeholder { color: var(--sigano); opacity: .8; }
+.plithos { color: var(--sigano); margin: .9rem 0 .4rem; }
+.pinakas { overflow-x: auto; background: var(--karta); border: 1px solid var(--grammi); border-radius: 7px; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; background: var(--fonto); border-bottom: 1px solid var(--grammi); }
+th button { border: 0; background: none; font-weight: 600; padding: .55rem .8rem; width: 100%; text-align: left; white-space: nowrap; color: var(--sigano); }
+th button:hover, th[aria-sort] button { color: var(--keimeno); }
+td { padding: .5rem .8rem; border-bottom: 1px solid var(--grammi); overflow-wrap: anywhere; min-width: 6.5rem; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:not(.adeio) { cursor: pointer; }
+tbody tr:not(.adeio):hover { background: var(--apalo); }
+.adeio td { padding: 1.6rem .8rem; color: var(--sigano); }
+.titlos { border: 0; background: none; padding: .1rem 0; font-weight: 600; text-align: left; color: var(--tonos); }
+.sima { display: inline-block; border-radius: 4px; padding: .12rem .5rem; font-size: .88rem; white-space: nowrap; }
+.sima.prosoxi { background: var(--prosoxi-fonto); color: var(--prosoxi); }
+.sima.kalo { background: var(--kalo-fonto); color: var(--kalo); white-space: normal; }
+
+.ybar { display: flex; align-items: center; gap: .7rem; }
+.ttitlos { flex: 1 1 200px; min-width: 120px; font-size: 1.15rem !important; font-weight: 600; border-color: transparent !important; background: transparent !important; text-overflow: ellipsis; }
+.ttitlos:hover, .ttitlos:focus { border-color: var(--pedio-grammi) !important; background: var(--pedio) !important; }
+.ypothesi > .ybar, .kartelaki { position: sticky; z-index: 4; background: var(--fonto); margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+.ypothesi > .ybar { top: 0; padding-top: .6rem; padding-bottom: .4rem; margin-top: -1.1rem; }
+.kartelaki { top: 3.35rem; display: flex; gap: .25rem; border-bottom: 1px solid var(--grammi); }
+.kartelaki button { border: 0; border-bottom: 3px solid transparent; background: none; padding: .5rem .9rem; color: var(--sigano); font-weight: 600; white-space: nowrap; }
+.kartelaki button:hover { color: var(--keimeno); }
+.kartelaki [aria-selected=true] { color: var(--tonos); border-bottom-color: var(--tonos); }
+#panel { padding-top: 1rem; }
+.metritis { display: inline-block; min-width: 1.5em; margin-left: .45rem; padding: 0 .4em; border-radius: 1em; text-align: center; font-size: .82rem; font-weight: 600; background: var(--prosoxi-fonto); color: var(--prosoxi); }
+.metritis.ok { background: none; color: var(--kalo); }
+.metritis.oudetero { background: none; color: inherit; font-weight: 400; }
+
+.dyo { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 1.1rem; max-width: 1500px; margin: 0 auto; align-items: start; }
+.tria { display: grid; grid-template-columns: 215px minmax(330px, 1fr) minmax(400px, 1.15fr); gap: 1.1rem; max-width: 1860px; margin: 0 auto; align-items: start; }
+.dyoisa { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.1rem; max-width: 1300px; margin: 0 auto; align-items: start; }
+.omades { position: sticky; top: 7.4rem; display: grid; gap: .15rem; max-height: calc(100vh - 8rem); overflow-y: auto; padding: 3px; }
+.omades button { display: flex; justify-content: space-between; align-items: center; border: 0; border-radius: 5px; background: none; padding: .45rem .6rem; text-align: left; line-height: 1.3; overflow-wrap: anywhere; }
+.omades button:hover { background: var(--apalo); }
+.omades [aria-current] { background: var(--apalo); color: var(--tonos); font-weight: 600; }
+.omades .ektos > span:first-child { text-decoration: line-through; color: var(--sigano); }
+.omades .filtro { margin: .6rem .3rem 0; }
+.mikro { margin: .9rem .6rem .1rem; font-size: .85rem; color: var(--sigano); }
+
+.forma { display: grid; gap: 1rem; min-width: 0; }
+.plegma { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: .4rem 1rem; margin-top: .75rem; align-items: start; }
+/* Ετικέτα, πεδίο και μήνυμα ευθυγραμμίζονται σε όλη τη γραμμή, ακόμα κι αν μια ετικέτα πιάνει δύο σειρές */
+.plegma > .pedio { grid-row: span 3; grid-template-rows: subgrid; row-gap: .2rem; }
+.plegma > .pedio > label { align-self: end; }
+.pedio { display: grid; gap: .2rem; align-content: start; }
+.pedio label, label.pedio > span:first-child { font-size: .9rem; color: var(--sigano); }
+.plegma .t-textarea, .megalo { grid-column: 1 / -1; }
+.megalo { margin-top: .9rem; }
+textarea { resize: vertical; line-height: 1.5; field-sizing: content; min-height: 4.2em; max-height: 60vh; }
+.megalo textarea { min-height: 14em; }
+.mesa { display: flex; align-items: center; gap: .25rem; }
+.grigora { font-size: .88rem; padding: .35rem .45rem; }
+.ypo, .lathos { color: var(--kako); }
+.lathos { font-size: .86rem; }
+.lathos:empty { display: none; }
+[aria-invalid=true] { border-color: var(--kako) !important; }
+.edo { animation: edo 1.6s ease-out; }
+@keyframes edo { 0%, 60% { box-shadow: 0 0 0 5px var(--prosoxi-fonto), 0 0 0 7px var(--prosoxi); } }
+@media (prefers-reduced-motion: reduce) { .edo { animation: none; } }
+.prosopo { margin-top: .9rem; padding: .1rem 0 0 1rem; border-left: 3px solid var(--grammi); }
+.prosopo:focus-within { border-left-color: var(--tonos); }
+.pkef { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.pkef h3 { overflow-wrap: anywhere; }
+.prosthiki { margin-top: 1rem; }
+fieldset { border: 1px solid var(--grammi); border-radius: 5px; margin: .9rem 0 0; padding: .4rem .8rem .6rem; }
+legend { color: var(--sigano); font-size: .9rem; padding: 0 .3rem; }
+.tik { display: flex; align-items: center; gap: .55rem; padding: .25rem 0; }
+.tik input { width: 18px; height: 18px; accent-color: var(--tonos); flex: none; }
+
+.pside { position: sticky; top: 7.4rem; min-width: 0; }
+.pbar { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.pbar h2 { flex: 1; }
+.xarti { height: calc(100vh - 11.2rem); min-height: 260px; overflow: auto; border-radius: 4px; scrollbar-gutter: stable; }
+.monostena { display: none; justify-self: start; }
+.selida { padding: 1.4rem 1.6rem 2rem; background: var(--karta); border: 1px solid var(--grammi); line-height: 1.6; overflow-wrap: anywhere; }
+.selida p { white-space: pre-wrap; min-height: 1.6em; tab-size: 4; }
+.selida .meros { margin: 1.2rem 0 .5rem; border-bottom: 1px solid var(--grammi); color: var(--sigano); font-size: .85rem; font-weight: 600; user-select: none; }
+.selida .meros:first-child { margin-top: 0; }
+.grammi { display: flex; border: 1px solid var(--grammi); } .grammi + .grammi { border-top: 0; }
+.grammi > div { flex: 1 1 0; min-width: 0; padding: .2rem .5rem; } .grammi > div + div { border-left: 1px solid var(--grammi); }
+.plaisio { border-left: 3px solid var(--pedio-grammi); padding-left: .6rem; }
+.eikona { font-size: 0; } .eikona::after { content: "[σχέδιο]"; font-size: .85rem; color: var(--sigano); }
+mark { background: var(--prosoxi-fonto); color: var(--prosoxi); border-radius: 3px; }
+.timi, .thesi, mark.simeio { background: var(--apalo); color: var(--tonos); border-radius: 3px; cursor: pointer; box-decoration-break: clone; }
+.thesi { cursor: default; border: 1px solid var(--tonos); padding: 0 .3rem; font-size: .88rem; white-space: normal; }
+.timi:hover, mark.simeio:hover { outline: 2px solid var(--tonos); }
+mark.simeio { border-bottom: 2px solid var(--tonos); padding: 1px 0; }
+mark.simeio[data-l]::after { content: " " attr(data-l); font-size: .78rem; font-weight: 600; background: var(--tonos); color: var(--sta-tono); border-radius: 3px; padding: 0 .35rem; margin-left: .25rem; }
+mark.etoimo { font-size: 0; border: 0; } mark.etoimo[data-l]::after { font-size: .88rem; margin: 0; }
+mark.palio { background: var(--kako); color: var(--karta); font-weight: 600; }
+mark.onoma { background: none; color: inherit; border-bottom: 2px dotted var(--prosoxi); border-radius: 0; }
+.leipei { border: 1px dashed var(--prosoxi); border-radius: 3px; background: var(--prosoxi-fonto); color: var(--prosoxi); font-size: .88rem; font-weight: 600; padding: 0 6px; text-align: left; }
+.eisagogi { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 1.1rem; margin-top: .8rem; align-items: start; }
+.eisagogi > .xarti { height: auto; max-height: calc(100vh - 13rem); } .eisagogi > .forma { max-height: calc(100vh - 13rem); overflow-y: auto; padding: 3px; }
+.eisagogi h1.ttitlos, h1.ttitlos { overflow: hidden; white-space: nowrap; }
+.eisagogi .dsoma { margin: .7rem 0; } .eisagogi select { max-width: none; }
+.eisagogi form > .pedio { margin-top: .7rem; } .eisagogi .tik { margin-top: .8rem; align-items: start; }
+.epilogi { margin-top: .5rem; padding: .45rem .7rem; background: var(--apalo); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.thammena { max-height: 22rem; overflow-y: auto; }
+.ypomnima, .thammena, .eikones { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .45rem; overflow-wrap: anywhere; }
+.eikones img { max-width: 100%; max-height: 140px; background: #fff; border: 1px solid var(--grammi); }
+.karta.kindynos { border-color: var(--kako); } .karta.kindynos h2 { color: var(--kako); } .karta.kindynos p { margin-top: .4rem; }
+.protypa { margin-bottom: 1rem; max-width: 900px; } .keni ol, .eisagogi ol { margin: .6rem 0 0; padding-left: 1.3rem; } .keni li + li, .eisagogi ol li + li { margin-top: .35rem; }
+.poios { margin-top: .8rem; justify-items: start; }
+.proep .mikro { margin: -.3rem 0 .6rem; }
+.apotelesma { list-style: none; padding: 0; display: grid; gap: .4rem; } .apotelesma li { display: flex; justify-content: space-between; gap: 1rem; align-items: center; } .apotelesma .sima { white-space: nowrap; }
+.dsoma ul:not(.apotelesma) { padding-left: 1.3rem; max-height: 38vh; overflow-y: auto; }
+#kefalida [aria-current] { background: var(--apalo); font-weight: 600; }
+.evrimata { list-style: none; padding: 0; margin: .4rem 0 0; }
+#panel h3 { margin-top: 1rem; }
+.pkef h3 { margin-top: 0 !important; }
+.evrimata button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; border: 0; border-bottom: 1px solid var(--grammi); background: none; text-align: left; padding: .5rem .4rem; }
+.evrimata button:hover { background: var(--apalo); }
+.evrimata strong { font-weight: 600; min-width: 45%; } .evrimata span { color: var(--sigano); text-align: right; overflow-wrap: anywhere; }
+.dyoisa .karta > p { margin-top: .5rem; }
+.dyoisa ol { margin-top: .5rem; padding-left: 1.6rem; }
+
+dialog { border: 1px solid var(--grammi); border-radius: 9px; padding: 1.3rem 1.4rem; width: min(560px, calc(100vw - 2rem)); background: var(--karta); color: var(--keimeno); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+dialog::backdrop { background: rgba(8, 14, 24, .55); }
+.dsoma { margin: .8rem 0 1.2rem; display: grid; gap: .9rem; }
+.dsoma select { max-width: none; }
+.dsoma .simeiosi { margin: 0; }
+.dkoumpia { display: flex; flex-wrap: wrap; gap: .6rem; }
+.plhktra { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1.2rem; }
+.plhktra dt { font-weight: 600; white-space: nowrap; } .plhktra dd { margin: 0; }
+#minymata { position: fixed; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 20; display: grid; gap: .5rem; width: max-content; max-width: min(680px, calc(100vw - 2rem)); }
+.minyma { display: flex; align-items: center; gap: .6rem; background: #1b2838; color: #fff; border-radius: 6px; padding: .55rem .6rem .55rem 1rem; box-shadow: 0 6px 22px rgba(0, 0, 0, .3); overflow-wrap: anywhere; }
+.minyma.kako { background: #8d1c16; }
+.minyma .apla { margin-left: auto; color: #fff; font-size: 1.2rem; line-height: 1; } .minyma .apla:hover { background: rgba(255, 255, 255, .15); }
+
+/* Στενή οθόνη: π.χ. 1366×768 με κλίμακα Windows 125% ή 150% */
+@media (max-width: 1150px) {
+  .tria { grid-template-columns: 200px minmax(0, 1fr); }
+  .tria .pside { display: none; }
+  .tria.peek .forma { display: none; }
+  .tria.peek .pside { display: block; }
+  .monostena { display: inline-block; margin-bottom: .6rem; }
+  .tria .forma { gap: 0; }
+  .dyo { grid-template-columns: 200px minmax(0, 1fr); }
+  .eisagogi { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+@media (max-width: 760px) {
+  .dyo, .tria, .eisagogi { grid-template-columns: minmax(0, 1fr); }
+  .omades { position: static; max-height: none; }
+  .ybar { flex-wrap: wrap; } .ypothesi > .ybar, .kartelaki { position: static; } .kartelaki { overflow-x: auto; }
+  #kefalida { flex-wrap: wrap; }
+}
+/* Χαμηλή οθόνη: η κεφαλίδα της υπόθεσης πιάνει λιγότερο χώρο */
+@media (max-height: 620px) { #kefalida { padding-top: .1rem; padding-bottom: .1rem; } main { padding-top: .6rem; } .ypothesi > .ybar { margin-top: -.6rem; padding-top: .35rem; } }
+
+/* Η εκτύπωση από εδώ δεν θα ήταν ίδια με το πρωτότυπο */
+@media print {
+  body * { display: none !important; }
+  body::before { content: "Η εκτύπωση των εγγράφων γίνεται από το Word."; }
+}
+
+/* ---- μόνο στη δημόσια σελίδα ---- */
+#efarmogi { min-height: calc(100vh - 2.1rem); }
+#simansi { position: sticky; bottom: 0; z-index: 5; min-height: 2.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .9rem; padding: .3rem 1.25rem; background: var(--prosoxi-fonto); color: var(--prosoxi); border-top: 1px solid var(--prosoxi); font-size: .9rem; text-align: center; }
+html { scroll-padding-bottom: 3rem; }
+#minymata { bottom: 3rem; }
+.omades { max-height: calc(100vh - 10.2rem); }
+.xarti { height: calc(100vh - 13.4rem); }
+.eisagogi > .xarti, .eisagogi > .forma { max-height: calc(100vh - 15.2rem); }
+.adikimata { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1.1rem; margin-bottom: 1.6rem; align-items: start; }
+.adikima ol { margin: .6rem 0 0; padding-left: 1.4rem; }
+.arxiki > h2 { margin: 1.6rem 0 .7rem; }
+.egla { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .3rem; max-width: 1500px; margin: 0 auto 1rem; }
+.egla .apla { white-space: normal; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.titlobar { flex-wrap: wrap; } .titlobar h1 { flex: 1 1 auto; }
+.keni { margin-bottom: 1.1rem; }
+.leipoun { max-width: 1500px; margin: 0 auto 1rem; border-color: var(--prosoxi); }
+h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overflow-wrap: anywhere; }
+.omades .meros { margin: .5rem 0 0; padding: 0 .6rem; color: var(--sigano); font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
+.xorista { margin: .6rem 0 0; padding-left: 1.2rem; } .xorista .apla { text-decoration: underline; text-underline-offset: 3px; }
+</style>
+<script>
+/* Φωτεινό ή σκούρο, όπως το έχει ο υπολογιστής. Δεν αποθηκεύεται τίποτα στον browser. */
+(function () {
+  "use strict";
+  document.documentElement.dataset.theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#kyrio">Μετάβαση στο περιεχόμενο</a>
+<div id="efarmogi">
+  <header id="kefalida"></header>
+  <main id="kyrio" tabindex="-1"></main>
+</div>
+<footer id="simansi"><span>Ό,τι γράφεις μένει στον browser σου και δεν στέλνεται πουθενά.</span></footer>
+<div id="minymata" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem;font-family:'Segoe UI',sans-serif">Η εφαρμογή χρειάζεται JavaScript. Άνοιξέ την με πρόσφατο Microsoft Edge ή Chrome.</p></noscript>
+<script>
+window.ETOIMA = [
+];
+</script>
+<script>
+window.KATALOGOS = {
+ "pedia": [
+  {
+   "id": "service.name",
+   "label": "Ονομασία υπηρεσίας",
+   "type": "text",
+   "group": "υπηρεσία",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "service.department",
+   "label": "Τμήμα / Γραφείο",
+   "type": "text",
+   "group": "υπηρεσία",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "service.address",
+   "label": "Διεύθυνση υπηρεσίας",
+   "type": "text",
+   "group": "υπηρεσία",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "service.prosecutor_office",
+   "label": "Αρμόδια Εισαγγελία υποβολής",
+   "type": "text",
+   "group": "υπηρεσία",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "officer.rank",
+   "label": "Βαθμός συντάκτη",
+   "type": "text",
+   "group": "συντάκτης",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "officer.surname",
+   "label": "Επώνυμο συντάκτη",
+   "type": "text",
+   "group": "συντάκτης",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "officer.first_name",
+   "label": "Όνομα συντάκτη",
+   "type": "text",
+   "group": "συντάκτης",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "officer.service_id",
+   "label": "Αριθμός Γενικού Μητρώου (ΑΓΜ) συντάκτη",
+   "type": "text",
+   "group": "συντάκτης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "officer2.rank",
+   "label": "Βαθμός Β' ανακριτικού υπαλλήλου",
+   "type": "text",
+   "group": "συντάκτης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "officer2.surname",
+   "label": "Επώνυμο Β' ανακριτικού υπαλλήλου",
+   "type": "text",
+   "group": "συντάκτης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "officer2.first_name",
+   "label": "Όνομα Β' ανακριτικού υπαλλήλου",
+   "type": "text",
+   "group": "συντάκτης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "numbers.protocol",
+   "label": "Αριθμός Πρωτοκόλλου",
+   "type": "text",
+   "group": "αριθμοί",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "numbers.case_internal",
+   "label": "Εσωτερικός αριθμός δικογραφίας",
+   "type": "text",
+   "group": "αριθμοί",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "numbers.event_book",
+   "label": "Αριθμός Βιβλίου Αδικημάτων & Συμβάντων (Β.Α.Σ.)",
+   "type": "text",
+   "group": "αριθμοί",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "numbers.abm",
+   "label": "Α.Β.Μ. Εισαγγελίας",
+   "type": "text",
+   "group": "αριθμοί",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "time.report_date",
+   "label": "Ημερομηνία σύνταξης",
+   "type": "date",
+   "group": "χρόνος",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "time.doc_start_time",
+   "label": "Ώρα έναρξης σύνταξης εγγράφου",
+   "type": "time",
+   "group": "χρόνος",
+   "required": true,
+   "reuse": false
+  },
+  {
+   "id": "time.doc_end_time",
+   "label": "Ώρα λήξης σύνταξης εγγράφου",
+   "type": "time",
+   "group": "χρόνος",
+   "required": true,
+   "reuse": false
+  },
+  {
+   "id": "time.incident_date_from",
+   "label": "Ημερομηνία τέλεσης (από)",
+   "type": "date",
+   "group": "χρόνος",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "time.incident_time_from",
+   "label": "Ώρα τέλεσης (από)",
+   "type": "time",
+   "group": "χρόνος",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "time.incident_date_to",
+   "label": "Ημερομηνία τέλεσης (έως)",
+   "type": "date",
+   "group": "χρόνος",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "time.incident_time_to",
+   "label": "Ώρα τέλεσης (έως)",
+   "type": "time",
+   "group": "χρόνος",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "place.report_city",
+   "label": "Τόπος σύνταξης (πόλη / περιοχή)",
+   "type": "text",
+   "group": "τόπος",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "place.incident_address",
+   "label": "Διεύθυνση τόπου συμβάντος",
+   "type": "text",
+   "group": "τόπος",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "place.incident_area",
+   "label": "Δήμος / Περιοχή συμβάντος",
+   "type": "text",
+   "group": "τόπος",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "place.incident_type",
+   "label": "Είδος χώρου συμβάντος (π.χ. οικία, κατάστημα, οδός)",
+   "type": "text",
+   "group": "τόπος",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "complainant.surname",
+   "label": "Επώνυμο μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "complainant.first_name",
+   "label": "Όνομα μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "complainant.father_name",
+   "label": "Πατρώνυμο μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "complainant.mother_name",
+   "label": "Μητρώνυμο μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "complainant.birth_date",
+   "label": "Ημερομηνία γέννησης μηνυτή / παθόντα",
+   "type": "date",
+   "group": "μηνυτής / παθών",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "complainant.birth_place",
+   "label": "Τόπος γέννησης μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "complainant.nationality",
+   "label": "Υπηκοότητα μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "complainant.id_number",
+   "label": "Α.Δ.Τ. ή Διαβατήριο μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "complainant.afm",
+   "label": "ΑΦΜ μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "complainant.occupation",
+   "label": "Επάγγελμα μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "complainant.address",
+   "label": "Διεύθυνση κατοικίας μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": true,
+   "reuse": true
+  },
+  {
+   "id": "complainant.phone",
+   "label": "Τηλέφωνο μηνυτή / παθόντα",
+   "type": "text",
+   "group": "μηνυτής / παθών",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.surname",
+   "label": "Επώνυμο κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.first_name",
+   "label": "Όνομα κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.father_name",
+   "label": "Πατρώνυμο κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.mother_name",
+   "label": "Μητρώνυμο κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.birth_date",
+   "label": "Ημερομηνία γέννησης κατηγορουμένου / δράστη",
+   "type": "date",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.birth_place",
+   "label": "Τόπος γέννησης κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.nationality",
+   "label": "Υπηκοότητα κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.id_number",
+   "label": "Α.Δ.Τ. ή Διαβατήριο κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.afm",
+   "label": "ΑΦΜ κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.occupation",
+   "label": "Επάγγελμα κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.address",
+   "label": "Διεύθυνση κατοικίας κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "suspect.phone",
+   "label": "Τηλέφωνο κατηγορουμένου / δράστη",
+   "type": "text",
+   "group": "κατηγορούμενος / δράστης",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.surname",
+   "label": "Επώνυμο μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.first_name",
+   "label": "Όνομα μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.father_name",
+   "label": "Πατρώνυμο μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.mother_name",
+   "label": "Μητρώνυμο μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.birth_date",
+   "label": "Ημερομηνία γέννησης μάρτυρα",
+   "type": "date",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.birth_place",
+   "label": "Τόπος γέννησης μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.id_number",
+   "label": "Α.Δ.Τ. ή Διαβατήριο μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.occupation",
+   "label": "Επάγγελμα μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.address",
+   "label": "Διεύθυνση κατοικίας μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "witness.phone",
+   "label": "Τηλέφωνο μάρτυρα",
+   "type": "text",
+   "group": "μάρτυρας",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "item.description",
+   "label": "Περιγραφή αντικειμένου / πειστηρίου",
+   "type": "textarea",
+   "group": "αντικείμενα",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "item.quantity",
+   "label": "Ποσότητα",
+   "type": "number",
+   "group": "αντικείμενα",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "item.estimated_value",
+   "label": "Εκτιμώμενη αξία (€)",
+   "type": "number",
+   "group": "αντικείμενα",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "item.identifier",
+   "label": "Αναγνωριστικό (σειριακός αριθμός, IMEI, πινακίδα κ.λπ.)",
+   "type": "text",
+   "group": "αντικείμενα",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "item.role",
+   "label": "Ιδιότητα αντικειμένου (π.χ. αφαιρεθέν, κατασχεθέν, φθαρμένο)",
+   "type": "text",
+   "group": "αντικείμενα",
+   "required": false,
+   "reuse": true
+  },
+  {
+   "id": "item.storage_location",
+   "label": "Χώρος φύλαξης πειστηρίου",
+   "type": "text",
+   "group": "αντικείμενα",
+   "required": false,
+   "reuse": true
+  }
+ ],
+ "periptoseis": []
+};
+</script>
+<script>
+/* Βασικά εργαλεία: κατασκευή στοιχείων οθόνης, ημερομηνίες, ονόματα αρχείων, zip. */
+window.D = {};
+(function (D) {
+  "use strict";
+
+  /** Φτιάχνει στοιχείο. Το κείμενο μπαίνει πάντα ως κείμενο, ποτέ ως HTML. */
+  D.h = function (tag, props) {
+    const e = document.createElement(tag);
+    for (const k in props || {}) {
+      const v = props[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (k === "class") e.className = v;
+      else if (k === "value") e.value = v;
+      else if (k === "data") Object.assign(e.dataset, v);
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    const add = (c) => {
+      if (Array.isArray(c)) c.forEach(add);
+      else if (c !== null && c !== undefined && c !== false) e.append(c);
+    };
+    for (let i = 2; i < arguments.length; i++) add(arguments[i]);
+    return e;
+  };
+
+  D.uid = function () {
+    const a = crypto.getRandomValues(new Uint32Array(3));
+    return Array.from(a, (x) => x.toString(36)).join("");
+  };
+
+  /** Για αναζήτηση: χωρίς τόνους, πεζά, ίδιο σίγμα. */
+  D.norm = (s) => String(s === null || s === undefined ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ς/g, "σ");
+  D.empty = (v) => v === null || v === undefined || String(v).trim() === "";
+  const p2 = (n) => String(n).padStart(2, "0");
+
+  // ---- ημερομηνία και ώρα: μέσα στο αρχείο ΕΕΕΕ-ΜΜ-ΗΗ, στην οθόνη ΗΗ/ΜΜ/ΕΕΕΕ ----
+  D.isIso = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
+    if (!m || +m[1] < 1900) return false;
+    const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3]));
+    return d.getUTCMonth() === m[2] - 1 && d.getUTCDate() === +m[3];
+  };
+  D.readDate = (t) => {
+    const m = /^(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4})$/.exec(t.trim()) || /^(\d{2})(\d{2})(\d{4})$/.exec(t.trim());
+    const iso = m && m[3] + "-" + p2(m[2]) + "-" + p2(m[1]);
+    return iso && D.isIso(iso) ? iso : null;
+  };
+  D.showDate = (v) => (D.isIso(v) ? v.split("-").reverse().join("/") : D.empty(v) ? "" : String(v));
+  D.isTime = (v) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v || "");
+  D.readTime = (t) => {
+    const m = /^(\d{1,2})[:.](\d{2})$/.exec(t.trim()) || /^(\d{2})(\d{2})$/.exec(t.trim());
+    const v = m && p2(m[1]) + ":" + m[2];
+    return v && D.isTime(v) ? v : null;
+  };
+  D.today = () => { const d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
+  D.now = () => { const d = new Date(); return p2(d.getHours()) + ":" + p2(d.getMinutes()); };
+  D.stamp = (iso) => {
+    const d = new Date(iso);
+    return isNaN(d) ? "" : p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear() + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  };
+
+  /** Όνομα που δέχονται τα Windows. */
+  D.fileName = function (s, max) {
+    let n = String(s || "").normalize("NFC").replace(/[<>:"\/\\|?*\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "-").replace(/\s+/g, " ").trim();
+    n = Array.from(n).slice(0, max || 60).join("").replace(/[. ]+$/, "").replace(/^[. ]+/, "");
+    if (/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(n)) n = "_" + n;
+    return n || "Χωρίς τίτλο";
+  };
+
+  D.collate = new Intl.Collator("el", { numeric: true, sensitivity: "base" }).compare;
+
+  // ---- zip ----
+  const T = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  D.crc = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  /** Γράφει έτοιμα μέρη: {nameBytes, flags, method, time, crc, size, raw}. */
+  D.pack = function (list) {
+    const parts = [], dir = []; let at = 0, dirSize = 0;
+    for (const f of list) {
+      const l = new DataView(new ArrayBuffer(30)), g = new DataView(new ArrayBuffer(46));
+      l.setUint32(0, 0x04034b50, true); g.setUint32(0, 0x02014b50, true); g.setUint16(4, 20, true);
+      [[l, 4], [g, 6]].forEach(([v, o]) => {
+        v.setUint16(o, 20, true); v.setUint16(o + 2, f.flags & ~8, true); v.setUint16(o + 4, f.method, true); v.setUint32(o + 6, f.time, true);
+        v.setUint32(o + 10, f.crc, true); v.setUint32(o + 14, f.raw.length, true); v.setUint32(o + 18, f.size, true); v.setUint16(o + 22, f.nameBytes.length, true);
+      });
+      g.setUint32(42, at, true);
+      parts.push(l.buffer, f.nameBytes, f.raw); dir.push(g.buffer, f.nameBytes);
+      at += 30 + f.nameBytes.length + f.raw.length; dirSize += 46 + f.nameBytes.length;
+    }
+    const e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, list.length, true); e.setUint16(10, list.length, true);
+    e.setUint32(12, dirSize, true); e.setUint32(16, at, true);
+    return new Blob(parts.concat(dir, [e.buffer]));
+  };
+  /** Πολλά αρχεία σε ένα, χωρίς συμπίεση. */
+  D.zip = function (files) {
+    const d = new Date(), time = ((((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) << 16 | (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) >>> 0;
+    return D.pack(files.map((f) => ({ nameBytes: new TextEncoder().encode(f.name), flags: 0x0800, method: 0, time, crc: D.crc(f.data), size: f.data.length, raw: f.data })));
+  };
+})(window.D);
+</script>
+<script>
+/* Η υπόθεση: στοιχεία, πρόσωπα, έγγραφα, μορφή τιμών, έλεγχος κενών. Δεν ξέρει τίποτα για οθόνη ή αρχεία. */
+(function (D) {
+  "use strict";
+  const K = window.KATALOGOS || { pedia: [], periptoseis: [] };
+  D.fields = K.pedia;
+  D.templates = [];
+  D.prefix = (id) => id.split(".")[0];
+  D.NOCAT = "Χωρίς κατηγορία";
+  D.CHECK = "[ΠΡΟΣ ΕΛΕΓΧΟ]";
+
+  // Ομάδες που μπορεί να υπάρχουν πολλές φορές στην ίδια υπόθεση
+  const MANY = { complainant: "Προσθήκη μηνυτή / παθόντα", suspect: "Προσθήκη κατηγορουμένου / δράστη", witness: "Προσθήκη μάρτυρα", item: "Προσθήκη αντικειμένου" };
+  D.addLabel = (role) => MANY[role];
+  D.roles = Object.keys(MANY).filter((r) => K.pedia.some((f) => D.prefix(f.id) === r));
+  D.isRole = (id) => D.roles.includes(D.prefix(id));
+  D.OWN = "δικά μου πεδία";
+
+  /** Τα πρότυπα του χρήστη φέρνουν μαζί και τα δικά του πεδία. Φτιάχνει ξανά πεδία και ομάδες της φόρμας. */
+  D.setTemplates = function (list) {
+    D.templates = list;
+    const own = new Map();
+    for (const t of list) for (const f of t.fields) if (!K.pedia.some((x) => x.id === f.id)) own.set(f.id, f);
+    D.fields = K.pedia.concat([...own.values()]);
+    D.byId = new Map(D.fields.map((f) => [f.id, f]));
+    D.groups = [];
+    for (const f of D.fields) {
+      const role = D.isRole(f.id) ? D.prefix(f.id) : null;
+      let g = D.groups.find((x) => x.name === f.group);
+      if (!g) D.groups.push((g = { name: f.group, role, fields: [], own: [] }));
+      (f.reuse === false && !role ? g.own : g.fields).push(f);
+    }
+  };
+  /** Νέο πεδίο του χρήστη. role: ένα για κάθε πρόσωπο, αλλιώς ένα για όλη την υπόθεση. */
+  D.newField = function (label, type, role) {
+    const group = role ? K.pedia.find((f) => D.prefix(f.id) === role).group : D.OWN;
+    const same = D.fields.find((f) => f.group === group && f.type === type && D.norm(role ? D.short(f) : f.label) === D.norm(label));
+    return same || { id: (role || "dika") + ".d" + D.uid(), label, type, group, required: false, reuse: true };
+  };
+  D.cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /** «Επώνυμο μηνυτή / παθόντα» γίνεται «Επώνυμο» μέσα στην κάρτα του μηνυτή. */
+  const short = new Map();
+  for (const r of D.roles) {
+    const R = K.pedia.filter((f) => D.prefix(f.id) === r), L = R.map((f) => f.label.split(" "));
+    let n = 0;
+    while (L.length > 1 && L.every((w) => w.length > n + 1 && w[w.length - 1 - n] === L[0][L[0].length - 1 - n])) n++;
+    R.forEach((f, i) => short.set(f.id, L[i].slice(0, L[i].length - n).join(" ")));
+  }
+  D.short = (f) => short.get(f.id) || f.label;
+  D.setTemplates([]);
+
+  // ---- υπόθεση ----
+  D.newPerson = () => ({ uid: D.uid(), values: {} });
+  D.newCase = function (title, category) {
+    const c = { morfi: "dikografia", ekdosi: 1, id: D.uid(), title: title, category: null, created: new Date().toISOString(), modified: null, values: {}, roles: {}, docs: [] };
+    D.roles.forEach((r) => (c.roles[r] = []));
+    D.setCategory(c, category);
+    return c;
+  };
+  D.categories = () => [...new Set(D.templates.map((t) => t.category))].sort(D.collate);
+  /** Η κατηγορία φέρνει όλα τα πρότυπά της. Έγγραφα που έχουν γραμμένα δικά τους στοιχεία δεν φεύγουν. */
+  D.setCategory = function (c, category) {
+    const was = c.category, untouched = (d) => !Object.values(d.values).concat(Object.values(d.free)).some((x) => !D.empty(x));
+    c.docs = c.docs.filter((d) => { const t = D.docDef(c, d); return !(t && was && t.category === was && untouched(d)); });
+    c.category = category || null;
+    if (category) for (const t of D.templates) if (t.category === category && !c.docs.some((x) => x.docId === t.id)) c.docs.push(D.newDoc(t.id));
+  };
+  D.newDoc = (docId) => ({ uid: D.uid(), docId, name: (D.templates.find((t) => t.id === docId) || { title: "" }).title, values: {}, free: {}, who: {}, on: true });
+  D.docDef = (c, doc) => D.templates.find((t) => t.id === doc.docId) || null;
+  D.docFields = (def) => [...new Set(def.points.map((p) => p.field))].map((id) => D.byId.get(id)).filter(Boolean);
+  D.docRoles = (def) => D.roles.filter((r) => def.points.some((p) => p.field && D.prefix(p.field) === r));
+
+  /** Τα πρόσωπα (ή αντικείμενα) που μπορεί να αφορά το έγγραφο. Χωρίς επιλογή: όλα. */
+  D.peopleOf = (c, doc, role) => { const w = doc.who && doc.who[role]; return w ? c.roles[role].filter((p) => w.includes(p.uid)) : c.roles[role]; };
+  /** Κάθε αντίγραφο είναι για ένα πρόσωπο από κάθε ομάδα. Με πολλά και χωρίς επιλογή: null, και το έγγραφο δεν βγαίνει. */
+  D.personOf = (c, doc, role) => { const L = D.peopleOf(c, doc, role); return L.length === 1 ? L[0] : null; };
+  D.personName = function (role, p, i) {
+    const v = p.values, n = role === "item" ? v["item.description"] : [v[role + ".surname"], v[role + ".first_name"]].filter((x) => !D.empty(x)).join(" ");
+    if (D.empty(n)) return D.groupOf(role) + " " + (i + 1);
+    return String(n).length > 60 ? String(n).slice(0, 57) + "..." : String(n);
+  };
+  D.groupOf = (role) => D.cap((D.groups.find((g) => g.role === role) || { name: role }).name);
+  D.docTitle = function (c, doc) {
+    const def = D.docDef(c, doc);
+    if (!def) return doc.name ? doc.name + " (λείπει το πρότυπο)" : "Έγγραφο χωρίς πρότυπο";
+    const one = D.docRoles(def).filter((r) => c.roles[r].length > 1 && D.peopleOf(c, doc, r).length === 1);
+    return def.title + (one.length ? ": " + one.map((r) => D.personName(r, D.peopleOf(c, doc, r)[0], 0)).join(", ") : "");
+  };
+
+  /** Τιμή για κείμενο: ημερομηνία ελληνικά, αριθμός με κόμμα. */
+  D.show = function (f, v) {
+    if (D.empty(v)) return "";
+    if (f.type === "date") return D.showDate(v);
+    if (f.type === "number") return String(v).replace(".", ",");
+    return String(v).trim();
+  };
+
+  // ---- μορφή τιμής στο σημείο, ίδια με της παλιάς τιμής ----
+  const MONTHS = ["Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου", "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου"];
+  const DAYS = ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"];
+  const two = (n) => String(n).padStart(2, "0");
+  D.HOWS = {
+    date: ["dd/mm/yyyy", "d/m/yyyy", "dd-mm-yyyy", "d-m-yyyy", "dd.mm.yyyy", "d.m.yyyy", "dd/mm/yy", "dd-mm-yy", "dd.mm.yy", "d/m/yy", "d-m-yy", "d.m.yy", "dd MMMM yyyy", "d MMMM yyyy", "^dd MMMM yyyy", "^d MMMM yyyy", "WWWW", "^WWWW", "MMMM", "^MMMM", "yyyy", "dd", "d", "mm", "yy"],
+    time: ["HH:MM", "HH.MM", "HHMM", "HH", "MM"], text: ["", "^"], textarea: ["", "^"], number: [""],
+  };
+  const upper = (s) => s.toLocaleUpperCase("el");
+  /** Η τιμή όπως θα γραφτεί στο σημείο. Το «^» μπροστά σημαίνει κεφαλαία. */
+  D.write = function (f, v, how) {
+    if (D.empty(v)) return "";
+    let s = String(v), m = (how || "").replace("^", "");
+    if (f.type === "date" && D.isIso(v) && m) {
+      const [y, mo, d] = v.split("-").map(Number), w = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
+      s = m.replace(/yyyy|yy|MMMM|WWWW|mm|m|dd|d/g, (t) => ({ yyyy: String(y), yy: two(y % 100), MMMM: MONTHS[mo - 1], WWWW: DAYS[w], mm: two(mo), m: String(mo), dd: two(d), d: String(d) })[t]);
+    } else if (f.type === "time" && D.isTime(v) && m) s = m.replace("HH", v.slice(0, 2)).replace("MM", v.slice(3));
+    else s = D.show(f, v);
+    return D.plain(/^\^/.test(how || "") ? upper(s) : s);
+  };
+  /** Βρίσκει τη μορφή από την παλιά τιμή, π.χ. «5 Νοεμβρίου 2019». */
+  D.guess = function (type, old) {
+    const L = D.HOWS[type] || [""], name = (A) => "(?:" + A.map(D.norm).join("|") + ")", t = old.trim(), caps = t === upper(t) && t !== t.toLowerCase();
+    const part = { yyyy: "\\d{4}", yy: "\\d\\d", MMMM: name(MONTHS), WWWW: name(DAYS), mm: "\\d\\d", m: "[1-9]\\d?", dd: "\\d\\d", d: "[1-9]\\d?", HH: "\\d\\d", MM: "\\d\\d" };
+    if (type === "text" || type === "textarea") return caps && /[^\W\d_]{2}|[Α-Ω]{2}/.test(t) ? "^" : "";
+    return L.find((h) => /[MW]{4}/.test(h) === /[^\d\s:.\/-]/.test(t) && (!/[MW]{4}/.test(h) || h.startsWith("^") === caps) &&
+      new RegExp("^" + h.replace("^", "").replace(/yyyy|yy|MMMM|WWWW|mm|m|dd|d|HH|MM|[.]/g, (x) => part[x] || "\\.") + "$").test(D.norm(t))) || L[0];
+  };
+  D.howName = (type, how) => (type === "date" ? D.write({ type }, "2026-11-05", how) : type === "time" ? D.write({ type }, "08:30", how) : how === "^" ? "ΜΕ ΚΕΦΑΛΑΙΑ" : "Όπως το γράφω");
+
+  /** Τι μπαίνει σε ένα σημείο: {key, label, text, f, v}. Το key είναι το πεδίο που ανοίγει με κλικ. */
+  D.point = function (c, doc, def, pt) {
+    if (pt.keno) return { key: null, label: "", text: "", v: "" };
+    if (pt.free) {
+      const x = def.free.find((y) => y.id === pt.free) || { label: "Ελεύθερο κείμενο" }, f = { id: pt.free, label: x.label, type: "textarea" }, v = doc.free[pt.free];
+      return { key: "f|" + doc.uid + "|" + pt.free, label: x.label, f, v, text: D.write(f, v, pt.how) };
+    }
+    const f = D.byId.get(pt.field), r = D.isRole(pt.field) ? D.prefix(pt.field) : null, p = r && D.personOf(c, doc, r);
+    if (r && !p) return { key: c.roles[r].length ? "w|" + doc.uid + "|" + r : "add|" + r, label: f.label, f, v: "", text: "", who: r };
+    const v = r ? p.values[f.id] : f.reuse === false ? doc.values[f.id] : c.values[f.id];
+    return { key: r ? "p|" + p.uid + "|" + f.id : f.reuse === false ? "d|" + doc.uid + "|" + f.id : "c|" + f.id, label: r ? D.short(f) : f.label, f, v, text: D.write(f, v, pt.how) };
+  };
+  D.points = (c, doc, def) => def.points.map((pt) => D.point(c, doc, def, pt));
+  /** Αισθητά μακρύτερη από την παλιά: μπορεί να αλλάξει γραμμή ή σελίδα. Στα κελιά και στα πλαίσια ο χώρος είναι λίγος. */
+  D.tooLong = (pt, text) => text.length > pt.len + (pt.tight ? Math.max(2, pt.len * 0.1) : Math.max(8, pt.len * 0.3));
+
+  /** Μήνυμα λάθους τιμής ή "". */
+  D.wrong = function (f, v) {
+    if (D.empty(v)) return "";
+    if (f.type === "date" && !D.isIso(v)) return "Γράψε υπαρκτή ημερομηνία με ολόκληρο έτος, π.χ. 05/11/2026";
+    if (f.type === "time" && !D.isTime(v)) return "Γράψε ώρα από 00:00 έως 23:59, π.χ. 08:30";
+    if (f.type === "number" && !/^\d+([.,]\d+)?$/.test(String(v).trim())) return "Γράψε μόνο αριθμό, π.χ. 120 ή 12,50";
+    if (f.id.endsWith(".afm") && !/^\d{9}$/.test(String(v).trim())) return "Το ΑΦΜ έχει 9 ψηφία";
+    return "";
+  };
+
+  /**
+   * Έλεγχος. Κάθε εύρημα: {kind, text, place, key, doc}. kind: "keno" λείπει στοιχείο, "elegxos" θέλει διόρθωση,
+   * "stop" το έγγραφο δεν βγαίνει, "makry" μόνο προειδοποίηση. Χρειάζονται όσα ζητούν τα έγγραφα της υπόθεσης. Όσο δεν έχει έγγραφα, τα απαραίτητα του καταλόγου.
+   */
+  D.check = function (c) {
+    const out = [], seen = new Set();
+    const one = (f, v, key, place, label, need, doc) => {
+      if (seen.has(key)) return; seen.add(key);
+      if (need && D.empty(v)) out.push({ kind: "keno", text: label, place, key, doc });
+      const w = D.wrong(f, v);
+      if (w) out.push({ kind: "elegxos", text: label + ": " + w, place, key, doc });
+      if (String(v || "").includes(D.CHECK)) out.push({ kind: "elegxos", text: label + ": υπάρχει " + D.CHECK, place, key, doc });
+    };
+    const docs = c.docs.filter((d) => d.on).map((d) => { const def = D.docDef(c, d); return { d, def, L: def ? D.points(c, d, def) : [] }; });
+    const keys = new Set(docs.flatMap((x) => x.L.map((y) => y.key))), need = (f, k) => (docs.some((x) => x.def) ? keys.has(k) : f.required);
+    for (const g of D.groups) {
+      if (!g.role) g.fields.forEach((f) => one(f, c.values[f.id], "c|" + f.id, D.cap(g.name), f.label, need(f, "c|" + f.id)));
+      else {
+        if (!c.roles[g.role].length && g.fields.some((f) => need(f, "add|" + g.role))) out.push({ kind: "keno", text: "Δεν έχει προστεθεί κανένας", place: D.cap(g.name), key: "add|" + g.role });
+        c.roles[g.role].forEach((p, i) => g.fields.forEach((f) => { const k = "p|" + p.uid + "|" + f.id; one(f, p.values[f.id], k, D.personName(g.role, p, i), D.short(f), need(f, k)); }));
+      }
+    }
+    const v = c.values, a = v["time.incident_date_from"], b = v["time.incident_date_to"], t1 = v["time.incident_time_from"], t2 = v["time.incident_time_to"];
+    if (D.isIso(a) && D.isIso(b) && (b < a || (b === a && D.isTime(t1) && D.isTime(t2) && t2 < t1)))
+      out.push({ kind: "elegxos", text: "Το τέλος του συμβάντος είναι πριν από την αρχή", place: "Χρόνος", key: "c|time.incident_date_to" });
+    for (const { d, def, L } of docs) {
+      const place = D.docTitle(c, d), doc = d.uid, push = (kind, text, key) => { if (!out.some((x) => x.doc === doc && x.key === key && x.text === text)) out.push({ kind, text, place, key, doc }); };
+      if (!def) { push("stop", "Δεν υπάρχει το πρότυπο αυτού του εγγράφου στον φάκελο «Πρότυπα»", "d|" + d.uid); continue; }
+      L.forEach((x, i) => {
+        if (x.who && c.roles[x.who].length) return push("stop", "Διάλεξε για ποιον είναι: " + D.groupOf(x.who), x.key);
+        if (x.who || !x.key) return;
+        if (/^[df]/.test(x.key)) one(x.f, x.v, x.key, place, x.label, true, d.uid);
+        if (x.text.includes("\n") && !def.points[i].lines) push("stop", x.label + ": σε αυτό το σημείο του εγγράφου δεν χωρούν αλλαγές γραμμής", x.key);
+        if (D.tooLong(def.points[i], x.text)) push("makry", x.label, x.key);
+      });
+    }
+    return out;
+  };
+  /** Εκκρεμότητες που μετρούν: οι προειδοποιήσεις μήκους δεν είναι. */
+  D.gaps = (c) => D.check(c).filter((x) => x.kind !== "makry");
+
+  /** Διαβάζει αρχείο υπόθεσης. Πετά μήνυμα στα ελληνικά αν δεν είναι σωστό. */
+  D.parseCase = function (text) {
+    let c;
+    try { c = JSON.parse(text.replace(/^\ufeff/, "")); } catch (e) { throw new Error("Το αρχείο είναι χαλασμένο ή δεν είναι υπόθεση."); }
+    const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
+    if (!obj(c) || c.morfi !== "dikografia") throw new Error("Το αρχείο δεν είναι υπόθεση αυτής της εφαρμογής.");
+    if (c.ekdosi > 1) throw new Error("Η υπόθεση φτιάχτηκε με νεότερη έκδοση της εφαρμογής.");
+    c.title = String(c.title || "Χωρίς τίτλο"); c.id = String(c.id || D.uid());
+    c.values = obj(c.values) ? c.values : {}; c.roles = obj(c.roles) ? c.roles : {};
+    for (const r of D.roles) c.roles[r] = (Array.isArray(c.roles[r]) ? c.roles[r] : []).filter(obj).map((p) => Object.assign(p, { uid: String(p.uid || D.uid()), values: obj(p.values) ? p.values : {} }));
+    c.docs = (Array.isArray(c.docs) ? c.docs : []).filter(obj).map((d) => Object.assign(d, { uid: String(d.uid || D.uid()), docId: String(d.docId), name: String(d.name || ""), on: d.on !== false, values: obj(d.values) ? d.values : {}, free: obj(d.free) ? d.free : {}, who: obj(d.who) ? d.who : {} }));
+    for (const d of c.docs) for (const r in d.who) if (!Array.isArray(d.who[r])) delete d.who[r];
+    return c;
+  };
+
+  /** Ό,τι χρειάζεται η λίστα. */
+  D.summary = function (c) {
+    const num = [c.values["numbers.case_internal"], c.values["numbers.protocol"]].find((x) => !D.empty(x)) || "";
+    const names = D.roles.filter((r) => r !== "item").flatMap((r) => c.roles[r].map((p) => [p.values[r + ".surname"], p.values[r + ".first_name"]].filter((x) => !D.empty(x)).join(" ")));
+    const date = D.isIso(c.values["time.incident_date_from"]) ? c.values["time.incident_date_from"] : "";
+    const all = Object.values(c.values).concat(D.roles.flatMap((r) => c.roles[r].flatMap((p) => Object.values(p.values))));
+    return {
+      title: c.title, category: c.category || D.NOCAT, number: String(num), date, first: names.find((n) => n) || "", modified: c.modified || "",
+      year: D.yearOf(c), gaps: D.gaps(c).length,
+      text: D.norm([c.title, c.category, D.showDate(date)].concat(all).join(" \n ")),
+    };
+  };
+  D.yearOf = (c) => {
+    const d = [c.values["time.report_date"], c.values["time.incident_date_from"]].find(D.isIso);
+    return d ? d.slice(0, 4) : String(new Date(c.created || Date.now()).getFullYear());
+  };
+})(window.D);
+</script>
+<script>
+/*
+ * Το πρωτότυπο .docx: άνοιγμα, κείμενο, ορισμός σημείων, γέμισμα.
+ * Δεν ξαναγράφει ποτέ το έγγραφο. Κρατά όλα τα μέρη του αρχείου όπως είναι και αλλάζει μόνο κομμάτια κειμένου στη θέση τους.
+ * Μέσα στο πρότυπο κάθε ορισμένο σημείο έχει σημάδι: A αριθμός B. Αν η παλιά τιμή ήταν σπασμένη σε κομμάτια,
+ * τα επόμενα έχουν A αριθμός - θέση B και η νέα τιμή κόβεται στις ίδιες θέσεις.
+ */
+(function (D) {
+  "use strict";
+  const A = "\ue5d0", B = "\ue5d1", MARK = /\ue5d0(\d+)(-\d*|)\ue5d1/g;
+  const RESAVE = "Άνοιξέ το στο Word, πάτα Αρχείο, Αποθήκευση ως, «Έγγραφο Word (.docx)» και δοκίμασε με το νέο αρχείο.";
+  const fail = (t) => { throw new Error(t); };
+
+  // ---- αρχείο .docx (zip) ----
+  async function pipe(raw, stream, max) {
+    const rd = new Blob([raw]).stream().pipeThrough(stream).getReader(), parts = []; let n = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > max) { rd.cancel(); fail("Το αρχείο είναι χαλασμένο."); } parts.push(value); }
+    const out = new Uint8Array(n); let at = 0;
+    for (const p of parts) { out.set(p, at); at += p.length; }
+    return out;
+  }
+  async function unzip(u) {
+    if (u.length > 60e6) fail("Το αρχείο είναι πολύ μεγάλο (πάνω από 60 MB).");
+    if (u[0] === 0xd0 && u[1] === 0xcf) fail("Το αρχείο είναι παλιό .doc ή έχει κωδικό. Άνοιξέ το στο Word, βγάλε τον κωδικό αν έχει, και αποθήκευσέ το ως «Έγγραφο Word (.docx)». Μετά σύγκρινέ το με το παλιό με το μάτι.");
+    if (typeof DecompressionStream !== "function") fail("Ο browser είναι παλιός και δεν ανοίγει αρχεία Word. Ενημέρωσε τον Microsoft Edge.");
+    const bad = "Δεν είναι αρχείο Word .docx ή είναι χαλασμένο.", v = new DataView(u.buffer, u.byteOffset, u.length), list = [];
+    let e = u.length - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) fail(bad);
+    let at = v.getUint32(e + 16, true), total = 0;
+    try {
+      for (let i = v.getUint16(e + 10, true); i > 0; i--) {
+        if (v.getUint32(at, true) !== 0x02014b50) fail(bad);
+        const f = { flags: v.getUint16(at + 8, true), method: v.getUint16(at + 10, true), time: v.getUint32(at + 12, true), crc: v.getUint32(at + 16, true), size: v.getUint32(at + 24, true) };
+        const csize = v.getUint32(at + 20, true), nl = v.getUint16(at + 28, true), lo = v.getUint32(at + 42, true);
+        if (f.flags & 1 || ![0, 8].includes(f.method) || csize === 0xffffffff || f.size === 0xffffffff) fail("Το αρχείο έχει μορφή που δεν υποστηρίζεται. " + RESAVE);
+        f.nameBytes = u.slice(at + 46, at + 46 + nl); f.name = new TextDecoder().decode(f.nameBytes);
+        const from = lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true);
+        if (v.getUint32(lo, true) !== 0x04034b50 || from + csize > u.length) fail(bad);
+        f.raw = u.subarray(from, from + csize);
+        if ((total += f.size) > 250e6 || list.some((x) => x.name.toLowerCase() === f.name.toLowerCase())) fail(bad);
+        list.push(f); at += 46 + nl + v.getUint16(at + 30, true) + v.getUint16(at + 32, true);
+      }
+      for (const f of list) {
+        f.data = f.method ? await pipe(f.raw, new DecompressionStream("deflate-raw"), f.size) : f.raw;
+        if (f.data.length !== f.size || D.crc(f.data) !== f.crc) fail(bad);
+      }
+    } catch (x) { throw x instanceof RangeError || x instanceof TypeError ? new Error(bad) : x; }
+    return list;
+  }
+  /** Ίδια μέρη με την ίδια σειρά. changes: όνομα μέρους -> νέο κείμενο. Τα υπόλοιπα γράφονται όπως ήταν, χωρίς νέα συμπίεση. */
+  D.unzip = unzip;
+  async function zipWith(list, changes) {
+    const out = [];
+    for (const f of list) {
+      if (!changes.has(f.name)) { out.push(f); continue; }
+      const data = new TextEncoder().encode(changes.get(f.name));
+      out.push(Object.assign({}, f, { method: 8, raw: await pipe(data, new CompressionStream("deflate-raw"), data.length + 1e6), size: data.length, crc: D.crc(data), data }));
+    }
+    return new Uint8Array(await D.pack(out).arrayBuffer());
+  }
+  function textOf(f) {
+    let t;
+    try { t = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(f.data); } catch (e) { fail("Το αρχείο δεν έχει τη συνηθισμένη μορφή του Word. " + RESAVE); }
+    return t;
+  }
+
+  // ---- ανάγνωση XML με θέσεις: ξέρουμε πού ακριβώς αρχίζει και πού τελειώνει κάθε κομμάτι ----
+  const TAG = /<(\/)?([A-Za-z_][\w:.\-]*)((?:\s+[A-Za-z_][\w:.\-]*\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*(\/)?>/y;
+  function parse(xml) {
+    const root = { n: "", a: "", s: 0, o: 0, k: [], up: null }; let cur = root, at = 0;
+    const bad = () => fail("Το αρχείο δεν έχει τη συνηθισμένη μορφή του Word. " + RESAVE);
+    const head = /^\ufeff?<\?xml[^>]*\?>/.exec(xml); if (head) at = head[0].length;
+    for (;;) {
+      const lt = xml.indexOf("<", at); if (lt < 0) break;
+      TAG.lastIndex = lt; const m = TAG.exec(xml); if (!m) bad();
+      at = TAG.lastIndex;
+      if (m[1]) { if (cur.n !== m[2]) bad(); cur.c = lt; cur.e = at; cur = cur.up; } else {
+        const x = { n: m[2], a: m[3], s: lt, o: at, c: at, e: at, k: [], up: cur }; cur.k.push(x);
+        if (!m[4]) cur = x; else x.self = true;
+      }
+    }
+    if (cur !== root || root.k.length !== 1) bad();
+    return root.k[0];
+  }
+  const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+  const unesc = (s) => s.replace(/&(?:#x([0-9a-f]+)|#(\d+)|(\w+));/gi, (m, h, d, n) => (h ? String.fromCodePoint(parseInt(h, 16)) : d ? String.fromCodePoint(+d) : NAMED[n] || m));
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const attr = (x, name) => { const m = new RegExp("\\s" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')").exec(x.a); return m ? unesc(m[1] !== undefined ? m[1] : m[2]) : null; };
+  const kid = (x, name) => x.k.find((y) => y.n === name) || null;
+  const each = (x, fn) => { fn(x); x.k.forEach((y) => each(y, fn)); };
+  const raw = (xml, x) => (x ? xml.slice(x.s, x.e) : "");
+  const isOn = (x) => !!x && !["0", "false", "off"].includes(attr(x, "w:val"));
+  /** Θέση μέσα στο γραμμένο κείμενο (με &amp; κ.λπ.) που αντιστοιχεί σε n γράμματα του κανονικού. */
+  const rawAt = (s, n) => { let i = 0; while (n > 0) { const m = s[i] === "&" ? /^&[^;]+;/.exec(s.slice(i, i + 12)) : null; n -= m ? unesc(m[0]).length : 1; i += m ? m[0].length : 1; } return i; };
+
+  // ---- το κείμενο του εγγράφου ----
+  const LOCK = {
+    field: "Αυτό το κομμάτι το γράφει μόνο του το Word, π.χ. αριθμό σελίδας, σημερινή ημερομηνία ή σύνδεσμο. Αν πρέπει να αλλάζει από εδώ: στο Word κάνε κλικ πάνω του, πάτα Ctrl + Shift + F9 για να γίνει απλό κείμενο, αποθήκευσε και κάνε την εισαγωγή από την αρχή.",
+    control: "Αυτό το κομμάτι είναι μέσα σε έτοιμο πεδίο φόρμας του Word. Στο Word κάνε δεξί κλικ πάνω του, διάλεξε «Κατάργηση στοιχείου ελέγχου περιεχομένου», αποθήκευσε και κάνε την εισαγωγή από την αρχή.",
+    odd: "Αυτό το κομμάτι έχει ασυνήθιστη μορφή και δεν αλλάζει με ασφάλεια. " + RESAVE,
+  };
+  const CHARS = { "w:tab": "\t", "w:ptab": "\t", "w:br": "\n", "w:cr": "\n", "w:noBreakHyphen": "\u2011", "w:softHyphen": "\u00ad", "w:sym": "▪", "w:footnoteReference": "*", "w:endnoteReference": "*", "w:pgNum": "#" };
+  const SKIP = new Set(["w:rPr", "w:lastRenderedPageBreak", "w:footnoteRef", "w:endnoteRef", "w:separator", "w:continuationSeparator", "w:annotationRef"]);
+
+  /** Οι παράγραφοι ενός μέρους: {items: [{o, s, t, r, lock, sep}], text, box, twins, row, cell}. */
+  function paragraphs(part, xml, tree) {
+    let out = [], fields = [];
+    function control(sdt) {
+      const pr = kid(sdt, "w:sdtPr");
+      return !!pr && pr.k.some((x) => ["w:dataBinding", "w15:dataBinding", "w:date", "w:dropDownList", "w:comboBox", "w14:checkbox", "w:showingPlcHdr"].includes(x.n));
+    }
+    function walk(x, c) {
+      const p = c.p, put = (s, o) => p && p.items.push(Object.assign({ o: p.text.length, s }, o)) && (p.text += s);
+      if (x.n === "w:p") {
+        const q = { part: part.name, story: part.story, xml, node: x, items: [], text: "", box: c.box, twins: [], row: c.row, cell: c.cell };
+        out.push(q); c = Object.assign({}, c, { p: q, r: null });
+      } else if (x.n === "w:tr") c = Object.assign({}, c, { row: x, cell: null });
+      else if (x.n === "w:tc") c = Object.assign({}, c, { cell: x });
+      else if (x.n === "w:txbxContent") c = Object.assign({}, c, { box: true, row: null, cell: null });
+      else if (x.n === "w:sdt" && control(x)) c = Object.assign({}, c, { lock: "control" });
+      else if (x.n === "w:hyperlink" || x.n === "w:fldSimple") c = Object.assign({}, c, { lock: "field" });
+      else if (x.n === "w:r") c = Object.assign({}, c, { r: x });
+      else if (x.n === "w:t" || x.n === "m:t") {
+        if (!p) return;
+        const s = unesc(xml.slice(x.o, x.c)), sp = attr(x, "xml:space"), f = fields.find((y) => !/^\s*FORMTEXT\b/i.test(y.instr));
+        const odd = x.n !== "w:t" || x.up !== c.r || x.self || (sp !== null && sp !== "preserve") || (sp === null && s !== s.trim());
+        return void put(s, { t: x, r: c.r, lock: f ? "field" : c.lock || (odd ? "odd" : null), form: fields.length > 0 });
+      } else if (x.n === "w:instrText") { if (fields.length) fields[fields.length - 1].instr += unesc(xml.slice(x.o, x.c)); return; }
+      else if (x.n === "w:fldChar") {
+        const k = attr(x, "w:fldCharType");
+        if (k === "begin") fields.push({ instr: "" }); else if (k === "end") fields.pop();
+        return void put("", { sep: true });
+      } else if (x.n === "mc:AlternateContent") {
+        // Το Word γράφει το ίδιο πλαίσιο δύο φορές, για νέες και παλιές εκδόσεις. Δείχνουμε το ένα και αλλάζουμε και τα δύο.
+        if (p && c.r) put("\ufffc", { sep: true });
+        const was = out, state = fields, runs = [];
+        for (const b of x.k) { out = []; fields = state.map((y) => ({ instr: y.instr })); b.k.forEach((y) => walk(y, Object.assign({}, c, { lock: c.lock || "odd", r: null }))); runs.push(out); }
+        out = was; fields = state;
+        // Μέσα στο πλαίσιο οι παράγραφοι είναι κανονικές: το κλείδωμα αφορά μόνο κείμενο έξω από παράγραφο
+        const main = runs.find((L) => L.some((q) => q.text)) || runs[0] || [];
+        for (const L of runs) {
+          if (L === main || !L.some((q) => q.text)) continue;
+          if (L.length !== main.length || L.some((q, i) => q.text !== main[i].text)) fail("Ένα πλαίσιο κειμένου έχει μέσα στο αρχείο δύο διαφορετικές εκδοχές. " + RESAVE);
+          L.forEach((q, i) => main[i].twins.push(q));
+        }
+        out.push(...main);
+        return;
+      } else if (c.r && x.up === c.r && p) {
+        if (SKIP.has(x.n)) return;
+        put(CHARS[x.n] || "\ufffc", { sep: true });
+        if (CHARS[x.n]) return;
+      }
+      if (x.n === "w:txbxContent") c = Object.assign({}, c, { lock: null, p: null });
+      x.k.forEach((y) => walk(y, c));
+    }
+    walk(tree, { p: null, r: null, box: false, row: null, cell: null, lock: null });
+    return out;
+  }
+
+  // ---- σημείο ----
+  /** Ό,τι δείχνει πώς φαίνονται τα γράμματα. Η γλώσσα ορθογραφίας δεν αλλάζει την εμφάνιση. */
+  const look = (xml, r) => { const x = kid(r, "w:rPr"); return x ? xml.slice(x.o, x.c).replace(/<w:lang\b[^>]*\/>|<w:noProof\/>|\sw:hint="default"/g, "") : ""; };
+  const owner = (r) => { let x = r.up; while (x.n === "w:smartTag") x = x.up; return x; };
+  function locate(p, a, b) {
+    const got = p.items.filter((i) => (i.sep ? i.o > a && i.o < b || (i.s && i.o === a) : i.o < b && i.o + i.s.length > a));
+    if (!got.length) fail("Διάλεξε κείμενο.");
+    if (got.some((i) => i.sep)) fail("Το κομμάτι που διάλεξες έχει μέσα στηλοθέτη, αλλαγή γραμμής, εικόνα ή σύμβολο. Διάλεξε κάθε κομμάτι κειμένου χωριστά, για να μείνουν αυτά στη θέση τους.");
+    const locked = got.find((i) => i.lock); if (locked) fail(LOCK[locked.lock]);
+    if (got.some((i) => look(p.xml, i.r) !== look(p.xml, got[0].r))) fail("Το κομμάτι που διάλεξες έχει δύο μορφές, π.χ. έντονα και απλά γράμματα. Διάλεξε κάθε μορφή χωριστά, για να μείνει το έγγραφο ίδιο.");
+    if (got.some((i) => owner(i.r) !== owner(got[0].r) || i.form !== got[0].form)) fail("Το κομμάτι που διάλεξες πιάνει δύο διαφορετικά μέρη του εγγράφου. Διάλεξε λιγότερο κείμενο.");
+    return got.map((i) => ({ i, x: Math.max(0, a - i.o), y: Math.min(i.s.length, b - i.o) }));
+  }
+  /** Ελέγχει αν το [a, b) μιας παραγράφου μπορεί να γίνει σημείο. Πετά μήνυμα για τον χρήστη αν όχι. */
+  D.spot = function (p, a, b) {
+    const all = [p].concat(p.twins).map((q) => locate(q, a, b));
+    const plain = (q, L) => {
+      const r = L[0].i.r, pr = kid(q.node, "w:pPr");
+      return r.up === q.node && !L[0].i.form && !(pr && (kid(pr, "w:sectPr") || kid(pr, "w:pageBreakBefore")));
+    };
+    return { box: p.box, cell: !!p.cell, lines: plain(p, all[0]) && p.twins.every((q, i) => plain(q, all[i + 1])) };
+  };
+
+  // ---- άνοιγμα ----
+  const WML = "application/vnd.openxmlformats-officedocument.wordprocessingml.";
+  const STORY = { header: "Κεφαλίδα", "document.main": "Κείμενο", footer: "Υποσέλιδο", footnotes: "Υποσημειώσεις", endnotes: "Σημειώσεις τέλους" };
+  async function open(bytes) {
+    const zip = await unzip(bytes), get = (n) => zip.find((f) => f.name === n), ct = get("[Content_Types].xml");
+    if (!ct) fail("Δεν είναι αρχείο Word .docx.");
+    const types = new Map(), ext = new Map();
+    each(parse(textOf(ct)), (x) => { if (x.n === "Override") types.set(decodeURIComponent(attr(x, "PartName")).slice(1), attr(x, "ContentType")); if (x.n === "Default") ext.set(attr(x, "Extension").toLowerCase(), attr(x, "ContentType")); });
+    const d = { zip, get, parts: [], paras: [], core: null, type: (n) => types.get(n) || ext.get(n.split(".").pop().toLowerCase()) || "" };
+    for (const k of Object.keys(STORY)) for (const f of zip) {
+      if (d.type(f.name) !== WML + k + "+xml") continue;
+      const xml = textOf(f), tree = parse(xml), part = { name: f.name, story: STORY[k], xml, tree };
+      if (/<!(?:--|\[CDATA|DOCTYPE)/.test(xml) || !/\sxmlns:w="http:\/\/schemas\.openxmlformats\.org\/wordprocessingml\/2006\/main"/.test(tree.a) || (xml.match(/wordprocessingml\/2006\/main"/g) || []).length !== 1) fail("Το αρχείο δεν έχει τη συνηθισμένη μορφή του Word. " + RESAVE);
+      d.parts.push(part); d.paras.push(...paragraphs(part, xml, tree));
+    }
+    if (!d.parts.some((p) => p.story === "Κείμενο")) fail(zip.some((f) => /macroEnabled|template\.main/.test(d.type(f.name))) ? "Το αρχείο έχει μακροεντολές ή είναι πρότυπο του Word (.docm, .dotx). " + RESAVE : "Δεν είναι έγγραφο Word .docx.");
+    const core = zip.find((f) => /core-properties\+xml$/.test(d.type(f.name)) && !/\.rels$/.test(f.name));
+    if (core) d.core = { name: core.name, xml: textOf(core) };
+    return d;
+  }
+
+  // ---- τι εμποδίζει την εισαγωγή και τι κρυφό μένει μέσα ----
+  const CHANGES = /<w:(?:ins|del|moveFrom|moveTo|moveFromRangeStart|moveToRangeStart|\w+Change|cellIns|cellDel|cellMerge|customXml(?:Ins|Del|MoveFrom|MoveTo)RangeStart)[\s\/>]/;
+  /** Στυλ που κρύβουν κείμενο. Το "" σημαίνει: κρύβει η προεπιλογή του εγγράφου. first: το στυλ που ισχύει όταν δεν γράφεται άλλο. */
+  function hiddenStyles(d) {
+    const f = d.zip.find((x) => d.type(x.name) === WML + "styles+xml"), hid = new Set(), base = new Map(), first = {};
+    if (f) each(parse(textOf(f)), (x) => {
+      if (x.n === "w:rPrDefault") { const r = kid(x, "w:rPr"); if (r && isOn(kid(r, "w:vanish"))) hid.add(""); }
+      if (x.n !== "w:style") return;
+      const id = attr(x, "w:styleId"), kind = attr(x, "w:type") || "paragraph", pr = kid(x, "w:rPr"), b = kid(x, "w:basedOn");
+      if (["1", "true", "on"].includes(attr(x, "w:default"))) first[kind] = id;
+      if (pr && isOn(kid(pr, "w:vanish"))) hid.add(id);
+      if (kind === "table") each(x, (y) => { if ((y.n === "w:vanish" || (y.n === "w:hidden" && y.up.n === "w:trPr")) && isOn(y)) hid.add(id); });
+      if (b && !(pr && kid(pr, "w:vanish"))) base.set(id, attr(b, "w:val"));
+    });
+    for (let more = true; more;) { more = false; for (const [a, b] of base) if (hid.has(b) && !hid.has(a)) { hid.add(a); more = true; } }
+    return { hid, first };
+  }
+  /** Λόγοι που σταματούν την εισαγωγή, με το τι κάνει ο χρήστης στο Word. */
+  function blockers(d, again) {
+    const out = [], names = d.zip.map((f) => f.name.toLowerCase()), has = (rx) => names.some((n) => rx.test(n)), xml = d.parts.map((p) => p.xml).join("\n");
+    const notes = d.zip.filter((f) => d.type(f.name) === WML + "comments+xml").some((f) => /<w:comment[\s>]/.test(textOf(f)));
+    if (notes || /<w:comment(?:Reference|RangeStart)\b/.test(xml)) out.push("Έχει σχόλια. Στο Word: Αναθεώρηση, Διαγραφή, «Διαγραφή όλων των σχολίων στο έγγραφο».");
+    if (CHANGES.test(xml)) out.push("Έχει παρακολούθηση αλλαγών: κρατά και κείμενο που έχει σβηστεί. Στο Word: Αναθεώρηση, Αποδοχή, «Αποδοχή όλων των αλλαγών και διακοπή παρακολούθησης».");
+    const { hid, first } = hiddenStyles(d), off = (pr, tag, kind) => { const s = pr && kid(pr, tag); return hid.has(s ? attr(s, "w:val") : first[kind]); };
+    // Γραμμή πίνακα ή πίνακας που κρύβει ό,τι έχει μέσα
+    const within = (x) => { for (; x; x = x.up) { if (x.n === "w:tr" && kid(x, "w:trPr") && isOn(kid(kid(x, "w:trPr"), "w:hidden"))) return "row"; if (x.n === "w:tbl" && off(kid(x, "w:tblPr"), "w:tblStyle", "table")) return "style"; } return ""; };
+    const hidden = d.paras.some((p) => [p].concat(p.twins).some((q) => {
+      const at = within(q.node), low = hid.has("") || !!at || off(kid(q.node, "w:pPr"), "w:pStyle", "paragraph");
+      return q.items.some((i) => {
+        if (!i.t || !i.r || !i.s.trim()) return false;
+        const pr = kid(i.r, "w:rPr"), v = pr && kid(pr, "w:vanish");
+        return at === "row" || (v ? isOn(v) : low || off(pr, "w:rStyle", "character"));
+      });
+    }));
+    if (hidden) out.push("Έχει κρυφό κείμενο που δεν φαίνεται στην οθόνη. Στο Word: πάτα το κουμπί ¶ στην Κεντρική για να φανεί και σβήσε το, ή διάλεξέ το και βγάλε το «Κρυφό» από το παράθυρο Γραμματοσειρά.");
+    if (has(/vbaproject|vbadata/) || d.zip.some((f) => /macroEnabled/.test(d.type(f.name)))) out.push("Έχει μακροεντολές. " + RESAVE);
+    if (has(/^word\/activex\//) || /<w:altChunk|<w:control\b/.test(xml)) out.push("Έχει μέσα κουμπί, φόρμα ή άλλο αρχείο που μπορεί να εκτελεί εντολές. Στο Word: διάλεξέ το και σβήσε το, ή αντίγραψέ το και επικόλλησέ το ως εικόνα.");
+    if (has(/^_xmlsignatures\//)) out.push("Έχει ψηφιακή υπογραφή, που χαλάει με κάθε αλλαγή. Στο Word: Αρχείο, Πληροφορίες, Προβολή υπογραφών, Κατάργηση υπογραφής.");
+    if (has(/thumbnail/)) out.push("Έχει μικρογραφία της πρώτης σελίδας με τα παλιά στοιχεία. Στο Word: Αρχείο, Αποθήκευση ως, και βγάλε την επιλογή «Αποθήκευση μικρογραφίας».");
+    if (!again && d.parts.some((p) => p.xml.includes(A) || p.xml.includes(B))) out.push("Έχει ειδικούς χαρακτήρες που χρησιμοποιεί η εφαρμογή. " + RESAVE);
+    return out;
+  }
+  const DULL = /^(picture|frame|image|graphic|text ?box|group|rectangle|autoshape|straight connector|line|shape|textbox|εικόνα|γραφικό|πλαίσιο κειμένου|ομάδα|ορθογώνιο|ευθεία( γραμμή)?( σύνδεσης)?|σχήμα)?\s*\d*$/i;
+  const HIDE = { "w:attr": ["w:val"], "w:alias": ["w:val"], "w:tag": ["w:val"], "w:date": ["w:fullDate"], "w:listItem": ["w:displayText", "w:value"], "w:default": ["w:val"], "w:statusText": ["w:val"], "w:helpText": ["w:val"], "w:listEntry": ["w:val"], "w:name": ["w:val"], "w:fldSimple": ["w:instr"], "w:bookmarkStart": ["w:name"], "w:docVar": ["w:name", "w:val"], "w:hyperlink": ["w:tooltip", "w:docLocation"], "w:permStart": ["w:ed"], "w:query": ["w:val"], "w:connectString": ["w:val"], "w:mailSubject": ["w:val"], "w:udl": ["w:val"], "w:table": ["w:val"], "w:tblCaption": ["w:val"], "w:tblDescription": ["w:val"] };
+  const DRAWN = ["descr", "title", "name", "alt", "o:title", "string", "tooltip", "href", "o:suggestedsigner", "o:suggestedsigner2", "o:suggestedsigneremail", "o:signinginstructions"];
+  const PIC = /^(v:.*|o:signatureline|\w+:(docPr|cNvPr|hlinkClick|hlinkHover))$/;
+  // Σε άγνωστα μέρη δείχνουμε κάθε τιμή, εκτός από όσες είναι φανερά τεχνικές
+  const TECH = /^(\{?[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\}?|true|false|none|yes|no|[\d.,\-]{0,3}|(https?:\/\/(schemas|purl|www\.w3)\.|urn:schemas-).*)$/i;
+  const USER = "Όνομα ή λογαριασμός χρήστη του Word";
+  const PLAIN = /^(w:(pStyle|rStyle|tblStyle|rFonts|font|style|lvlText)|w14:.*|a:latin|a:font)$/;
+  /** Κείμενο που δεν φαίνεται στη σελίδα αλλά μένει μέσα στο αρχείο: ιδιότητες, περιγραφές εικόνων, σύνδεσμοι, κρυφές τιμές. */
+  function buried(d) {
+    const out = new Map(), add = (where, t) => { t = String(t || "").trim(); if (t && !out.has(t)) out.set(t, where); };
+    const strip = (xml) => unesc(xml.replace(/^\ufeff?<\?xml[^>]*\?>/, "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ");
+    const scan = (xml, tree, where) => each(tree, (x) => {
+      for (const n of HIDE[x.n] || (PIC.test(x.n) ? DRAWN : [])) { const v = attr(x, n); if (v && !DULL.test(v.trim()) && !(x.n === "w:bookmarkStart" && v.startsWith("_"))) add(where, v); }
+      // Κείμενο που δεν είναι σε παράγραφο του Word, π.χ. μέσα σε σχέδιο: δεν φαίνεται στην οθόνη του ελέγχου
+      if (x.n === "a:p") { let s = ""; each(x, (y) => { if (y.n === "a:t") s += unesc(xml.slice(y.o, y.c)); if (y.n === "a:br") s += " "; }); add("Κείμενο σε σχέδιο ή σχήμα", s); }
+      if (x.n === "a:t" && x.up.n !== "a:r" && x.up.n !== "a:fld") add("Κείμενο σε σχέδιο ή σχήμα", unesc(xml.slice(x.o, x.c)));
+      if (x.n === "w:instrText") { const v = unesc(xml.slice(x.o, x.c)); if (!/^\s*(PAGE|NUMPAGES|SECTIONPAGES|FORMTEXT|FORMCHECKBOX|TOC\b.*)?\s*(\\\*\s*\w+\s*)*$/i.test(v)) add("Εντολή του Word", v); }
+      if (!PLAIN.test(x.n)) for (const m of x.a.matchAll(/=\s*(?:"([^"]*)"|'([^']*)')/g)) { const v = unesc(m[1] || m[2] || ""); if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(v) && !DULL.test(v.trim())) add(where, v); }
+    });
+    const values = (tree, where) => each(tree, (x) => {
+      if (/^xsd?:/.test(x.n) || x.n === "b:Sources") return;                       // περιγραφή δεδομένων, όχι δεδομένα
+      for (const m of x.a.matchAll(/([\w:.\-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) { const v = unesc(m[2] || m[3] || "").trim(); if (!/^(xmlns(:.*)?|mc:Ignorable|w15:providerId)$/.test(m[1]) && !TECH.test(v)) add(where, v); }
+    });
+    d.parts.forEach((p) => scan(p.xml, p.tree, "Κρυφή τιμή στο έγγραφο"));
+    const known = /(styles|stylesWithEffects|numbering|fontTable|webSettings|theme|relationships|header|footer|footnotes|endnotes|document\.main|comments\w*|customXmlProperties)\+xml$/;
+    for (const f of d.zip) {
+      const t = d.type(f.name);
+      if (/\.rels$/i.test(f.name)) each(parse(textOf(f)), (x) => { if (attr(x, "TargetMode") === "External") add("Σύνδεσμος", decodeURI(attr(x, "Target").replace(/%(?![0-9a-f]{2})/gi, "%25"))); });
+      else if (f === d.get("[Content_Types].xml") || known.test(t)) {
+        if (/\+xml$/.test(t) && /<!-{2}/.test(textOf(f))) add("Σημείωση μέσα στο αρχείο", (textOf(f).match(/<!-{2}[\s\S]*?(-{2}>|$)/g) || []).join(" "));
+        if (/numbering\+xml$/.test(t)) each(parse(textOf(f)), (x) => { const v = x.n === "w:lvlText" && attr(x, "w:val"); if (v && /[\p{L}\d]{3}/u.test(v.replace(/%\d/g, " "))) add("Κείμενο αυτόματης αρίθμησης", v); });
+      }
+      else if (d.core && f.name === d.core.name) each(parse(d.core.xml), (x) => { if (!x.k.length && !/creator|lastModifiedBy|created|modified|lastPrinted|revision|language/.test(x.n)) add("Ιδιότητα του αρχείου", unesc(d.core.xml.slice(x.o, x.c))); });
+      else if (/settings\+xml$/.test(t)) scan(textOf(f), parse(textOf(f)), "Ρύθμιση του αρχείου");
+      else if (/extended-properties\+xml$/.test(t)) { const x = textOf(f); each(parse(x), (y) => { if (/^(Company|Manager|Template|HyperlinkBase|vt:lpw?str)$/.test(y.n) && !/^(Normal(\.dotm?)?|Title|Τίτλος|Headings|Επικεφαλίδες)$/i.test(x.slice(y.o, y.c).trim())) add("Ιδιότητα του αρχείου", unesc(x.slice(y.o, y.c))); }); }
+      else if (/people\+xml$/.test(t)) values(parse(textOf(f)), USER);
+      else if (/\+xml$|\/xml$/.test(t)) { const x = textOf(f); if (!/drawingml|chart/i.test(t)) values(parse(x), "Άλλα δεδομένα στο αρχείο"); add("Άλλα δεδομένα στο αρχείο", strip(x)); scan(x, parse(x), "Άλλα δεδομένα στο αρχείο"); }
+      else if (!/^image\//.test(t) && !/obfuscatedFont|fontdata/i.test(t) && f.size) add("Ενσωματωμένο αντικείμενο που δεν μπορώ να ανοίξω, π.χ. εικόνα ή φύλλο Excel. Αντιγράφεται ίδιο σε κάθε έγγραφο", f.name.split("/").pop());
+    }
+    return [...out].map(([text, where]) => ({ where, text, user: where === USER }));
+  }
+  /** Άνοιγμα πρωτοτύπου για εισαγωγή. again: είναι αποθηκευμένο πρότυπο, με σημάδια μέσα. */
+  D.openOriginal = async function (bytes, again) {
+    const d = await open(bytes);
+    d.stop = blockers(d, again);
+    d.bytes = bytes;
+    d.buried = d.stop.length ? [] : buried(d);
+    d.images = d.zip.filter((f) => /^image\//.test(d.type(f.name))).map((f) => ({ name: f.name.split("/").pop(), type: d.type(f.name), data: f.data }));
+    return d;
+  };
+  D.openTemplate = open;
+
+  // ---- πρότυπο ----
+  function swap(xml, edits) {
+    edits.sort((x, y) => x.at - y.at || x.end - y.end);
+    let out = "", at = 0;
+    for (const e of edits) { if (e.at < at) fail("Δύο σημεία πιάνουν το ίδιο κείμενο."); out += xml.slice(at, e.at) + e.text; at = e.end; }
+    return out + xml.slice(at);
+  }
+  const PEOPLE = /(<(?:dc:creator|cp:lastModifiedBy)\b[^>]*[^\/>]>|<(?:dc:creator|cp:lastModifiedBy)>)[^<]*(<\/)/g;
+  const DATES = /(<(?:dcterms:created|dcterms:modified|cp:lastPrinted)\b[^>]*>)[^<]+(<\/)/g;
+  const now = () => new Date().toISOString().slice(0, 19) + "Z";
+  const clean = (xml) => xml.replace(PEOPLE, "$1$2").replace(DATES, (m, a, b) => a + now() + b);
+  /**
+   * Φτιάχνει το πρότυπο: ίδιο αρχείο, με σημάδι στη θέση κάθε παλιάς τιμής. points: [{p, a, b}].
+   * Παλιά τιμή σπασμένη σε πολλά κομμάτια: κάθε επόμενο κομμάτι κρατά μόνο από ποιο γράμμα της άρχιζε.
+   * Σημείο χωρίς p είναι ήδη σημαδεμένο, όταν αλλάζουμε αποθηκευμένο πρότυπο.
+   * Επιστρέφει {bytes, old}: old είναι τα κομμάτια που βγήκαν, μόνο για τον έλεγχο αμέσως μετά.
+   */
+  D.makeTemplate = async function (d, points) {
+    const edits = new Map(), old = {}, ch = new Map();
+    points.forEach((pt, n) => pt.p && [pt.p].concat(pt.p.twins).forEach((q) => locate(q, pt.a, pt.b).forEach(({ i, x, y }, k) => {
+      const L = edits.get(q.part) || edits.set(q.part, []).get(q.part), s = q.xml.slice(i.t.o, i.t.c), from = i.t.o + rawAt(s, x), to = i.t.o + rawAt(s, y);
+      L.push({ at: from, end: to, text: A + n + (k ? "-" + (i.o + x - pt.a) : "") + B, old: q.xml.slice(from, to) });
+    })));
+    for (const { name, xml } of d.parts) {
+      const L = edits.get(name) || [];
+      if (L.length) ch.set(name, swap(xml, L));
+      old[name] = L.concat([...xml.matchAll(MARK)].map((m) => ({ at: m.index, old: m[0] }))).sort((x, y) => x.at - y.at).map((e) => e.old);
+    }
+    if (d.core) ch.set(d.core.name, clean(d.core.xml));
+    return { bytes: await zipWith(d.zip, ch), old };
+  };
+  /** Τιμή έτοιμη για το έγγραφο: χωρίς χαρακτήρες που δεν δέχεται το Word, κάθε αλλαγή γραμμής ως \n. */
+  D.plain = (s) => String(s).replace(/\r\n?|[\u2028\u2029\u000b\u000c]/g, "\n").replace(/\t/g, " ").replace(/[\u0000-\u0009\u000e-\u001f\ufffe\uffff\ue5d0\ue5d1]|[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]/g, "$1").replace(/[^\S\n]+$/gm, "").trim();
+  /**
+   * Γεμίζει το πρότυπο. values: μία τιμή ανά σημείο. Κάθε αλλαγή γραμμής γίνεται νέα παράγραφος με ακριβώς την ίδια μορφή,
+   * όπως όταν πατάς Enter στο Word. Αν το κομμάτι αρχίζει ή τελειώνει πια με κενό, παίρνει xml:space όπως το γράφει και το Word: αλλιώς το κενό χάνεται.
+   */
+  /** Πού αρχίζει στη νέα τιμή ένα κομμάτι: εκεί που άρχιζε και στο πρωτότυπο. Έτσι ίδιες τιμές δίνουν ίδιο αρχείο. Δεν χωρίζει γράμμα από τον τόνο του. */
+  function start(v, mark) {
+    if (!mark) return 0;
+    let c = mark === "-" ? v.length : Math.min(+mark.slice(1), v.length);
+    while (c < v.length && /[\udc00-\udfff\u200d\ufe0f]|\p{M}/u.test(v[c])) c++;
+    return c;
+  }
+  const SLOT = /<w:t(\s[^<>]*)?>([^<]*\ue5d0[^<]*)<\/w:t>/g;
+  D.fillTemplate = async function (d, values) {
+    const ch = new Map();
+    for (const part of d.parts) {
+      if (!part.xml.includes(A)) continue;
+      const marks = [...part.xml.matchAll(MARK)]; let k = 0;
+      ch.set(part.name, part.xml.replace(SLOT, (all, a, s, at) => {
+        const text = s.replace(MARK, (m, n, rest) => {
+          const v = values[+n], L = v.split("\n").map(esc), next = marks[++k];
+          if (L.length === 1) return esc(v.slice(start(v, rest), next && next[1] === n && next[2] ? start(v, next[2]) : v.length));
+          if (rest) return "";
+          let x = part.tree;
+          for (let y = x; y; y = y.k.find((z) => z.s <= at && z.e > at)) x = y;
+          const r = x.up, p = r.up;
+          return L.join("</w:t></w:r></w:p><w:p>" + raw(part.xml, kid(p, "w:pPr")) + "<w:r>" + raw(part.xml, kid(r, "w:rPr")) + '<w:t xml:space="preserve">');
+        });
+        return "<w:t" + (a || (/^[ \t\r\n]|[ \t\r\n]$/.test(text.split("</w:t>")[0]) ? ' xml:space="preserve"' : "")) + ">" + text + "</w:t>";
+      }));
+    }
+    if (d.core) ch.set(d.core.name, clean(d.core.xml));
+    return zipWith(d.zip, ch);
+  };
+  /** Το κείμενο μιας παραγράφου του προτύπου σε κομμάτια: κείμενο ή αριθμός σημείου. */
+  D.cut = (text) => text.split(/(\ue5d0\d+(?:-\d*)?\ue5d1)/).filter((s) => s && !/-\d*\ue5d1$/.test(s)).map((s) => (s[0] === A ? +s.slice(1, -1) : s));
+  D.marksIn = (d) => { const s = new Set(); d.parts.forEach((p) => { for (const m of p.xml.matchAll(MARK)) if (!m[2]) s.add(+m[1]); }); return s; };
+})(window.D);
+</script>
+<script>
+/*
+ * Έλεγχος πιστότητας, χωριστός από το γέμισμα: δεν χρησιμοποιεί κανένα κομμάτι του word.js.
+ * Συγκρίνει δύο αρχεία Word: ίδια μέρη, ίδια bytes παντού, και στα μέρη με σημεία τίποτα διαφορετικό έξω από αυτά.
+ * Κάθε μέρος με σημεία ελέγχεται με δύο τρόπους: γράμμα προς γράμμα, και ως δομή (DOM) που χτίζεται ξανά από το πρότυπο.
+ * Κομμάτι σημείου που αρχίζει ή τελειώνει πια με κενό πρέπει να έχει xml:space, και μόνο αυτό.
+ * Επιτρεπτές διαφορές έξω από τα σημεία: συντάκτης (πρέπει να είναι κενός) και ημερομηνίες στις ιδιότητες του αρχείου.
+ */
+(function (D) {
+  "use strict";
+  const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main", MARKS = /\ue5d0(\d+)(-\d*|)\ue5d1/;
+
+  async function parts(u) {
+    const v = new DataView(u.buffer, u.byteOffset, u.byteLength), u16 = (i) => v.getUint16(i, true), u32 = (i) => v.getUint32(i, true), out = [];
+    let end = u.byteLength - 22;
+    for (; end >= 0; end--) if (u32(end) === 0x06054b50) break;
+    let p = u32(end + 16);
+    for (let k = 0; k < u16(end + 10); k++) {                // σημαία 8: το άθροισμα γράφεται μετά τα δεδομένα και όχι στην αρχή
+      const local = u32(p + 42), body = local + 30 + u16(local + 26) + u16(local + 28), name = new TextDecoder().decode(u.subarray(p + 46, p + 46 + u16(p + 28)));
+      const blob = new Blob([u.subarray(body, body + u32(p + 20))]);
+      const data = new Uint8Array(await (u16(p + 10) === 8 ? new Response(blob.stream().pipeThrough(new DecompressionStream("deflate-raw"))) : blob).arrayBuffer());
+      if (D.crc(data) !== u32(p + 16) || (!(u16(local + 6) & 8) && D.crc(data) !== u32(local + 14)) || data.length !== u32(p + 24)) throw new Error("χαλασμένο μέρος " + name);
+      out.push({ name, data });
+      p += 46 + u16(p + 28) + u16(p + 30) + u16(p + 32);
+    }
+    return out;
+  }
+  const equal = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+  /** Όνομα μέρους σε απλά ελληνικά. */
+  function where(n) {
+    const t = [[/header/, "η κεφαλίδα"], [/footer/, "το υποσέλιδο"], [/footnotes|endnotes/, "οι υποσημειώσεις"], [/styles/, "οι μορφές των γραμμάτων"], [/numbering/, "η αρίθμηση"], [/theme|font/i, "οι γραμματοσειρές"], [/media/, "μια εικόνα"], [/settings/, "οι ρυθμίσεις του εγγράφου"], [/docProps/, "οι ιδιότητες του αρχείου"], [/word\/document/, "το κείμενο ή η μορφή του"]].find(([rx]) => rx.test(n));
+    return t ? t[1] : "εσωτερικό μέρος του αρχείου";
+  }
+  const differs = (n) => (/^οι /.test(where(n)) ? "Διαφέρουν " : "Διαφέρει ") + where(n);
+  const nearby = (xml, at) => {
+    const t = xml.slice(Math.max(0, at - 3000), at + 400).replace(/^[^<]*>/, "").replace(/<\/w:p>/g, " ").replace(/<[^>]*>/g, "").replace(/<[^>]*$/, "").replace(MARKS, "").replace(/\s+/g, " ").trim();
+    return t.length > 60 ? "..." + t.slice(-60) : t;
+  };
+  const enc = (s) => s.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;");
+
+  const EDGE = /^[ \t\r\n]|[ \t\r\n]$/;
+  /**
+   * Τι πρέπει να γράφει κάθε σημάδι ενός μέρους, με τη σειρά. Τιμή σπασμένη σε κομμάτια κόβεται στην ίδια θέση
+   * με το πρωτότυπο, ή αμέσως μετά αν εκεί χωρίζεται ένα γράμμα από τον τόνο του. Τιμή με πολλές γραμμές μπαίνει όλη στο πρώτο κομμάτι.
+   */
+  function plan(tpl, values) {
+    const out = [];
+    for (const [, n, cont] of tpl.matchAll(new RegExp(MARKS, "g"))) {
+      const v = values[+n];
+      if (!cont || v.includes("\n")) { out.push(cont ? [""] : v.split("\n")); continue; }
+      const limits = [...v.matchAll(/(?!\p{M}|[\udc00-\udfff\u200d\ufe0f])/gu)].map((m) => m.index), from = cont === "-" ? v.length : Number(cont.slice(1));
+      const cut = limits.find((i) => i >= from), rest = cut === undefined ? "" : v.slice(cut), prev = out[out.length - 1];
+      prev[0] = prev[0].slice(0, prev[0].length - rest.length); out.push([rest]);
+    }
+    return out;
+  }
+
+  /** Γράμμα προς γράμμα. xs(σειρά) δίνει τις γραμμές που πρέπει να υπάρχουν στο σημείο. Επιστρέφει -1 ή τη θέση της διαφοράς. */
+  function letters(tpl, out, xs) {
+    const bits = tpl.split(MARKS);          // σταθερό, αριθμός, συνέχεια, σταθερό, ...
+    const opened = [], KEEP = '<w:t xml:space="preserve">'; let at = 0;
+    for (let i = 0, k = 0; ; i += 3, k++) {
+      let fixed = bits[i];
+      const j = i + 3 < bits.length && /<w:t>[^<]*$/.test(fixed) ? fixed.lastIndexOf("<w:t>") : -1;
+      if (j >= 0) { opened.push(at + j); if (out.startsWith(KEEP, at + j)) fixed = fixed.slice(0, j) + KEEP + fixed.slice(j + 5); }
+      if (!out.startsWith(fixed, at)) { let n = 0; while (n < fixed.length && out[at + n] === fixed[n]) n++; return at + n; }
+      at += fixed.length;
+      if (i + 3 >= bits.length) {
+        if (at !== out.length) return at;
+        for (const o of opened) {                              // το xml:space υπάρχει μόνο όπου χρειάζεται, και εκεί πάντα
+          const text = out.slice(out.indexOf(">", o) + 1, out.indexOf("<", o + 1));
+          if (EDGE.test(text) !== out.startsWith(KEEP, o)) return o;
+        }
+        return -1;
+      }
+      const L = xs(k);
+      for (let j = 0; j < L.length; j++) {
+        if (j) {
+          const sep = /<\/w:t><\/w:r><\/w:p><w:p>(?:<w:pPr>(?:(?!<\/w:pPr>)[\s\S])*<\/w:pPr>|<w:pPr\/>)?<w:r>(?:<w:rPr>(?:(?!<\/w:rPr>)[\s\S])*<\/w:rPr>|<w:rPr\/>)?<w:t xml:space="preserve">/y;
+          sep.lastIndex = at; if (!sep.test(out)) return at; at = sep.lastIndex;
+        }
+        if (!out.startsWith(L[j], at)) return at;
+        at += L[j].length;
+      }
+    }
+  }
+
+  const dom = (xml) => { const d = new DOMParser().parseFromString(xml, "application/xml"); if (d.getElementsByTagName("parsererror").length) throw new Error("το αρχείο δεν διαβάζεται"); return d; };
+  const child = (e, n) => [...e.children].find((x) => x.localName === n && x.namespaceURI === W);
+  /** Χτίζει από το πρότυπο το έγγραφο που περιμένουμε. */
+  function expected(tpl, values) {
+    const todo = plan(tpl, values), d = dom(tpl), all = d.createTreeWalker(d, NodeFilter.SHOW_TEXT), list = [];
+    while (all.nextNode()) if (MARKS.test(all.currentNode.data)) list.push(all.currentNode.parentNode);
+    for (let t of list) {
+      const first = t;
+      for (let m; (m = MARKS.exec(t.textContent));) {
+        const s = t.textContent, before = s.slice(0, m.index), after = s.slice(m.index + m[0].length), L = todo.shift();
+        if (L.length === 1) { t.textContent = before + L[0] + after; continue; }
+        const run = t.parentNode, par = run.parentNode, tail = []; let last = par;
+        for (let x = run.nextSibling; x; x = x.nextSibling) tail.push(x);
+        const rest = []; for (let x = t.nextSibling; x; x = x.nextSibling) rest.push(x);
+        t.textContent = before + L[0];
+        for (let j = 1; j < L.length; j++) {
+          const p = d.createElementNS(W, "w:p"), r = d.createElementNS(W, "w:r"), n = d.createElementNS(W, "w:t");
+          n.setAttributeNS("http://www.w3.org/XML/1998/namespace", "xml:space", "preserve");
+          n.textContent = L[j] + (j === L.length - 1 ? after : "");
+          if (child(par, "pPr")) p.append(child(par, "pPr").cloneNode(true));
+          if (child(run, "rPr")) r.append(child(run, "rPr").cloneNode(true));
+          r.append(n); p.append(r); last.after(p); last = p;
+          if (j === L.length - 1) { r.append(...rest); p.append(...tail); t = n; }
+        }
+      }
+      if (EDGE.test(first.textContent) && !first.hasAttribute("xml:space")) first.setAttributeNS("http://www.w3.org/XML/1998/namespace", "xml:space", "preserve");
+    }
+    d.normalize();
+    return d;
+  }
+
+  const OPEN = /(<(dc:creator|cp:lastModifiedBy|dcterms:created|dcterms:modified|cp:lastPrinted)\b[^>]*>)([^<]*)(<\/\2>)/g;
+  /**
+   * Σύγκριση. base: πρότυπο. made: το αρχείο που ελέγχεται. values: οι τιμές ανά σημείο.
+   * old (μόνο στην εισαγωγή): το made είναι το αρχικό πρωτότυπο και old τα κομμάτια που βγήκαν από κάθε μέρος.
+   * Επιστρέφει λίστα διαφορών σε απλά ελληνικά. Κενή λίστα: ίδιο με το πρωτότυπο.
+   */
+  D.compare = async function (base, made, values, old) {
+    const out = [];
+    let a, b;
+    try { a = await parts(base); b = await parts(made); } catch (e) { return ["Το αρχείο δεν διαβάζεται σωστά."]; }
+    if (a.length !== b.length || a.some((x, i) => x.name !== b[i].name)) return ["Λείπει ή περισσεύει μέρος του εγγράφου, π.χ. κεφαλίδα ή εικόνα."];
+    for (let i = 0; i < a.length; i++) {
+      const n = a[i].name, core = /^docProps\/core\d*\.xml$/i.test(n);
+      const ta = /\.xml$/i.test(n) ? new TextDecoder("utf-8", { ignoreBOM: true }).decode(a[i].data) : "", slots = MARKS.test(ta);
+      if (!slots && equal(a[i].data, b[i].data)) { if (core && !old && [...ta.matchAll(OPEN)].some((m) => /creator|lastModifiedBy/.test(m[2]) && m[3])) out.push("Έμεινε όνομα συντάκτη στις ιδιότητες του αρχείου."); continue; }
+      const tb = new TextDecoder("utf-8", { ignoreBOM: true }).decode(b[i].data);
+      if (core) {
+        const empty = (s) => s.replace(OPEN, "$1$4");
+        if (empty(ta) !== empty(tb)) out.push("Διαφέρουν οι ιδιότητες του αρχείου.");
+        else if ([...(old ? ta : tb).matchAll(OPEN)].some((m) => /creator|lastModifiedBy/.test(m[2]) && m[3])) out.push("Έμεινε όνομα συντάκτη στις ιδιότητες του αρχείου.");
+        continue;
+      }
+      if (!slots) { out.push(differs(n) + "."); continue; }
+      const at = letters(ta, tb, old ? (k) => [old[n][k]] : ((todo) => (k) => todo[k].map(enc))(plan(ta, values)));
+      if (at >= 0) { out.push(differs(n) + ", κοντά στο «" + nearby(tb, at) + "»."); continue; }
+      try { if (!old && !expected(ta, values).documentElement.isEqualNode(dom(tb).documentElement)) out.push(differs(n) + "."); } catch (e) { out.push("Δεν διαβάζεται σωστά " + where(n) + "."); }
+    }
+    return out;
+  };
+})(window.D);
+</script>
+<script>
+/*
+ * Από την υπόθεση στο επίσημο έγγραφο: το ίδιο το πρωτότυπο του χρήστη με άλλο κείμενο μόνο στα ορισμένα σημεία.
+ * Χωρίς πρότυπο δεν βγαίνει έγγραφο. Κάθε αρχείο περνά τον έλεγχο του elegxos.js πριν δοθεί.
+ */
+(function (D) {
+  "use strict";
+  const MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+  // ---- αρχείο προτύπου: ένα .protypo με τα στοιχεία και το .docx μέσα ----
+  D.packTemplate = (t, docx) => {
+    const { id, title, category, created, modified, points, free, fields } = t;
+    return D.zip([{ name: "protypo.json", data: new TextEncoder().encode(JSON.stringify({ morfi: "protypo", ekdosi: 1, id, title, category, created, modified, points, free, fields })) }, { name: "protypo.docx", data: docx }]);
+  };
+  /** Διαβάζει πρότυπο. load: πώς ξαναδιαβάζεται το αρχείο όταν χρειαστεί. */
+  D.readTemplate = async function (load) {
+    const parts = await D.unzip(await load()), get = (n) => parts.find((f) => f.name === n), bad = () => { throw new Error("Το πρότυπο είναι χαλασμένο."); };
+    let t; try { t = JSON.parse(new TextDecoder().decode(get("protypo.json").data)); } catch (e) { bad(); }
+    if (t.morfi !== "protypo" || !get("protypo.docx")) bad();
+    if (t.ekdosi > 1) throw new Error("Το πρότυπο φτιάχτηκε με νεότερη έκδοση της εφαρμογής.");
+    const str = (x) => typeof x === "string" && !!x;
+    if (![t.points, t.free, t.fields].every(Array.isArray) || ![t.id, t.title, t.category].every(str) || !t.fields.every((f) => f && str(f.id) && str(f.label) && str(f.group) && D.HOWS[f.type])) bad();
+    const ids = new Set(D.fields.concat(t.fields).map((f) => f.id)), free = new Set(t.free.map((f) => f.id));
+    if (!t.points.length || !t.points.every((p) => p && Number.isFinite(p.len) && (p.keno || (p.free ? free.has(p.free) : ids.has(p.field))))) bad();
+    t.load = async () => { const L = await D.unzip(await load()); return L.find((f) => f.name === "protypo.docx").data; };
+    return t;
+  };
+  /** Το ανοιγμένο έγγραφο ενός προτύπου. Διαβάζεται μία φορά. */
+  D.docOf = (t) => (t.open = t.open || t.load().then(async (bytes) => {
+    const d = await D.openTemplate(bytes), m = D.marksIn(d);
+    if (m.size !== t.points.length || t.points.some((_, i) => !m.has(i))) throw new Error("Το πρότυπο είναι χαλασμένο.");
+    d.bytes = bytes; return d;
+  }).catch((e) => { t.open = null; throw e; }));
+
+  /** Φτιάχνει ένα έγγραφο. Επιστρέφει {blob} ή {diff: [διαφορές]}. Με διαφορές δεν υπάρχει αρχείο για παράδοση. */
+  D.produce = async function (c, doc) {
+    const def = D.docDef(c, doc), stop = D.check(c).filter((x) => x.doc === doc.uid && x.kind === "stop").map((x) => x.text);
+    if (!def || stop.length) return { diff: stop.length ? stop : ["Δεν υπάρχει πρότυπο."] };
+    const d = await D.docOf(def), values = D.points(c, doc, def).map((x) => x.text), out = await D.fillTemplate(d, values), diff = await D.compare(d.bytes, out, values);
+    return diff.length ? { diff } : { blob: new Blob([out], { type: MIME }) };
+  };
+
+  /**
+   * Το κείμενο ενός εγγράφου στην οθόνη, χωρίς τη μορφή του. inside(p) δίνει τα κομμάτια μιας παραγράφου.
+   * Οι γραμμές των πινάκων μένουν δίπλα δίπλα, για να διαβάζονται.
+   */
+  D.sheet = function (paras, inside) {
+    const page = D.h("div", { class: "selida" }); let story = "", row = null, cell = null, at = page, td = null;
+    for (const p of paras) {
+      if (p.story !== story) { story = p.story; row = null; page.append(D.h("p", { class: "meros" }, story)); }
+      if (p.row !== row) { row = p.row; cell = null; at = page; if (row) page.append((at = D.h("div", { class: "grammi" }))); }
+      if (row && p.cell !== cell) { cell = p.cell; at.append((td = D.h("div"))); }
+      const e = D.h("p", { class: p.box ? "plaisio" : null }, [inside(p)].flat(Infinity).map((x) => (typeof x === "string" ? x.split(/(\ufffc)/).map((t) => (t === "\ufffc" ? D.h("span", { class: "eikona" }, t) : t)) : x)));
+      e.para = p; (row ? td : page).append(e);
+    }
+    return page;
+  };
+})(window.D);
+</script>
+<script>
+/*
+ * Πρωτότυπα που βρίσκονται ήδη μέσα στη σελίδα, αν υπάρχουν. Το window.ETOIMA το γράφει το πακέτο:
+ * ένα αρχείο .protypo σε base64 για κάθε έγγραφο, με τη σειρά που εμφανίζονται.
+ */
+(function (D) {
+  "use strict";
+  const read = D.readTemplate;
+  D.readTemplate = async (load) => Object.assign(await read(load), { etoimo: false });      // το δίνει μόνο η D.loadReady, ποτέ ένα αρχείο
+
+  // Όσα έχει η σελίδα κρατούν τη σειρά του πακέτου, τα υπόλοιπα ακολουθούν με τη σειρά του αλφαβήτου
+  const set = D.setTemplates, at = (t) => (t.etoimo ? t.seira : Infinity);
+  D.setTemplates = (list) => set(list.slice().sort((a, b) => D.collate(a.category, b.category) || (at(a) === at(b) ? D.collate(a.title, b.title) : at(a) - at(b))));
+
+  /** Επιστρέφει πόσα δεν άνοιξαν. */
+  D.loadReady = async function () {
+    const ok = []; let bad = 0;
+    for (const [i, b64] of (window.ETOIMA || []).entries()) {
+      try {
+        const bytes = Uint8Array.from(atob(b64), (x) => x.charCodeAt(0));
+        ok.push(Object.assign(await D.readTemplate(async () => bytes), { etoimo: true, seira: i }));
+      } catch (e) { bad++; }
+    }
+    D.setTemplates(ok);
+    return bad;
+  };
+})(window.D);
+</script>
+<script>
+/* Ποια πεδία χρειάζονται τα πρωτότυπα της υπόθεσης. Τα υπόλοιπα ούτε φαίνονται ούτε μετρούν, αλλά ό,τι γράφτηκε μένει στην υπόθεση. */
+(function (D) {
+  "use strict";
+  const live = (c) => c.docs.filter((d) => d.on).map((d) => D.docDef(c, d)).filter(Boolean);
+  const shared = (f) => f.reuse !== false || D.isRole(f.id);
+
+  /** Κοινό πεδίο -> πρωτότυπα που το έχουν. Δύο αντίγραφα του ίδιου πρωτοτύπου μετρούν για ένα. */
+  D.used = function (c) {
+    const m = new Map();
+    for (const def of new Set(live(c))) for (const f of D.docFields(def)) if (shared(f)) m.set(f.id, (m.get(f.id) || []).concat(def));
+    return m;
+  };
+  /** Η φόρμα σε μέρη: πρώτα όσα μπαίνουν σε πολλά έγγραφα, μετά όσα μπαίνουν σε ένα. main: εδώ προστίθενται τα πρόσωπα της ομάδας. */
+  D.formParts = function (c) {
+    const m = D.used(c), defs = [...new Set(live(c))], seen = new Set();
+    const part = (def, test) => ({ def, groups: D.groups.map((g) => ({ g, fields: g.fields.filter((f) => m.has(f.id) && test(m.get(f.id))) })).filter((x) => x.fields.length)
+      .map((x) => { const main = !seen.has(x.g); seen.add(x.g); return Object.assign(x, { main }); }) });
+    return [part(null, (L) => L.length > 1)].concat(defs.map((t) => part(t, (L) => L.length === 1 && L[0] === t))).filter((p) => p.groups.length);
+  };
+  /** Ονόματα πεδίων που έχουν κάτι γραμμένο, αλλά δεν τα ζητά κανένα πρωτότυπο της υπόθεσης. */
+  D.unused = function (c) {
+    const m = D.used(c), all = [c.values].concat(Object.values(c.roles).flat().map((p) => p.values));
+    return [...new Set(all.flatMap((v) => Object.keys(v).filter((id) => !m.has(id) && !D.empty(v[id]))).map((id) => (D.byId.get(id) || { label: "Δικό σου πεδίο" }).label))];
+  };
+
+  /**
+   * Αλλαγή αδικήματος. Κάθε έγγραφο θυμάται αν έμπαινε στη δικογραφία ανά αδίκημα (sel), και η υπόθεση ποια αφαιρέθηκαν (gone).
+   * Φεύγουν μόνο όσα δεν έχουν καμία αλλαγή του χρήστη. Τα υπόλοιπα μπαίνουν στην άκρη (aside) και επιστρέφουν όπως τα άφησε.
+   */
+  const own = Object.prototype.hasOwnProperty;
+  D.setCategory = function (c, category) {
+    const was = c.category, now = category || null; if (was === now) return;
+    const copies = (d) => c.docs.filter((x) => x.docId === d.docId).length;
+    const same = (d, t) => d.on && d.name === t.title && copies(d) === 1 && !Object.keys(d.who).length
+      && !Object.values(d.values).concat(Object.values(d.free)).some((x) => !D.empty(x)) && !Object.keys(d.sel || {}).some((k) => k !== was && d.sel[k]);
+    if (was) c.docs = c.docs.filter((d) => { const t = D.docDef(c, d); return !(t && t.category === was && same(d, t)); });
+    for (const d of c.docs) {
+      const t = D.docDef(c, d), on = d.on, sel = (d.sel = Object.assign({}, d.sel));
+      if (was) sel[was] = on;
+      d.on = now && own.call(sel, now) ? sel[now] === true : !was || (t && t.category === now) ? on || d.aside === true : false;
+      if (d.on) delete d.aside; else if (on) d.aside = true;
+    }
+    c.category = now;
+    const gone = Array.isArray(c.gone) ? c.gone : [];
+    for (const t of D.templates) if (now && t.category === now && !gone.includes(t.id) && !c.docs.some((x) => x.docId === t.id)) c.docs.push(D.newDoc(t.id));
+    const at = (d) => { const i = D.templates.findIndex((t) => t.id === d.docId); return i + (d.on || (i >= 0 && D.templates[i].category === now) ? 0 : 1e6); };
+    if (was) c.docs.sort((a, b) => at(a) - at(b));
+  };
+  /** Ό,τι αφαιρεί ο χρήστης δεν ξανάρχεται μόνο του, επιστρέφει με «Προσθήκη εγγράφου». Εξαίρεση: ξένο έγγραφο που πρόσθεσε ο ίδιος εδώ, λείπει μόνο από εδώ. */
+  D.removeDoc = function (c, doc) {
+    c.docs = c.docs.filter((d) => d !== doc);
+    const t = D.docDef(c, doc), home = !t || t.category === c.category || own.call(doc.sel || {}, t.category);
+    if (home && !c.docs.some((d) => d.docId === doc.docId)) c.gone = [...new Set((Array.isArray(c.gone) ? c.gone : []).concat(doc.docId))];
+  };
+  D.addDoc = function (c, docId) {
+    const d = D.newDoc(docId); c.docs.push(d);
+    if (Array.isArray(c.gone)) c.gone = c.gone.filter((id) => id !== docId);
+    return d;
+  };
+
+  const check = D.check, NOTPL = /^Δεν υπάρχει το πρότυπο αυτού/, ORDER = "c|time.incident_date_to";
+  D.check = function (c) {
+    const m = D.used(c), v = c.values, roles = new Set([...m.keys()].map(D.prefix));
+    const dates = ["time.incident_date_from", "time.incident_date_to"].concat(v["time.incident_date_from"] === v["time.incident_date_to"] ? ["time.incident_time_from", "time.incident_time_to"] : []);
+    return check(c).map((x) => (x.kind === "stop" && NOTPL.test(x.text) ? Object.assign(x, { text: "Δεν είναι ανοιχτό το πρότυπό του" }) : x)).filter((x) => {
+      if (x.doc) return true;
+      const [kind, a, b] = x.key.split("|");
+      if (kind === "add") return roles.has(a);
+      if (x.key === ORDER && x.place === "Χρόνος" && x.text.startsWith("Το τέλος")) return dates.every((id) => m.has(id));
+      return m.has(kind === "p" ? b : a);
+    });
+  };
+})(window.D);
+</script>
+<script>
+/*
+ * Φάκελος υποθέσεων στον υπολογιστή: έτος / κατηγορία / υπόθεση / Υπόθεση.dikografia και Έγγραφα, και δίπλα ο φάκελος Πρότυπα.
+ * Γράφει μόνο μέσα στον φάκελο που διάλεξε ο χρήστης. Δεν σβήνει, δεν μετακινεί και δεν μετονομάζει τίποτα.
+ * Αν ο browser δεν δίνει πρόσβαση σε φάκελο, όλα γίνονται με λήψη και άνοιγμα αρχείων.
+ */
+(function (D) {
+  "use strict";
+  const FILE = "Υπόθεση.dikografia", DOCS = "Έγγραφα", TPL = "Πρότυπα", EXT = ".protypo";
+  const S = (D.store = { root: null, list: [], bad: [], can: typeof window.showDirectoryPicker === "function" });
+
+  /** Σφάλμα του browser σε απλά ελληνικά. */
+  D.why = function (e) {
+    const n = e && e.name;
+    if (n === "NotAllowedError") return "Δεν δόθηκε άδεια εγγραφής στον φάκελο. Δοκίμασε ξανά και πάτησε «Επεξεργασία αρχείων» ή «Να επιτρέπεται».";
+    if (n === "NoModificationAllowedError" || n === "InvalidStateError") return "Το αρχείο είναι ανοιχτό σε άλλο πρόγραμμα, π.χ. στο Word. Κλείσε το και δοκίμασε ξανά.";
+    if (n === "NotFoundError") return "Ο φάκελος ή το αρχείο δεν βρέθηκε. Ίσως μετακινήθηκε ή βγήκε ο δίσκος.";
+    if (n === "QuotaExceededError") return "Δεν υπάρχει αρκετός χώρος στον δίσκο.";
+    if (n === "SecurityError") return "Ο browser δεν επιτρέπει πρόσβαση σε φάκελο. Η αποθήκευση γίνεται με λήψη αρχείου.";
+    return e && e.message && /[α-ω]/i.test(e.message) ? e.message : "Κάτι πήγε στραβά με τα αρχεία. Τίποτα δεν χάθηκε από την οθόνη. Δοκίμασε ξανά.";
+  };
+
+  /** Ανοίγει το παράθυρο επιλογής φακέλου. true: επιλέχθηκε, false: άκυρο. */
+  S.pick = async function () {
+    let h;
+    try { h = await window.showDirectoryPicker({ id: "dikografies", mode: "readwrite", startIn: "documents" }); } catch (e) {
+      if (e.name === "AbortError") return false;
+      if (e.name === "SecurityError") S.can = false;
+      throw e;
+    }
+    S.root = h;
+    await S.scan();
+    return true;
+  };
+
+  async function allow() {
+    if (!S.root.queryPermission) return;
+    const o = { mode: "readwrite" };
+    if ((await S.root.queryPermission(o)) !== "granted" && (await S.root.requestPermission(o)) !== "granted") throw new DOMException("", "NotAllowedError");
+  }
+  async function find(dir, name, kind) {
+    try { return await (kind === "file" ? dir.getFileHandle(name) : dir.getDirectoryHandle(name)); } catch (e) {
+      if (e.name === "NotFoundError") return null;
+      if (e.name === "TypeMismatchError") return false;       // υπάρχει, αλλά άλλου είδους
+      throw e;
+    }
+  }
+  async function freeName(dir, base, ext) {
+    for (let i = 1; i < 1000; i++) {
+      const n = base + (i > 1 ? " (" + i + ")" : "") + ext;
+      if ((await find(dir, n, "file")) === null && (await find(dir, n, "dir")) === null) return n;
+    }
+    throw new Error("Υπάρχουν πάρα πολλά αρχεία με το ίδιο όνομα.");
+  }
+  /** Γράφει και ξαναδιαβάζει: «αποθηκεύτηκε» λέμε μόνο όταν το αρχείο είναι όντως ίδιο. */
+  async function put(dir, name, blob) {
+    const h = await dir.getFileHandle(name, { create: true }), w = await h.createWritable();
+    try { await w.write(blob); } catch (e) { await w.abort().catch(() => {}); throw e; }
+    await w.close();
+    const f = await h.getFile(), a = new Uint8Array(await f.arrayBuffer()), b = new Uint8Array(await blob.arrayBuffer());
+    if (a.length !== b.length || !a.every((v, i) => v === b[i])) throw new Error("Το αρχείο δεν γράφτηκε σωστά. Δοκίμασε ξανά.");
+  }
+  const entry = (c, dir, path) => Object.assign(D.summary(c), { id: c.id, dir, path });
+
+  const reader = (h) => async () => new Uint8Array(await (h.getFile ? await h.getFile() : h).arrayBuffer());
+  /** Αντίγραφα του ίδιου προτύπου: κρατά το πιο πρόσφατο. */
+  function templates(list) {
+    const by = new Map();
+    for (const t of list) if (!by.has(t.id) || String(by.get(t.id).modified) < String(t.modified)) by.set(t.id, t);
+    D.setTemplates([...by.values()].sort((a, b) => D.collate(a.category, b.category) || D.collate(a.title, b.title)));
+  }
+  /** Γράφει πρότυπο στον φάκελο «Πρότυπα». Χωρίς φάκελο το κατεβάζει. Δεν αγγίζει άλλο αρχείο εκτός από το δικό του παλιό. */
+  S.saveTemplate = async function (t, docx) {
+    const blob = D.packTemplate(t, docx); let load = reader(blob), file = null;
+    const was = D.templates.find((x) => x.id === t.id);
+    if (S.root) {
+      await allow();
+      const dir = await S.root.getDirectoryHandle(TPL, { create: true });
+      file = (was && was.file) || (await freeName(dir, D.fileName(t.title), EXT));
+      await put(dir, file, blob);
+      load = reader(await dir.getFileHandle(file));
+    } else S.download(blob, D.fileName(t.title) + EXT);
+    const neo = Object.assign(await D.readTemplate(load), { file });
+    templates(D.templates.filter((x) => x.id !== t.id).concat(neo));
+    return neo;
+  };
+
+  /** Διαβάζει τον φάκελο: έτος / κατηγορία / υπόθεση. Ό,τι δεν είναι δικό μας το αφήνει. */
+  S.scan = async function () {
+    const list = [], bad = [];
+    const walk = async (dir, depth, path) => {
+      const f = await find(dir, FILE, "file");
+      if (f) {
+        try { const file = await f.getFile(); list.push(entry(D.parseCase(await file.text()), dir, path)); } catch (e) { bad.push(path.join(" › ") || S.root.name); }
+        return;
+      }
+      if (depth === 3) return;
+      const subs = [];
+      for await (const h of dir.values()) if (h.kind === "directory" && (depth > 0 || /^\d{4}$/.test(h.name))) subs.push(h);
+      for (let i = 0; i < subs.length; i += 8) await Promise.all(subs.slice(i, i + 8).map((h) => walk(h, depth + 1, path.concat(h.name)).catch(() => bad.push(path.concat(h.name).join(" › ")))));
+    };
+    await walk(S.root, 0, []);
+    const tdir = await find(S.root, TPL, "dir"), found = [];
+    if (tdir) for await (const h of tdir.values()) {
+      if (h.kind !== "file" || !h.name.endsWith(EXT)) continue;
+      try { found.push(Object.assign(await D.readTemplate(reader(h)), { file: h.name })); } catch (e) { bad.push(TPL + " › " + h.name); }
+    }
+    templates(found.concat(D.templates.filter((t) => !t.file)));
+    S.list = list.concat(S.list.filter((x) => x.file)); S.bad = bad;
+  };
+
+  S.open = async function (x) {
+    if (x.file) return { c: D.parseCase(await x.file.text()), at: x };
+    const file = await (await x.dir.getFileHandle(FILE)).getFile(), c = D.parseCase(await file.text());
+    return { c, at: x };
+  };
+
+  /** Χωρίς φάκελο: αρχεία που διάλεξε ο χρήστης, υποθέσεις ή πρότυπα, μένουν στην οθόνη μέχρι να κλείσει η σελίδα. */
+  S.addFiles = async function (files) {
+    let n = 0, tpl = 0; const bad = [];
+    for (const f of files) {
+      if (f.name.endsWith(EXT)) { try { templates(D.templates.concat(await D.readTemplate(reader(f)))); tpl++; } catch (e) { bad.push(f.name); } continue; }
+      try { S.list.push(Object.assign(entry(D.parseCase(await f.text()), null, []), { file: f })); n++; } catch (e) { bad.push(f.name); }
+    }
+    return { n, tpl, bad };
+  };
+
+  S.download = function (blob, name) {
+    const a = D.h("a", { href: URL.createObjectURL(blob), download: name });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  };
+
+  /** Αποθήκευση. at: η θέση της υπόθεσης ή null. ask: ερώτηση όταν το αρχείο άλλαξε από αλλού. Επιστρέφει τη νέα θέση ή null. */
+  S.save = async function (c, at, ask) {
+    const was = c.modified;
+    c.modified = new Date().toISOString();
+    const blob = new Blob([JSON.stringify(c, null, 1)], { type: "application/octet-stream" });
+    try {
+      // Με επιλεγμένο φάκελο όλα γράφονται εκεί, και υπόθεση που άνοιξε από αρχείο. Ποτέ σιωπηλά στις Λήψεις.
+      if (!S.root) {
+        S.download(blob, D.fileName(c.title) + ".dikografia");
+        const x = Object.assign(entry(c, null, []), { file: blob });
+        S.list = S.list.filter((y) => y !== at).concat(x);
+        return x;
+      }
+      await allow();
+      let dir = at && !at.file && at.dir, path = at && at.path;
+      if (dir) {
+        const h = await find(dir, FILE, "file"), f = h && (await h.getFile());
+        // Όχι με την ώρα του αρχείου: τα στικάκια (FAT) τη στρογγυλεύουν
+        if (f && (await f.text().then((t) => D.parseCase(t).modified, () => "")) !== was && !(await ask())) { c.modified = was; return null; }
+      } else {
+        const year = D.yearOf(c), cat = D.fileName(c.category || D.NOCAT, 40), yd = await S.root.getDirectoryHandle(year, { create: true }), cd = await yd.getDirectoryHandle(cat, { create: true });
+        const num = D.summary(c).number, name = await freeName(cd, D.fileName((num ? num + " " : "") + c.title, 50), "");
+        dir = await cd.getDirectoryHandle(name, { create: true }); path = [year, cat, name];
+      }
+      await put(dir, FILE, blob);
+      const x = entry(c, dir, path);
+      S.list = S.list.filter((y) => y !== at).concat(x);
+      return x;
+    } catch (e) { c.modified = was; throw e; }
+  };
+
+  /** Έξοδος Word. clash: τι να γίνει αν υπάρχουν ήδη ("neo" | "pano" | null). Επιστρέφει {n, where} ή null. */
+  S.exportDocs = async function (files, at, title, clash) {
+    if (!S.root) {
+      const one = files.length === 1;
+      if (one) S.download(files[0].blob, files[0].name + ".docx");
+      else S.download(D.zip(await Promise.all(files.map(async (f) => ({ name: f.name + ".docx", data: new Uint8Array(await f.blob.arrayBuffer()) })))), D.fileName(title) + " - Έγγραφα.zip");
+      return { n: files.length, where: one ? "στις Λήψεις" : "στις Λήψεις, σε ένα αρχείο .zip" };
+    }
+    if (!at || !at.dir) throw new Error("Αποθήκευσε πρώτα την υπόθεση στον φάκελο.");
+    await allow();
+    const dir = await at.dir.getDirectoryHandle(DOCS, { create: true });
+    let how = "pano";
+    for (const f of files) if ((await find(dir, f.name + ".docx", "file")) !== null) { how = await clash(); break; }
+    if (!how) return null;
+    for (const f of files) await put(dir, how === "neo" ? await freeName(dir, f.name, ".docx") : f.name + ".docx", f.blob);
+    return { n: files.length, where: "στον φάκελο " + [S.root.name].concat(at.path, DOCS).join(" › ") };
+  };
+})(window.D);
+</script>
+<script>
+/*
+ * Οθόνη «Πρωτότυπα»: ο χρήστης φέρνει δικό του έγγραφο Word, δείχνει με το ποντίκι τι αλλάζει, ελέγχει ό,τι μένει σταθερό και αποθηκεύει.
+ * Τα παλιά στοιχεία μένουν στη μνήμη μόνο όσο είναι ανοιχτή η εισαγωγή.
+ */
+(function (D) {
+  "use strict";
+  const h = D.h, S = D.store, MARK = /\ue5d0(\d+)(-\d*|)\ue5d1/g;
+  const NEW = "+neo", FREE = "+free", KENO = "+keno";
+  let P = null;              // η ανοιχτή εισαγωγή: {d, t, pts, free, fields, title, category, step, sel, ok, dirty}
+  D.draft = () => !!P && P.dirty;
+  D.dropDraft = () => { P = null; };
+
+  const allFields = () => D.fields.concat(P.fields.filter((f) => !D.byId.has(f.id)));
+  const fieldOf = (id) => allFields().find((f) => f.id === id);
+  const nameOf = (pt) => (pt.keno ? "μένει κενό" : pt.free ? (P.free.find((x) => x.id === pt.free) || {}).label : (fieldOf(pt.field) || {}).label);
+  const oldText = (pt) => (pt.p ? pt.p.text.slice(pt.a, pt.b) : "");
+
+  // ---- λίστα ----
+  D.templatesView = function () {
+    const cats = D.categories();
+    return h("div", { class: "arxiki" }, h("div", { class: "titlobar" }, h("h1", {}, "Πρωτότυπα"),
+      h("button", { type: "button", class: "btn", onclick: D.ui.openFiles }, "Άνοιγμα αρχείου προτύπου"),
+      h("button", { type: "button", class: "btn kyrio", onclick: choose }, "Εισαγωγή εγγράφου Word")),
+    !D.templates.length && h("section", { class: "karta keni protypa" }, h("h2", {}, "Φέρε τα πρωτότυπα έγγραφα Word"),
+      h("p", {}, "Η εφαρμογή δεν φτιάχνει έγγραφα. Συμπληρώνει τα δικά σου πρωτότυπα, χωρίς να αλλάζει τίποτα άλλο πάνω τους. Μένουν στον υπολογιστή σου."),
+      h("ol", {}, ["Πάτα «Εισαγωγή εγγράφου Word» και διάλεξε ένα έγγραφο Word (.docx).", "Διάλεξε με το ποντίκι κάθε στοιχείο που αλλάζει από υπόθεση σε υπόθεση και πες τι είναι.", "Διάβασε όσα μένουν σταθερά, για να μη μείνει στοιχείο παλιάς υπόθεσης.", "Δώσε τίτλο, γράψε ως κατηγορία το αδίκημα και αποθήκευσε. Χωρίς φάκελο, το πρότυπο πάει στις Λήψεις και το ανοίγεις ξανά από εδώ."].map((t) => h("li", {}, t))),
+      h("p", { class: "simeiosi" }, "Παλιό αρχείο .doc: άνοιξέ το μία φορά στο Word, πάτα Αρχείο, Αποθήκευση ως, «Έγγραφο Word (.docx)», και σύγκρινε τα δύο με το μάτι.")),
+    cats.map((cat) => h("section", { class: "karta protypa" }, h("h2", {}, cat), h("ul", { class: "evrimata" }, D.templates.filter((t) => t.category === cat).map((t) =>
+      h("li", {}, h("button", { type: "button", onclick: () => reopen(t) }, h("strong", {}, t.title), h("span", {}, (t.points.length === 1 ? "1 σημείο" : t.points.length + " σημεία") + " · " + D.stamp(t.modified)))))))));
+  };
+
+  // ---- εισαγωγή ----
+  const choose = () => {
+    const i = h("input", { type: "file", accept: ".docx,.doc,.docm,.dotx,.dotm,.rtf,.odt", onchange: () => i.files[0] && D.ui.trying(() => start(i.files[0])) });
+    i.click();
+  };
+  async function start(file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let d; try { d = await D.openOriginal(bytes); } catch (e) { return void D.ui.dialog("Το αρχείο δεν μπορεί να γίνει πρότυπο", h("p", {}, D.why(e)), [["Εντάξει", true, "kyrio"]]); }
+    if (d.stop.length) return void D.ui.dialog("Το έγγραφο θέλει πρώτα μια διόρθωση στο Word", [h("ul", {}, d.stop.map((t) => h("li", {}, t))), h("p", {}, "Κάνε τη διόρθωση σε αντίγραφο του πρωτοτύπου, αποθήκευσέ το και δοκίμασε ξανά.")], [["Εντάξει", true, "kyrio"]]);
+    P = { d, t: null, pts: [], free: [], fields: [], title: file.name.replace(/\.docx$/i, "").trim(), category: "", step: 0, sel: null, ok: false, dirty: true };
+    D.ui.show("protypo");
+  }
+  const reopen = (t) => D.ui.trying(async () => {
+    await D.docOf(t);
+    const d = await D.openOriginal(await t.load(), true);
+    P = { d, t, pts: t.points.map((x) => Object.assign({}, x)), free: t.free.slice(), fields: t.fields.slice(), title: t.title + (t.etoimo ? " (δικό μου)" : ""), category: t.category, step: 0, sel: null, ok: false, dirty: false };
+    D.ui.show("protypo");
+  });
+
+  /** Η παράγραφος σε κομμάτια: σταθερό κείμενο ή σημείο. Κάθε κομμάτι ξέρει τη θέση του. */
+  function pieces(p) {
+    const L = [...p.text.matchAll(MARK)].map((m) => ({ a: m.index, b: m.index + m[0].length, n: +m[1], rest: !!m[2] }));
+    P.pts.forEach((pt, n) => { if (pt.p === p) L.push({ a: pt.a, b: pt.b, n }); });
+    L.sort((x, y) => x.a - y.a);
+    const out = []; let at = 0;
+    for (const x of L) { if (x.a > at) out.push({ a: at, b: x.a }); out.push(x); at = x.b; }
+    if (at < p.text.length) out.push({ a: at, b: p.text.length });
+    return out.map((x) => Object.assign(x, { s: p.text.slice(x.a, x.b) }));
+  }
+
+  // ---- επιλογή με το ποντίκι ----
+  function selection(page) {
+    const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return null;
+    const r = sel.getRangeAt(0); if (!page.contains(r.commonAncestorContainer)) return null;
+    const off = (e, node, n) => { const x = document.createRange(); x.selectNodeContents(e); x.setEnd(node, n); return x.toString().length; };
+    const out = [];
+    for (const e of page.querySelectorAll("p")) {
+      const p = e.para; if (!p || !r.intersectsNode(e)) continue;
+      let a = e.contains(r.startContainer) ? off(e, r.startContainer, r.startOffset) : 0, b = e.contains(r.endContainer) ? off(e, r.endContainer, r.endOffset) : p.text.length;
+      while (a < b && /\s/.test(p.text[a])) a++;
+      while (b > a && /\s/.test(p.text[b - 1])) b--;
+      if (b > a) out.push({ p, a, b });
+    }
+    return out.length ? out : null;
+  }
+  const busy = (x) => P.pts.some((y) => y.p === x.p && y.a < x.b && y.b > x.a) || x.p.text.slice(x.a, x.b).includes("\ue5d0") || x.p.text.slice(x.a, x.b).includes("\ue5d1");
+  function grab(page) {
+    const L = selection(page); if (!L) return;
+    try {
+      if (L.some(busy)) throw new Error("Αυτό που διάλεξες πιάνει σημείο που έχει ήδη συνδεθεί. Κάνε κλικ στο σημείο για να το αλλάξεις.");
+      P.sel = { spots: L.map((x) => Object.assign(x, D.spot(x.p, x.a, x.b))) };
+      paint();
+    } catch (e) { P.sel = null; paint(); D.ui.toast(D.why(e), true); }
+  }
+
+  /** Τι είναι το σημείο: φόρμα για νέα επιλογή ή για αλλαγή. */
+  function linkForm() {
+    const sel = P.sel, pt = sel.edit, old = pt ? oldText(pt) : sel.spots[0].p.text.slice(sel.spots[0].a, sel.spots[0].b), more = pt ? 0 : sel.spots.length - 1;
+    const opt = (v, t, on) => h("option", { value: v, selected: on }, t);
+    const now = pt ? (pt.keno ? KENO : pt.free ? "f|" + pt.free : pt.field) : "";
+    const groups = new Map(); for (const f of allFields()) groups.set(f.group, (groups.get(f.group) || []).concat(f));
+    const what = h("select", { id: "ti", onchange: () => draw() }, opt("", "Διάλεξε..."),
+      h("optgroup", { label: "Άλλο" }, opt(NEW, "Νέο δικό μου πεδίο..."), opt(FREE, "Νέο ελεύθερο κείμενο..."), P.free.map((x) => opt("f|" + x.id, "Ελεύθερο κείμενο: " + x.label, now === "f|" + x.id)), opt(KENO, "Να σβήνεται και να μένει κενό", now === KENO)),
+      [...groups].map(([g, L]) => h("optgroup", { label: D.cap(g) }, L.map((f) => opt(f.id, f.label, now === f.id)))));
+    const label = h("input", { type: "text", autocomplete: "off", maxlength: 80, id: "onoma" }), type = h("select", { id: "eidos", onchange: () => hows() }, opt("text", "Κείμενο"), opt("date", "Ημερομηνία"), opt("time", "Ώρα"), opt("number", "Αριθμός / ποσό"), opt("textarea", "Μεγάλο κείμενο"));
+    const role = h("select", { id: "poy" }, opt("", "Ένα για όλη την υπόθεση"), D.roles.map((r) => opt(r, "Ένα για κάθε: " + D.groupOf(r).toLocaleLowerCase("el"))));
+    const how = h("select", { id: "morfi" }), extra = h("div", { class: "dsoma" }), err = h("p", { class: "lathos" });
+    const kind = () => (what.value === NEW ? type.value : what.value === FREE || what.value.startsWith("f|") ? "textarea" : what.value && what.value !== KENO ? fieldOf(what.value).type : null);
+    let was = pt && pt.how;
+    function hows() {
+      const k = kind(), L = k ? D.HOWS[k] : [], g = was !== undefined && L.includes(was) ? was : k ? D.guess(k, old) : "";
+      was = undefined;
+      how.replaceChildren(...L.map((x) => opt(x, D.howName(k, x), x === g))); how.parentNode.hidden = L.length < 2;
+    }
+    const lab = (t, e) => h("label", { class: "pedio" }, h("span", {}, t), e), hl = lab("Πώς γράφεται σε αυτό το σημείο", how);
+    function draw() {
+      extra.replaceChildren(...(what.value === NEW ? [lab("Όνομα πεδίου", label), lab("Είδος", type), lab("Πόσες φορές", role)] : what.value === FREE ? [lab("Όνομα, π.χ. Κατάθεση", label)] : []), hl);
+      hows(); err.textContent = ""; if (what.value === NEW || what.value === FREE) label.focus();
+    }
+    const form = h("form", { class: "karta", onsubmit: (e) => {
+      e.preventDefault();
+      const v = what.value, name = label.value.trim();
+      if (!v) { err.textContent = "Διάλεξε τι είναι"; return what.focus(); }
+      if ((v === NEW || v === FREE) && !name) { err.textContent = "Γράψε ένα όνομα"; return label.focus(); }
+      let link;
+      if (v === KENO) link = { keno: true };
+      else if (v === FREE) {
+        let x = P.free.find((y) => D.norm(y.label) === D.norm(name)); if (!x) P.free.push((x = { id: D.uid(), label: name }));
+        link = { free: x.id };
+      } else if (v.startsWith("f|")) link = { free: v.slice(2) };
+      else if (v === NEW) {
+        const same = P.fields.find((f) => f.type === type.value && D.norm(f.label) === D.norm(name) && D.prefix(f.id) === (role.value || "dika")), f = same || D.newField(name, type.value, role.value || null);
+        if (!fieldOf(f.id)) P.fields.push(f); link = { field: f.id };
+      } else link = { field: v };
+      link.how = how.value || "";
+      connect(link);
+    } }, h("h2", {}, pt ? "Σημείο" : "Διάλεξες"), old && h("p", { class: "epilogi" }, old.length > 200 ? old.slice(0, 200) + "..." : old),
+    more > 0 && h("p", { class: "simeiosi" }, (more === 1 ? "και άλλη 1 παράγραφο. Το νέο κείμενο θα μπαίνει στην πρώτη και η άλλη θα μένει κενή." : "και άλλες " + more + " παραγράφους. Το νέο κείμενο θα μπαίνει στην πρώτη και οι άλλες θα μένουν κενές.") + " Αν δεν θέλεις κενές γραμμές, σβήσε τις στο Word πριν από την εισαγωγή."),
+    lab("Τι είναι;", what), extra, err, h("div", { class: "koumpia" }, h("button", { type: "submit", class: "btn kyrio" }, pt ? "Αλλαγή" : "Σύνδεση"),
+      pt && pt.p && h("button", { type: "button", class: "btn kindynos", onclick: () => { P.pts = P.pts.filter((x) => x !== pt); done(); } }, "Αφαίρεση"), h("button", { type: "button", class: "btn", onclick: () => { P.sel = null; paint(); } }, "Ακύρωση")));
+    draw();
+    return form;
+  }
+  const done = () => { P.sel = null; P.dirty = true; P.ok = false; getSelection().removeAllRanges(); paint(); };
+  const point = (x, link) => Object.assign({ p: x.p, a: x.a, b: x.b, len: x.b - x.a, lines: x.lines, tight: x.box || x.cell }, link);
+
+  async function connect(link) {
+    const { edit, spots } = P.sel;
+    if (edit) { ["field", "free", "keno", "how"].forEach((k) => delete edit[k]); Object.assign(edit, link); return done(); }
+    spots.forEach((x, i) => P.pts.push(point(x, i ? { keno: true, how: "" } : link)));
+    done();
+    if (spots.length > 1 || link.keno) return;
+    // Το ίδιο παλιό στοιχείο σε άλλα σημεία
+    const s = spots[0].p.text.slice(spots[0].a, spots[0].b), same = [], letter = /[\p{L}\p{N}]/u; let hard = 0;
+    if (!/[\p{L}\p{N}]{2}/u.test(s)) return;
+    for (const p of P.d.paras) for (let a = p.text.indexOf(s); a >= 0; a = p.text.indexOf(s, a + 1)) {
+      const x = { p, a, b: a + s.length };
+      if (letter.test(p.text[a - 1] || "") || letter.test(p.text[x.b] || "") || busy(x)) continue;
+      try { same.push(Object.assign(x, D.spot(p, x.a, x.b))); } catch (e) { hard++; }
+    }
+    if (hard) D.ui.toast("Το «" + s + "» υπάρχει και " + (hard === 1 ? "σε 1 σημείο που δεν αλλάζει" : "σε " + hard + " σημεία που δεν αλλάζουν") + " αυτόματα. Θα το δεις στον έλεγχο.", true);
+    if (!same.length) return;
+    if (await D.ui.dialog("Υπάρχει και αλλού", h("p", {}, "Το «" + (s.length > 80 ? s.slice(0, 80) + "..." : s) + "» υπάρχει " + (same.length === 1 ? "άλλη 1 φορά" : "άλλες " + same.length + " φορές") + ". Να συνδεθεί παντού με το ίδιο στοιχείο;"), [["Ναι, παντού", true, "kyrio"], ["Μόνο εδώ", null]])) {
+      same.forEach((x) => P.pts.push(point(x, link))); done();
+    }
+  }
+
+  // ---- τι μένει σταθερό ----
+  const DULL = new Set("ο η το οι τα του της των τον την τη στο στη στην στον στους στις στα με για από και ή αν να θα δεν που προς κατά μετά πριν σήμερα αυτός αυτή αυτό ως κύριος κυρία".split(" ").map(D.norm));
+  const DATEWORD = /^(ιανουαρι|φεβρουαρι|μαρτι|απριλι|μαι?ου$|μαιο|ιουνι|ιουλι|αυγουστ|σεπτεμβρι|οκτωβρι|νοεμβρι|δεκεμβρι|δευτερα$|τριτη$|τεταρτη$|πεμπτη$|παρασκευη$|σαββατο$|κυριακη$)/;
+  /** Αρχές λέξεων από τα παλιά στοιχεία, ώστε να φαίνεται και το ίδιο όνομα σε άλλη πτώση. */
+  function stems() {
+    const out = new Set();
+    for (const pt of P.pts) { const W = oldText(pt).match(/[\p{L}\p{N}]+/gu) || []; for (const w of W) {
+      if (W.length > 3 && /^\p{Ll}/u.test(w)) continue;                  // σε ολόκληρες προτάσεις οι πεζές λέξεις είναι συνηθισμένες
+      const n = D.norm(w); if (/^\d/.test(n) ? n.length >= 3 : n.length >= 4 && !DULL.has(n) && !DATEWORD.test(n)) out.add(/^\d/.test(n) ? n : n.slice(0, Math.max(4, n.length - 2)));
+    } }
+    return [...out];
+  }
+  function lit(text, st, count) {
+    const out = []; let at = 0;
+    for (const m of text.matchAll(/\d[\d.,:\/\-]*\d|\d|[\p{L}\p{M}]+|[.…_]{4,}|…+/gu)) {
+      const w = m[0], n = D.norm(w), num = /^\d/.test(w), word = /^\p{L}/u.test(w);
+      const old = (num || word) && st.some((x) => (num ? n.replace(/\D/g, "").includes(x) && x.length > 2 : n.startsWith(x)));
+      const cls = old ? "palio" : num || DATEWORD.test(n) ? "arithmos" : word ? (/^\p{Lu}/u.test(w) && w.length > 2 && !DULL.has(n) ? "onoma" : "") : "teleies";
+      if (!cls) continue;
+      count[cls] = (count[cls] || 0) + 1;
+      out.push(text.slice(at, m.index), h("mark", { class: cls }, w)); at = m.index + w.length;
+    }
+    return out.concat(text.slice(at));
+  }
+
+  // ---- οθόνη ----
+  let root = null, urls = [];
+  const paint = () => { const a = root.querySelector(".xarti"), y = a ? a.scrollTop : 0; build(); const b = root.querySelector(".xarti"); if (b) b.scrollTop = y; };
+  const goStep = (n) => { P.step = n; P.sel = null; build(); window.scrollTo(0, 0); };
+  D.templateView = () => { root = h("div", { class: "ypothesi" }); build(); return root; };
+
+  function build() {
+    urls.forEach((u) => URL.revokeObjectURL(u)); urls = [];
+    const bar = h("div", { class: "ybar" }, h("button", { type: "button", class: "btn", onclick: () => D.ui.go("protypa") }, "Πίσω στα πρότυπα"), h("h1", { class: "ttitlos" }, P.title || "Νέο πρότυπο"),
+      P.step === 0 ? h("button", { type: "button", class: "btn kyrio", disabled: !P.pts.length, onclick: () => goStep(1) }, "Επόμενο: έλεγχος κειμένου") : h("button", { type: "button", class: "btn", onclick: () => goStep(0) }, "Πίσω στα σημεία"));
+    root.replaceChildren(bar, h("p", { class: "simeiosi" }, "Βήμα " + (P.step + 1) + " από 2. ", P.step ? "Διάβασε όλο το κείμενο που μένει ίδιο σε κάθε έγγραφο." : "Διάλεξε με το ποντίκι κάθε στοιχείο που αλλάζει από υπόθεση σε υπόθεση. Φαίνεται μόνο το κείμενο: η μορφή του πρωτοτύπου κρατιέται ακριβώς."),
+      h("div", { class: "eisagogi" }, P.step ? review() : mark()));
+  }
+  function mark() {
+    const page = D.sheet(P.d.paras, (p) => pieces(p).map((x) => {
+      if (x.n === undefined) return x.s;
+      const pt = P.pts[x.n];
+      return h("mark", { class: "simeio" + (pt.p ? "" : " etoimo"), title: "Κλικ για αλλαγή", "data-l": x.rest ? null : nameOf(pt), tabindex: "0", role: "button", onkeydown: (e) => { if (e.key === "Enter") edit(pt); }, onclick: () => edit(pt) }, x.s);
+    }));
+    const edit = (pt) => { if (getSelection().isCollapsed) { P.sel = { edit: pt }; paint(); } };
+    page.addEventListener("mouseup", () => setTimeout(() => grab(page), 0));
+    const list = P.pts.length > 0 && h("section", { class: "karta" }, h("h2", {}, P.pts.length === 1 ? "1 σημείο" : P.pts.length + " σημεία"), h("ul", { class: "evrimata" }, P.pts.map((pt) =>
+      h("li", {}, h("button", { type: "button", onclick: () => { P.sel = { edit: pt }; paint(); const e = [...root.querySelectorAll("mark.simeio")].find((m) => m.dataset.l && m.textContent === (pt.p ? oldText(pt) : "\ue5d0" + P.pts.indexOf(pt) + "\ue5d1")); if (e) e.scrollIntoView({ block: "center" }); } },
+        h("strong", {}, nameOf(pt)), h("span", {}, oldText(pt).slice(0, 40)))))));
+    return [h("div", { class: "xarti" }, page), h("aside", { class: "forma" }, P.sel ? linkForm() : !P.pts.length && h("section", { class: "karta" }, h("h2", {}, "Πώς γίνεται"),
+      h("ol", {}, ["Σύρε το ποντίκι πάνω σε ένα όνομα, αριθμό ή ημερομηνία. Με διπλό κλικ διαλέγεις μία λέξη.", "Πες τι είναι, π.χ. «Επώνυμο μηνυτή».", "Συνέχισε με όλα όσα αλλάζουν: και στην κεφαλίδα, στο υποσέλιδο και στα πλαίσια."].map((t) => h("li", {}, t)))), list)];
+  }
+  function review() {
+    const st = stems(), n = {};
+    const page = D.sheet(P.d.paras, (p) => pieces(p).map((x) => (x.n === undefined ? lit(x.s, st, n) : x.rest ? null : h("span", { class: "thesi" }, nameOf(P.pts[x.n])))));
+    const title = h("input", { type: "text", id: "ptitlos", autocomplete: "off", maxlength: 120, value: P.title, oninput: () => { P.title = title.value; P.dirty = true; } });
+    const cat = h("input", { type: "text", id: "pkat", autocomplete: "off", maxlength: 60, value: P.category, list: "katigories", placeholder: "π.χ. το είδος της υπόθεσης", oninput: () => { P.category = cat.value; P.dirty = true; } });
+    const ok = h("input", { type: "checkbox", id: "egkrisi", checked: P.ok, onchange: () => { P.ok = ok.checked; } }), err = h("p", { class: "lathos" });
+    const key = (cls, t) => n[cls] > 0 && h("li", {}, h("mark", { class: cls }, t[0]), " " + t[1] + " (" + n[cls] + ")");
+    const pics = P.d.images.map((f) => {
+      if (!/png|jpe?g|gif|bmp|webp/.test(f.type)) return h("li", {}, "Εικόνα που δεν προβάλλεται εδώ. Δες την στο Word.");
+      const u = URL.createObjectURL(new Blob([f.data], { type: f.type })); urls.push(u); return h("li", {}, h("img", { src: u, alt: "Εικόνα του εγγράφου" }));
+    });
+    const side = h("aside", { class: "forma" },
+      n.palio > 0 && h("section", { class: "karta kindynos" }, h("h2", {}, "Έμειναν παλιά στοιχεία"), h("p", {}, n.palio === 1 ? "1 λέξη μοιάζει με στοιχείο που μόλις όρισες. Γύρνα πίσω και σύνδεσέ την, εκτός αν είναι άσχετη." : n.palio + " λέξεις μοιάζουν με στοιχεία που μόλις όρισες. Γύρνα πίσω και σύνδεσέ τες, εκτός αν είναι άσχετες.")),
+      h("section", { class: "karta" }, h("h2", {}, "Τι να προσέξεις"), h("ul", { class: "ypomnima" }, key("palio", ["Ίδιο", "μοιάζει με παλιό στοιχείο"]), key("arithmos", ["123", "αριθμοί ή ημερομηνίες"]), key("onoma", ["Όνομα", "λέξεις με κεφαλαίο, ίσως ονόματα"]), key("teleies", ["....", "κενά με τελείες χωρίς σύνδεση"])),
+        h("p", { class: "simeiosi" }, "Η σήμανση είναι μόνο βοήθεια. Μπορεί να της ξεφύγει κάτι, γι' αυτό διάβασε όλο το κείμενο.")),
+      P.d.buried.length > 0 && h("section", { class: "karta" }, h("h2", {}, "Μένουν μέσα στο αρχείο χωρίς να φαίνονται στη σελίδα"), h("ul", { class: "thammena", tabindex: "0" }, P.d.buried.map((b) => h("li", {}, h("strong", {}, b.where + ": "), b.text))),
+        h("p", { class: "simeiosi" }, "Αν κάτι είναι από άλλη υπόθεση, σβήσε το στο Word και κάνε ξανά την εισαγωγή. Για τις ιδιότητες: Αρχείο, Πληροφορίες, «Έλεγχος για ζητήματα», «Έλεγχος εγγράφου».", P.d.buried.some((b) => b.user) && " Το ίδιο και για το όνομα χρήστη του Word. Αν εμφανιστεί ξανά μετά τη νέα εισαγωγή, δεν σβήστηκε και θα αντιγράφεται σε κάθε έγγραφο.")),
+      pics.length > 0 && h("section", { class: "karta" }, h("h2", {}, "Εικόνες που μένουν ίδιες"), h("ul", { class: "eikones" }, pics), h("p", { class: "simeiosi" }, "Αν μια εικόνα έχει υπογραφή ή στοιχεία άλλης υπόθεσης, αφαίρεσέ την στο Word και κάνε ξανά την εισαγωγή.")),
+      h("form", { class: "karta", onsubmit: (e) => { e.preventDefault(); D.ui.trying(() => save(err, title, cat)); } }, h("h2", {}, "Αποθήκευση"),
+        h("label", { class: "pedio" }, h("span", {}, "Τίτλος εγγράφου"), title), h("label", { class: "pedio" }, h("span", {}, "Κατηγορία"), cat), h("datalist", { id: "katigories" }, D.categories().map((c) => h("option", { value: c }))),
+        h("label", { class: "tik" }, ok, "Διάβασα όλο το κείμενο που μένει και δεν έχει στοιχεία άλλης υπόθεσης"), err,
+        h("div", { class: "koumpia" }, h("button", { type: "submit", class: "btn kyrio" }, "Αποθήκευση προτύπου"))));
+    return [h("div", { class: "xarti" }, page), side];
+  }
+
+  async function save(err, title, cat) {
+    const T = P.title.trim(), typed = P.category.trim(), C = D.categories().find((c) => D.norm(c) === D.norm(typed)) || typed, no = (t, e) => { err.textContent = t; e.focus(); }, mine = P;
+    err.textContent = "";
+    if (!T) return no("Γράψε τίτλο", title);
+    if (!C) return no("Γράψε κατηγορία", cat);
+    if (!P.ok) return no("Διάβασε το κείμενο και βάλε το σημάδι για να συνεχίσεις", root.querySelector("#egkrisi"));
+    const mineOld = P.t && !P.t.etoimo; let id = mineOld ? P.t.id : D.uid();
+    const twin = D.templates.find((t) => t.id !== id && !t.etoimo && D.norm(t.title) === D.norm(T) && D.norm(t.category) === D.norm(C));
+    if (twin) {
+      const a = await D.ui.dialog("Υπάρχει ήδη πρότυπο με αυτόν τον τίτλο", h("p", {}, "Με την αντικατάσταση, οι υποθέσεις που το χρησιμοποιούν θα πάρουν το νέο. Τα έγγραφα που έχουν ήδη βγει δεν αλλάζουν."), [["Κράτα και τα δύο", "neo", "kyrio"], ["Αντικατάσταση", "pano", "kindynos"], ["Ακύρωση", null]]);
+      if (!a) return; if (a === "pano") id = twin.id;
+    }
+    // Φτιάχνεται από τα bytes του πρωτοτύπου και συγκρίνεται αμέσως με αυτό
+    const { bytes, old } = await D.makeTemplate(P.d, P.pts), tried = P.pts.map(() => "Δοκιμή");
+    let diff = await D.compare(bytes, P.d.bytes, null, old);
+    if (!diff.length) diff = await D.compare(bytes, await D.fillTemplate(await D.openTemplate(bytes), tried), tried);
+    if (diff.length) return void D.ui.dialog("Το πρότυπο δεν αποθηκεύτηκε", [h("p", {}, "Ο έλεγχος βρήκε διαφορά από το πρωτότυπο:"), h("ul", {}, diff.map((t) => h("li", {}, t)))], [["Εντάξει", true, "kyrio"]]);
+    const used = new Set(P.pts.map((x) => x.field || x.free)), now = new Date().toISOString();
+    const t = { id, title: T, category: C, created: mineOld ? P.t.created : now, modified: now,
+      points: P.pts.map(({ field, free, keno, how, len, lines, tight }) => ({ field, free, keno, how, len, lines: !!lines, tight: !!tight })),
+      free: P.free.filter((x) => used.has(x.id)), fields: allFields().filter((f) => used.has(f.id) && !window.KATALOGOS.pedia.some((x) => x.id === f.id)) };
+    await S.saveTemplate(t, bytes);
+    if (P === mine) { P = null; D.ui.show("protypa"); }
+    D.ui.toast(S.root ? "Το πρότυπο είναι ίδιο με το πρωτότυπο και αποθηκεύτηκε στον φάκελο «Πρότυπα»." : "Το πρότυπο είναι ίδιο με το πρωτότυπο και στάλθηκε στις Λήψεις. Την επόμενη φορά άνοιξέ το με το «Άνοιγμα αρχείου προτύπου».");
+  }
+})(window.D);
+</script>
+<script>
+/* Η οθόνη: επιλογή αδικήματος, υποθέσεις, κοινά στοιχεία, έγγραφα, έλεγχος και έξοδος. */
+(function (D) {
+  "use strict";
+  const h = D.h, S = D.store, $ = (id) => document.getElementById(id);
+  const V = { view: "home", q: "", year: "", cat: "", gaps: "", sort: "modified", up: false, c: null, at: null, dirty: false, tab: 0, doc: null, peek: false, saving: false };
+  D.view = V;
+  const TABS = ["Κοινά στοιχεία", "Έγγραφα", "Έλεγχος και έξοδος"];
+
+  // ---- μηνύματα και διάλογοι ----
+  function toast(text, bad) {
+    const e = h("div", { class: "minyma" + (bad ? " kako" : "") }, text, h("button", { type: "button", class: "apla", "aria-label": "Κλείσιμο μηνύματος", onclick: () => e.remove() }, "×"));
+    if (!bad) document.querySelectorAll(".minyma:not(.kako)").forEach((x) => x.remove());   // κρατάμε μόνο το τελευταίο
+    $("minymata").append(e);
+    setTimeout(() => e.remove(), bad ? 15000 : 7000);
+  }
+  /** buttons: [[κείμενο, τιμή, "kyrio"|"kindynos"|""]]. Με Esc επιστρέφει null. */
+  function dialog(title, body, buttons, onok) {
+    return new Promise((res) => {
+      let val = null;
+      const form = h("form", { method: "dialog" }, h("h2", { id: "dt" }, title), h("div", { class: "dsoma" }, body),
+        h("div", { class: "dkoumpia" }, buttons.map(([t, v, cls]) => h("button", { type: cls === "kyrio" ? "submit" : "button", class: "btn " + (cls || ""), onclick: (e) => { e.preventDefault(); done(v); } }, t))));
+      const d = h("dialog", { "aria-labelledby": "dt" }, form);
+      const end = () => { d.remove(); res(val); };      // αμέσως: το «close» μπορεί να αργήσει και στο μεταξύ να αλλάξει η οθόνη
+      const done = (v) => { if (onok && v && !onok(v)) return; val = v; d.close(); end(); };
+      form.addEventListener("submit", (e) => { e.preventDefault(); const b = buttons.find((x) => x[2] === "kyrio"); if (b) done(b[1]); });
+      d.addEventListener("close", end);
+      document.body.append(d);
+      d.showModal();
+      const first = d.querySelector("input,select,.kyrio"); if (first) first.focus();
+    });
+  }
+  const say = (title, text) => dialog(title, h("p", {}, text), [["Εντάξει", true, "kyrio"]]);
+  async function trying(fn) { try { return await fn(); } catch (e) { toast(D.why(e), true); return undefined; } }
+
+  /** Πριν φύγουμε από υπόθεση με αλλαγές. true: μπορούμε να φύγουμε. */
+  async function leave() {
+    if (V.view === "protypo") {
+      if (D.draft() && !(await dialog("Το πρότυπο δεν έχει αποθηκευτεί", h("p", {}, "Αν φύγεις τώρα, όσα σημεία όρισες χάνονται. Το αρχείο σου στο Word δεν πειράζεται."), [["Συνέχεια εδώ", null, "kyrio"], ["Έξοδος χωρίς αποθήκευση", true, "kindynos"]]))) return false;
+      D.dropDraft();
+    }
+    if (!V.dirty) return true;
+    const a = await dialog("Υπάρχουν μη αποθηκευμένες αλλαγές", h("p", {}, "Αν συνεχίσεις χωρίς αποθήκευση, οι τελευταίες αλλαγές στην υπόθεση «" + V.c.title + "» χάνονται."),
+      [["Αποθήκευση", "save", "kyrio"], ["Συνέχεια χωρίς αποθήκευση", "drop", "kindynos"], ["Ακύρωση", null]]);
+    if (a === "save") return await save();
+    if (a === "drop") { V.dirty = false; return true; }
+    return false;
+  }
+  window.addEventListener("beforeunload", (e) => { if (V.dirty || D.draft()) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---- πεδίο ----
+  /** get/set πάνω στην υπόθεση. Το key συνδέει το πεδίο με τον έλεγχο κενών και την προεπισκόπηση. */
+  function field(f, label, key, get, set) {
+    const id = "x" + key.replace(/[^\w]/g, "_"), v = get(), area = f.type === "textarea";
+    const shown = f.type === "date" ? D.showDate(v) : f.type === "number" ? D.show(f, v) : D.empty(v) ? "" : String(v);
+    const err = h("span", { class: "lathos", id: id + "e" });
+    const mark = () => { const w = D.wrong(f, get()); err.textContent = w; e.toggleAttribute("aria-invalid", !!w); if (w) { e.setAttribute("aria-invalid", "true"); e.setAttribute("aria-describedby", id + "e"); } else e.removeAttribute("aria-describedby"); };
+    const read = (t) => (f.type === "date" ? D.readDate(t) : f.type === "time" ? D.readTime(t) : null) || t;
+    const e = h(area ? "textarea" : "input", {
+      id, "data-key": key, autocomplete: "off", spellcheck: "false", writingsuggestions: "false", rows: area ? (f.big ? 9 : 2) : null, type: area ? null : "text",
+      inputmode: f.type === "number" ? "decimal" : null, placeholder: f.type === "date" ? "ΗΗ/ΜΜ/ΕΕΕΕ" : f.type === "time" ? "ΩΩ:ΛΛ" : null, value: shown, "aria-required": f.required ? "true" : null,
+      oninput: () => { set(read(e.value)); if (err.textContent) mark(); changed(); },
+      onblur: () => { if (f.type === "date") e.value = D.showDate(get()); if (f.type === "time" && D.isTime(get())) e.value = get(); mark(); },
+    });
+    const quick = f.id.startsWith("time.") && (f.type === "date" || f.type === "time") && h("button", {
+      type: "button", class: "apla grigora", "aria-label": (f.type === "date" ? "Σήμερα" : "Τώρα") + " στο πεδίο " + label,
+      onclick: () => { const t = f.type === "date" ? D.today() : D.now(); set(t); e.value = f.type === "date" ? D.showDate(t) : t; mark(); changed(); e.focus(); },
+    }, f.type === "date" ? "Σήμερα" : "Τώρα");
+    mark();
+    return h("div", { class: "pedio t-" + f.type + (f.big ? " megalo" : "") }, h("label", { for: id }, label, f.required && h("span", { class: "ypo", title: "Απαραίτητο" }, " *")), h("div", { class: "mesa" }, e, quick), err);
+  }
+
+  function changed() { V.dirty = true; paintState(); refresh(); }
+  let tick = 0;
+  /** Ό,τι αλλάζει ζωντανά ενώ γράφει ο χρήστης, χωρίς να ξαναφτιαχτεί η φόρμα. */
+  function refresh() { if (!tick) tick = requestAnimationFrame(() => { tick = 0; if (V.view === "case") live(); }); }
+  let live = () => {};
+
+  // ---- κεφαλίδα ----
+  function header() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    $("kefalida").replaceChildren(
+      h("button", { type: "button", class: "marka", onclick: home, title: "Αρχική σελίδα" }, "Δικογραφίες"),
+      h("div", { class: "fakelos" }, S.root ? [h("span", { class: "ftext" }, "Φάκελος: ", h("strong", {}, S.root.name)), h("button", { type: "button", class: "apla", onclick: pickFolder }, "Αλλαγή")] : null),
+      ...[["home", "Αρχική"], ["protypa", "Πρωτότυπα"]].map(([v, t]) => h("button", { type: "button", class: "apla", "aria-current": (V.view === v || V.view === { home: "case", protypa: "protypo" }[v]) ? "page" : null, onclick: () => goView(v) }, t)),
+      h("button", { type: "button", class: "apla", onclick: help }, "Συντομεύσεις"),
+      h("button", { type: "button", class: "apla", onclick: () => {
+        const t = dark ? "light" : "dark"; document.documentElement.dataset.theme = t;
+        header();
+      } }, dark ? "Φωτεινό θέμα" : "Σκούρο θέμα"));
+  }
+  function help() {
+    const ver = document.querySelector("meta[name=ekdosi]");      // το βάζει το πακέτο
+    const L = [["Ctrl + S", "Αποθήκευση υπόθεσης"], ["Alt + N", "Επιλογή αδικήματος για νέα υπόθεση"], ["Alt + A", "Αναζήτηση στις υποθέσεις"], ["Alt + 1, 2, 3", "Κοινά στοιχεία, Έγγραφα, Έλεγχος και έξοδος"], ["Enter", "Επόμενο πεδίο"], ["Ctrl + Enter", "Ακόμα ένα πρόσωπο ή αντικείμενο στην ίδια ομάδα"], ["Esc", "Κλείσιμο παραθύρου"]];
+    dialog("Συντομεύσεις πληκτρολογίου", h("div", {}, h("dl", { class: "plhktra" }, L.map(([k, t]) => [h("dt", {}, k), h("dd", {}, t)])), ver && h("p", { class: "simeiosi" }, "Έκδοση εφαρμογής: " + ver.content)), [["Κλείσιμο", true, "kyrio"]]);
+  }
+
+  // ---- φάκελος ----
+  async function pickFolder() {
+    if (!(await leave())) return;
+    const was = S.root;
+    const ok = await trying(() => S.pick());
+    if (ok === undefined && !S.can) toast("Μπορείς να δουλέψεις κανονικά: η αποθήκευση γίνεται με λήψη αρχείου.");
+    if (ok || S.root !== was) { V.c = V.at = null; V.view = V.view === "case" || V.view === "home" ? "home" : "protypa"; }
+    else if (V.view === "case") return;
+    render();
+    if (ok && S.bad.length) toast("Δεν διαβάστηκαν: " + S.bad.join(", "), true);
+  }
+  const pickFiles = (accept) => {
+    const i = h("input", { type: "file", multiple: true, accept, onchange: () => trying(() => addFiles([...i.files])) });
+    i.click();
+  };
+  const openFiles = () => pickFiles(".dikografia,.protypo"), openTemplates = () => pickFiles(".protypo");
+  /** Πρώτα τα πρότυπα και μετά οι υποθέσεις, με όποια σειρά κι αν τα έδωσε ο υπολογιστής. Μία υπόθεση ανοίγει αμέσως, η ήδη ανοιχτή συνεχίζει όπως ήταν. */
+  async function addFiles(files) {
+    const isTpl = (f) => f.name.endsWith(".protypo"), r = await S.addFiles(files.filter(isTpl).concat(files.filter((f) => !isTpl(f)))), x = S.list[S.list.length - 1];
+    if (r.tpl) for (const y of S.list) if (y.file) Object.assign(y, D.summary(D.parseCase(await y.file.text())));      // οι εκκρεμότητες της λίστας μετρήθηκαν χωρίς αυτά
+    render();
+    if (r.bad.length) toast("Δεν είναι αρχεία αυτής της εφαρμογής: " + r.bad.join(", "), true);
+    if (r.n === 1 && (V.view !== "case" || (await leave()))) await openCase(x);
+    else if (V.view === "case" && r.tpl) focusFirst();
+    const L = V.view === "case" ? lost(V.c) : [], n = [r.tpl && many(r.tpl, "πρότυπο", "πρότυπα"), r.n > 1 && r.n + " υποθέσεις"].filter(Boolean);
+    if (n.length) toast((r.tpl + (r.n > 1 ? r.n : 0) === 1 ? "Άνοιξε " : "Άνοιξαν ") + n.join(" και ") + "." + (L.length ? " Λείπουν ακόμα: " + L.join(", ") + "." : ""));
+  }
+  /** Έγγραφα της δικογραφίας που το πρότυπό τους δεν είναι ανοιχτό. */
+  const lost = (c) => [...new Set(c.docs.filter((d) => d.on && !D.docDef(c, d)).map((d) => d.name || "Έγγραφο χωρίς όνομα"))];
+  const tplButton = (cls) => h("button", { type: "button", class: "btn " + (cls || ""), onclick: openTemplates }, "Άνοιγμα προτύπων");
+  function lostCard(c) {
+    const L = lost(c); if (!L.length && D.templates.length) return null;
+    return h("section", { class: "karta leipoun", "aria-labelledby": "leipoun" }, h("h2", { id: "leipoun" }, D.templates.length ? "Λείπουν πρότυπα της υπόθεσης" : "Δεν είναι ανοιχτά τα πρότυπα"),
+      h("p", {}, "Τα στοιχεία της υπόθεσης είναι εδώ, δεν χάθηκε τίποτα. Άνοιξε τα αρχεία .protypo για να συνεχίσεις. " + (S.root ? "Δεν βρέθηκαν στον υποφάκελο «Πρότυπα»." : "Είναι στις Λήψεις ή στον υποφάκελο «Πρότυπα» του φακέλου σου.") + " Μπορείς να διαλέξεις πολλά μαζί."),
+      L.length > 0 && h("p", {}, "Χρειάζονται: " + L.join(", ") + "."), h("div", { class: "koumpia" }, tplButton("kyrio")));
+  }
+
+  // ---- αρχική ----
+  const show = (v) => { V.view = v; V.c = V.at = null; render(); window.scrollTo(0, 0); };
+  async function goView(v) { if (await leave()) show(v); }
+  const home = () => goView("home");
+  const COLS = [["title", "Υπόθεση"], ["category", "Κατηγορία"], ["number", "Αριθμός"], ["date", "Συμβάν"], ["first", "Πρώτο πρόσωπο"], ["gaps", "Εκκρεμότητες"], ["modified", "Τελευταία αλλαγή"]];
+  const compare = D.collate;
+
+  function homeView() {
+    const years = [...new Set(S.list.map((x) => x.year))].sort().reverse(), cats = [...new Set(S.list.map((x) => x.category))].sort(compare);
+    if (!years.includes(V.year)) V.year = "";
+    if (!cats.includes(V.cat)) V.cat = "";
+    const sel = (label, key, opts) => h("label", { class: "filtro" }, label, h("select", { onchange: (e) => { V[key] = e.target.value; rows(); } }, opts.map(([v, t]) => h("option", { value: v, selected: V[key] === v }, t))));
+    const body = h("tbody"), count = h("p", { class: "plithos", role: "status" }), heads = h("tr");
+    const clean = h("button", { type: "button", class: "apla", onclick: () => { V.q = V.year = V.cat = V.gaps = ""; render(); $("anaz").focus(); } }, "Καθαρισμός φίλτρων");
+
+    function rows() {
+      const words = D.norm(V.q).split(/\s+/).filter(Boolean);
+      const L = S.list.filter((x) => (!V.year || x.year === V.year) && (!V.cat || x.category === V.cat) && (!V.gaps || (V.gaps === "nai") === x.gaps > 0) && words.every((w) => x.text.includes(w)));
+      L.sort((a, b) => {
+        const p = a[V.sort], q = b[V.sort];
+        if ((p === "") !== (q === "")) return p === "" ? 1 : -1;       // τα κενά πάντα στο τέλος
+        return (typeof p === "number" ? p - q : compare(p, q)) * (V.up ? 1 : -1);
+      });
+      heads.replaceChildren(...COLS.map(([k, t]) => h("th", { scope: "col", class: "c-" + k, "aria-sort": V.sort === k ? (V.up ? "ascending" : "descending") : null },
+        h("button", { type: "button", onclick: () => { V.up = V.sort === k ? !V.up : !["modified", "date", "gaps"].includes(k); V.sort = k; rows(); heads.querySelector(".c-" + k + " button").focus(); } }, t, h("span", { "aria-hidden": "true" }, V.sort === k ? (V.up ? " ▲" : " ▼") : "")))));
+      body.replaceChildren(...L.map((x) => h("tr", { onclick: () => openCase(x) },
+        h("td", {}, h("button", { type: "button", class: "titlos", onclick: (e) => { e.stopPropagation(); openCase(x); } }, x.title)),
+        h("td", {}, x.category), h("td", {}, x.number), h("td", {}, D.showDate(x.date)), h("td", {}, x.first),
+        h("td", {}, x.gaps ? h("span", { class: "sima prosoxi" }, x.gaps + (x.gaps === 1 ? " σημείο" : " σημεία")) : h("span", { class: "sima kalo" }, "Πλήρης")), h("td", {}, D.stamp(x.modified)))));
+      if (!L.length) body.append(h("tr", { class: "adeio" }, h("td", { colspan: COLS.length }, "Καμία υπόθεση δεν ταιριάζει. Δοκίμασε λιγότερες λέξεις ή καθάρισε τα φίλτρα.")));
+      const on = V.q || V.year || V.cat || V.gaps;
+      count.textContent = on ? L.length + " από " + S.list.length + " υποθέσεις" : S.list.length === 1 ? "1 υπόθεση" : S.list.length + " υποθέσεις";
+      clean.hidden = !on;
+    }
+    const card = (cat) => {
+      const L = D.templates.filter((t) => t.category === cat);
+      return h("section", { class: "karta adikima" }, h("h2", {}, cat),
+        h("ol", {}, L.map((t) => h("li", {}, t.title))),
+        h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn kyrio", "aria-label": "Νέα υπόθεση: " + cat, onclick: () => newCase(cat) }, "Νέα υπόθεση")));
+    };
+    const cats2 = D.categories();
+    const choose = cats2.length > 0 && h("div", { class: "adikimata" }, cats2.map(card));
+    const empty = !cats2.length && h("section", { class: "karta keni" }, h("h2", {}, "Φέρε τα πρωτότυπα έγγραφα Word"), h("p", {}, "Για κάθε πρωτότυπο δείχνεις τι αλλάζει και διαλέγεις σε ποιο αδίκημα ανήκει. Μετά διαλέγεις αδίκημα, γράφεις μία φορά όσα επαναλαμβάνονται και μπαίνουν σε όλα τα έγγραφά του. Τίποτα άλλο δεν αλλάζει πάνω τους."),
+      h("p", {}, "Τα έχεις ήδη ετοιμάσει; Άνοιξε τα αρχεία .protypo που έχεις αποθηκεύσει, όλα μαζί."),
+      h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn kyrio", onclick: () => goView("protypa") }, "Εισαγωγή πρωτοτύπων"), tplButton()));
+    const folder = !S.root && S.can && h("section", { class: "karta xekinima" }, h("h2", {}, "Φάκελος υποθέσεων, προαιρετικά"),
+      h("p", {}, "Χωρίς φάκελο, υποθέσεις, πρότυπα και έγγραφα πάνε στις Λήψεις, και τα πρότυπα τα ανοίγεις ξανά κάθε φορά. Με φάκελο, κάθε υπόθεση μπαίνει σε υποφάκελο ανά έτος και κατηγορία. Μη διαλέξεις φάκελο που ανεβαίνει στο OneDrive ή σε άλλο cloud."),
+      h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn", onclick: pickFolder }, "Επιλογή φακέλου")));
+
+    const table = S.list.length ? [
+      h("div", { class: "filtra" },
+        h("label", { class: "filtro anaz" }, "Αναζήτηση", h("input", { id: "anaz", type: "search", autocomplete: "off", value: V.q, placeholder: "Όνομα, αριθμός, τόπος, τίτλος", oninput: (e) => { V.q = e.target.value; rows(); } })),
+        sel("Έτος", "year", [["", "Όλα"]].concat(years.map((y) => [y, y]))), sel("Κατηγορία", "cat", [["", "Όλες"]].concat(cats.map((y) => [y, y]))), sel("Πληρότητα", "gaps", [["", "Όλες"], ["nai", "Με εκκρεμότητες"], ["oxi", "Πλήρεις"]]), clean),
+      count, h("div", { class: "pinakas" }, h("table", { onkeydown: (e) => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp" || !e.target.classList.contains("titlos")) return;
+        const L = [...body.querySelectorAll(".titlos")], n = L[L.indexOf(e.target) + (e.key === "ArrowDown" ? 1 : -1)];
+        e.preventDefault(); if (n) n.focus();
+      } }, h("thead", {}, heads), body))]
+      : S.root && h("p", { class: "simeiosi" }, "Ο φάκελος δεν έχει ακόμα υποθέσεις.");
+    const E = h("div", { class: "arxiki" }, h("div", { class: "titlobar" }, h("h1", {}, cats2.length ? "Διάλεξε αδίκημα" : "Δικογραφίες"),
+      S.root && h("button", { type: "button", class: "btn", onclick: () => trying(async () => { await S.scan(); render(); toast("Η λίστα διαβάστηκε ξανά."); }) }, "Ανανέωση λίστας"),
+      h("button", { type: "button", class: "btn", onclick: openFiles }, "Άνοιγμα υπόθεσης από αρχείο")), choose, empty, (S.root || S.list.length > 0) && h("h2", {}, "Υποθέσεις"), table, folder);
+    if (S.list.length) rows();
+    return E;
+  }
+
+  function catSelect(value, onchange) {
+    const cats = D.categories(); if (value && !cats.includes(value)) cats.push(value);
+    return h("select", { onchange: (e) => onchange(e.target.value) }, h("option", { value: "" }, D.NOCAT), cats.map((c) => h("option", { value: c, selected: c === value }, c)));
+  }
+  async function newCase(cat) {
+    if (!(await leave())) return;
+    V.c = D.newCase(cat + " " + D.showDate(D.today()), cat); V.at = null; V.dirty = false; V.view = "case"; V.tab = 0; V.doc = null;
+    people(V.c); render(); focusFirst();
+  }
+  /** Ένα πρόσωπο για κάθε ρόλο που ζητούν τα έγγραφα. */
+  function people(c) { for (const x of D.gaps(c)) if (x.key.startsWith("add|")) c.roles[x.key.slice(4)].push(D.newPerson()); }
+  async function openCase(x) {
+    const r = await trying(() => S.open(x)); if (!r) return;
+    V.c = r.c; V.at = r.at; V.dirty = false; V.view = "case"; V.tab = 0; V.doc = null; render(); focusFirst();
+  }
+  const focusFirst = () => { const e = document.querySelector(".forma input, .forma textarea"); if (e) e.focus({ preventScroll: true }); };
+
+  // ---- υπόθεση ----
+  async function save() {
+    if (V.saving || !V.c) return false;
+    V.saving = true; paintState();
+    const c = V.c, text = JSON.stringify(c);
+    const at = await trying(() => S.save(c, V.at, () => dialog("Το αρχείο άλλαξε από αλλού", h("p", {}, "Η υπόθεση αποθηκεύτηκε από άλλο παράθυρο ή υπολογιστή αφού την άνοιξες. Αν συνεχίσεις, κρατιέται μόνο αυτό που βλέπεις τώρα."), [["Ακύρωση", null, "kyrio"], ["Αντικατάσταση", true, "kindynos"]])));
+    V.saving = false;
+    if (at) {
+      V.at = at;
+      const now = JSON.parse(JSON.stringify(c)), then = JSON.parse(text); now.modified = then.modified = null;
+      V.dirty = JSON.stringify(now) !== JSON.stringify(then);              // έγραψε κάτι όσο αποθηκευόταν
+      toast(at.dir ? "Αποθηκεύτηκε στον φάκελο " + at.path.join(" › ") : "Το αρχείο στάλθηκε στις Λήψεις. Έλεγξε ότι κατέβηκε πριν κλείσεις τη σελίδα.");
+    }
+    paintState();
+    return !!at && !V.dirty;
+  }
+  function paintState() {
+    const e = $("katastasi"); if (!e) return;
+    e.textContent = V.saving ? "Αποθηκεύεται..." : V.dirty ? "Μη αποθηκευμένες αλλαγές" : V.c.modified ? "Αποθηκεύτηκε " + D.stamp(V.c.modified) : "";
+    e.className = V.dirty ? "sima prosoxi" : "sima kalo"; e.hidden = !e.textContent;
+    document.title = (V.dirty ? "• " : "") + "Δικογραφίες";      // χωρίς τίτλο υπόθεσης: ο τίτλος σελίδας μένει στο ιστορικό του Edge
+  }
+
+  function caseView() {
+    const c = V.c;
+    const title = h("input", { class: "ttitlos", "aria-label": "Τίτλος υπόθεσης", autocomplete: "off", maxlength: 120, value: c.title, oninput: (e) => { c.title = e.target.value.trim() || "Χωρίς τίτλο"; changed(); }, onblur: (e) => (e.target.value = c.title) });
+    const tabs = h("div", { class: "kartelaki", role: "tablist", onkeydown: (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) go(null, (V.tab + d + 3) % 3); } },
+      TABS.map((t, i) => h("button", { type: "button", role: "tab", id: "tab" + i, "aria-controls": "panel", "aria-selected": String(V.tab === i), tabindex: V.tab === i ? null : "-1", onclick: () => go(null, i) }, t, i === 2 && h("span", { id: "tabgaps", class: "metritis" }))));
+    const panel = h("div", { id: "panel", role: "tabpanel", "aria-labelledby": "tab" + V.tab }, [formTab, docsTab, outTab][V.tab]());
+    return h("div", { class: "ypothesi" }, h("div", { class: "ybar" },
+      h("button", { type: "button", class: "btn", onclick: home }, "Πίσω στην αρχική"), title,
+      (D.templates.length > 0 || c.category) && h("label", { class: "filtro" }, h("span", { class: "kryfo" }, "Κατηγορία"), catSelect(c.category, (v) => { D.setCategory(c, v); people(c); V.doc = null; V.dirty = true; render(); })), h("span", { id: "katastasi", role: "status" }), h("button", { type: "button", class: "btn kyrio", onclick: save, title: "Ctrl + S" }, "Αποθήκευση")), lostCard(c), tabs, panel);
+  }
+  function paintGaps() { const n = D.gaps(V.c).length, e = $("tabgaps"); if (e) { e.textContent = n || ""; e.title = n ? n + " εκκρεμότητες" : ""; e.hidden = !n; } }
+
+  /** Πηγαίνει σε καρτέλα ή ακριβώς στο πεδίο με το κλειδί. */
+  function go(key, tab) {
+    const [kind, a] = key ? key.split("|") : [];
+    if (["d", "f", "w"].includes(kind)) { V.tab = 1; V.doc = a; } else if (kind) V.tab = 0;
+    else V.tab = tab;
+    render();
+    if (!key) { window.scrollTo(0, 0); return $("tab" + V.tab).focus({ preventScroll: true }); }
+    const e = document.querySelector('[data-key="' + CSS.escape(key) + '"]') || document.querySelector(".forma input, .forma textarea");
+    if (e) { e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true }); e.classList.add("edo"); setTimeout(() => e.classList.remove("edo"), 1600); }
+  }
+
+  // ---- 1. κοινά στοιχεία ----
+  function formTab() {
+    const c = V.c, marks = new Map(), need = new Set(good(c).flatMap((d) => D.points(c, d, D.docDef(c, d)).map((x) => x.key)));
+    const star = (f, key) => Object.assign({}, f, { required: need.has(key) });
+    const parts = D.formParts(c).map((p) => Object.assign(p, { groups: p.groups.filter((x) => !x.g.role || x.main || c.roles[x.g.role].length) })).filter((p) => p.groups.length), flat = parts.flatMap((p) => p.groups), one = new Set(good(c).map((d) => d.docId)).size === 1;
+    const name = (p) => (!p.def ? "Σε περισσότερα έγγραφα" : one ? p.def.title : "Μόνο στο «" + p.def.title + "»");
+    const nav = h("nav", { class: "omades", "aria-label": "Ομάδες στοιχείων" }, parts.map((p) => [h("p", { class: "meros" }, name(p)), p.groups.map((x) => {
+      const m = h("span", { class: "metritis" }), i = flat.indexOf(x); marks.set(x, m);
+      return h("button", { type: "button", onclick: () => { const s = $("om" + i); s.scrollIntoView({ block: "start" }); const e = s.querySelector("input,textarea,button"); if (e) e.focus({ preventScroll: true }); } }, h("span", {}, D.cap(x.g.name)), m);
+    })]));
+    const addPerson = (role) => {
+      const p = D.newPerson(); c.roles[role].push(p); changed(); render();
+      const e = document.querySelector('[data-key^="p|' + p.uid + '"]'); if (e) { e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true }); }
+    };
+    const dropPerson = async (role, p, i) => {
+      if (Object.values(p.values).some((v) => !D.empty(v)) && !(await dialog("Αφαίρεση", h("p", {}, "Να αφαιρεθεί «" + D.personName(role, p, i) + "» με όλα τα στοιχεία του;"), [["Αφαίρεση", true, "kindynos"], ["Ακύρωση", null, "kyrio"]]))) return;
+      c.roles[role] = c.roles[role].filter((x) => x !== p);
+      // Δικό του έγγραφο χωρίς τίποτα γραμμένο φεύγει, αν υπάρχει άλλο ίδιο. Αλλιώς μένει και θέλει νέα επιλογή.
+      for (const d of c.docs.slice()) if ((d.who[role] || []).includes(p.uid)) {
+        if (written(d)) continue;      // κρατά τον παλιό σύνδεσμο: αλλιώς ό,τι γράφτηκε για τον έναν θα έβγαινε στο όνομα του άλλου
+        delete d.who[role];
+        if (c.docs.some((x) => x !== d && x.docId === d.docId)) c.docs = c.docs.filter((x) => x !== d);
+      }
+      changed(); render();
+    };
+    const names = [];
+    const section = (x) => {
+      const g = x.g, i = flat.indexOf(x);
+      return h("section", { class: "karta", id: "om" + i, "data-role": g.role, "aria-labelledby": "omt" + i }, h("h2", { id: "omt" + i }, D.cap(g.name)),
+        !g.role && h("div", { class: "plegma" }, x.fields.map((f) => field(star(f, "c|" + f.id), f.label, "c|" + f.id, () => c.values[f.id], (v) => (c.values[f.id] = v)))),
+        g.role && c.roles[g.role].map((p, n) => {
+          const nm = h("h3", {}); names.push([nm, g.role, p, n]);
+          return h("div", { class: "prosopo", role: "group", "aria-label": D.groupOf(g.role) + " " + (n + 1) }, h("div", { class: "pkef" }, nm, x.main && h("button", { type: "button", class: "apla", "aria-label": "Αφαίρεση: " + D.groupOf(g.role) + " " + (n + 1), onclick: () => dropPerson(g.role, p, n) }, "Αφαίρεση")),
+            h("div", { class: "plegma" }, x.fields.map((f) => field(star(f, "p|" + p.uid + "|" + f.id), D.short(f), "p|" + p.uid + "|" + f.id, () => p.values[f.id], (v) => (p.values[f.id] = v)))));
+        }),
+        g.role && x.main && h("button", { type: "button", class: "btn prosthiki", "data-key": "add|" + g.role, onclick: () => addPerson(g.role) }, D.addLabel(g.role)));
+    };
+    const secs = parts.map((p) => [h("h2", { class: "meros" }, name(p)), p.groups.map(section)]);
+    // όσα αλλάζουν από έγγραφο σε έγγραφο γράφονται στην καρτέλα του
+    const apart = good(c).map((d) => { const def = D.docDef(c, d); return [d, D.docFields(def).filter((f) => f.reuse === false && !D.isRole(f.id)).concat(def.free).map((f) => f.label)]; }).filter(([, L]) => L.length);
+    const toDoc = (d) => h("button", { type: "button", class: "apla", onclick: () => { V.doc = d.uid; go(null, 1); } }, D.docTitle(c, d));
+    if (apart.length) secs.push(h("section", { class: "karta" }, h("h2", {}, "Γράφονται χωριστά σε κάθε έγγραφο"), h("ul", { class: "xorista" }, apart.map(([d, L]) => h("li", {}, toDoc(d), ": " + L.join(", "))))));
+    const gone = lost(c).length > 0 || !D.templates.length;      // τότε το λέει η κάρτα πάνω από τις καρτέλες
+    if (!parts.length && !apart.length && !gone) secs.push(h("section", { class: "karta" }, h("h2", {}, good(c).length ? "Δεν υπάρχει κάτι για συμπλήρωση" : "Δεν υπάρχουν ακόμα πεδία"),
+      h("p", {}, good(c).length ? "Τα πρωτότυπα αυτής της υπόθεσης δεν έχουν σημεία που αλλάζουν." : "Διάλεξε αδίκημα στο πάνω μέρος, ή έγγραφα στην καρτέλα «Έγγραφα». Εδώ φαίνονται μόνο τα στοιχεία που ζητούν.")));
+    const extra = D.unused(c);
+    if (extra.length) secs.push(h("p", { class: "simeiosi" }, (gone ? "Στην υπόθεση είναι γραμμένα και στοιχεία που δεν φαίνονται όσο λείπουν πρότυπα: " : "Έχεις γράψει και στοιχεία που δεν ζητούν αυτά τα έγγραφα. Μένουν στην υπόθεση: ") + extra.join(", ") + "."));
+    const form = h("div", { class: "forma", onkeydown: (e) => {
+      if (e.key !== "Enter" || !e.ctrlKey) return;
+      const s = e.target.closest("section[data-role]"); if (s && s.dataset.role) { e.preventDefault(); addPerson(s.dataset.role); }
+    } }, secs);
+    live = () => {
+      const all = D.gaps(c); paintGaps();
+      for (const [e, r, p, n] of names) e.textContent = c.roles[r].length > 1 || D.personName(r, p, n) !== D.groupOf(r) + " " + (n + 1) ? n + 1 + ". " + D.personName(r, p, n) : D.groupOf(r);
+      for (const [x, m] of marks) {
+        const r = x.g.role, keys = new Set(r ? c.roles[r].flatMap((p) => x.fields.map((f) => "p|" + p.uid + "|" + f.id)).concat(x.main ? "add|" + r : []) : x.fields.map((f) => "c|" + f.id)), n = all.filter((y) => !y.doc && keys.has(y.key)).length;
+        m.textContent = n || (r && !c.roles[r].length ? "" : "✓"); m.className = "metritis" + (n ? "" : " ok"); m.title = n ? n + " εκκρεμότητες" : m.textContent ? "Χωρίς εκκρεμότητες" : "";
+      }
+    };
+    const on = c.docs.filter((d) => d.on), strip = on.length > 0 && h("section", { class: "karta egla", "aria-label": "Έγγραφα της υπόθεσης" }, h("strong", {}, on.length === 1 ? "1 έγγραφο:" : on.length + " έγγραφα:"), on.map(toDoc), h("span", { class: "simeiosi kryfo" }, "Κάθε στοιχείο το γράφεις μία φορά."));
+    return [strip, h("div", { class: "dyo" }, nav, form)];
+  }
+
+  // ---- 2. έγγραφα ----
+  const written = (d) => Object.values(d.values).concat(Object.values(d.free)).some((v) => !D.empty(v));
+  const good = (c) => c.docs.filter((d) => d.on && D.docDef(c, d));
+  const many = (n, one, more) => (n === 1 ? "1 " + one : n + " " + more);
+  /** Τι λείπει από ένα έγγραφο: κλειδί πεδίου -> όνομα. */
+  const missing = (c, d) => new Map(D.points(c, d, D.docDef(c, d)).filter((x) => x.key && D.empty(x.v)).map((x) => [x.key, x.who ? D.groupOf(x.who) + ": δεν έχει προστεθεί" : x.label]));
+  const points = (L) => h("ul", {}, [...new Set(L)].map((t) => h("li", {}, t)));
+
+  /** Τι πρέπει να ξέρει ο χρήστης πριν βγουν έγγραφα. Επιστρέφει όσα μπορούν να βγουν ή null. */
+  async function sure(list) {
+    const c = V.c, all = D.check(c), ids = new Set(list.map((d) => d.uid)), stop = all.filter((x) => x.kind === "stop" && ids.has(x.doc)), ok = list.filter((d) => !stop.some((x) => x.doc === d.uid));
+    const halt = stop.length > 0 && [h("p", {}, ok.length ? "Δεν θα βγουν ακόμα αυτά:" : "Πρώτα χρειάζεται:"), points(stop.map((x) => x.place + ". " + x.text))];
+    if (!ok.length) { if (await dialog("Το έγγραφο δεν μπορεί να βγει ακόμα", halt, [["Πήγαινέ με εκεί", true, "kyrio"], ["Κλείσιμο", null]])) go(stop[0].key); return null; }
+    const keno = ok.flatMap((d) => [...missing(c, d).values()]), keys = new Set(ok.flatMap((d) => D.points(c, d, D.docDef(c, d)).map((x) => x.key)));
+    const bad = all.filter((x) => x.kind === "elegxos" && keys.has(x.key)), mine = (k) => all.filter((x) => x.kind === k && ok.some((d) => d.uid === x.doc)), makry = mine("makry"), where = (x) => x.text + (list.length > 1 ? " (" + x.place + ")" : "");
+    if (!halt && !keno.length && !bad.length && !makry.length) return ok;
+    const go2 = await dialog(keno.length || bad.length || halt ? "Υπάρχουν εκκρεμότητες" : "Μεγαλύτερο κείμενο από το πρότυπο", [halt,
+      keno.length > 0 && [h("p", {}, "Θα μείνουν κενά στο έγγραφο:"), points(keno)], bad.length > 0 && [h("p", {}, "Θέλουν διόρθωση:"), points(bad.map((x) => x.text))],
+      makry.length > 0 && [h("p", {}, "Είναι αρκετά μεγαλύτερα από ό,τι είχε το πρότυπο. Η μορφή δεν αλλάζει, αλλά μπορεί να αλλάξει γραμμή ή σελίδα. Έλεγξέ τα στο Word:"), points(makry.map(where))]],
+      keno.length || bad.length || halt ? [["Θα τα συμπληρώσω", null, "kyrio"], ["Συνέχεια έτσι", true]] : [["Συνέχεια", true, "kyrio"], ["Ακύρωση", null]]);
+    return go2 ? ok : null;
+  }
+  async function word(list) {
+    const c = V.c, ok = await sure(list); if (!ok) return;
+    if (S.root && (!V.at || !V.at.dir) && !(await save())) return;      // χρειάζεται ο φάκελος της υπόθεσης
+    const used = new Set(), files = [], fail = [];
+    for (const d of ok) {
+      const base = D.fileName(String(c.docs.indexOf(d) + 1).padStart(2, "0") + " " + D.docTitle(c, d).replace(/: /, " - "), 60); let n = base; for (let k = 2; used.has(n); k++) n = base + " (" + k + ")"; used.add(n);
+      let r; try { r = await D.produce(c, d); } catch (e) { r = { diff: [D.why(e)] }; }
+      if (r.blob) files.push({ name: n, blob: r.blob }); else fail.push([n, r.diff]);
+    }
+    const r = files.length ? await trying(() => S.exportDocs(files, V.at, c.title, () => dialog("Υπάρχουν ήδη έγγραφα με το ίδιο όνομα", h("p", {}, "Αν τα έχεις αλλάξει στο Word, κράτα και τα δύο για να μη χαθούν οι αλλαγές."), [["Κράτα και τα δύο", "neo", "kyrio"], ["Αντικατάσταση παλιών", "pano", "kindynos"], ["Ακύρωση", null]]))) : null;
+    if (!r && !fail.length) return;
+    await dialog(fail.length ? "Κάποια έγγραφα δεν βγήκαν" : r.n === 1 ? "Το έγγραφο είναι έτοιμο" : "Τα έγγραφα είναι έτοιμα", [
+      r && [h("ul", { class: "apotelesma" }, files.map((f) => h("li", {}, h("span", {}, f.name), h("span", { class: "sima kalo" }, "Ίδιο με το πρότυπο")))), h("p", {}, (r.n === 1 ? "Μπήκε " : "Μπήκαν ") + r.where + ". Μόνο τα πεδία έχουν άλλο κείμενο. " + (r.n === 1 ? "Άνοιξέ το στο Word για να το δεις και να το τυπώσεις." : "Άνοιξέ τα στο Word για να τα δεις και να τα τυπώσεις."))],
+      fail.map(([n, L]) => [h("p", {}, h("strong", {}, n), ": δεν παραδόθηκε, γιατί διαφέρει από το πρότυπο ή δεν διαβάστηκε."), points(L)])], [["Εντάξει", true, "kyrio"]]);
+  }
+
+  function docsTab() {
+    const c = V.c, doc = c.docs.find((d) => d.uid === V.doc) || c.docs[0] || null, def = doc && D.docDef(c, doc), marks = [];
+    const pick = (id) => { V.doc = id; render(); const e = document.querySelector(".dlist [aria-current]"); if (e) e.focus({ preventScroll: true }); };
+    const list = h("nav", { class: "omades dlist", "aria-label": "Έγγραφα υπόθεσης" },
+      c.docs.map((d) => { const m = h("span", { class: "metritis" }), n = h("span", {}); marks.push([d, m, n]); return h("button", { type: "button", class: d.on ? "" : "ektos", "aria-current": d === doc ? "true" : null, onclick: () => pick(d.uid) }, n, m); }),
+      D.templates.length > 0 && h("label", { class: "filtro" }, "Προσθήκη εγγράφου", h("select", { onchange: (e) => { const d = D.addDoc(c, e.target.value); V.dirty = true; pick(d.uid); } }, h("option", { value: "" }, "Διάλεξε..."),
+        D.categories().map((k) => h("optgroup", { label: k }, D.templates.filter((t) => t.category === k).map((t) => h("option", { value: t.id }, t.title)))))));
+    const drop = h("button", { type: "button", class: "apla", onclick: async () => {
+      if (written(doc) && !(await dialog("Αφαίρεση εγγράφου", h("p", {}, "Να αφαιρεθεί το έγγραφο με όσα έγραψες σε αυτό;"), [["Αφαίρεση", true, "kindynos"], ["Ακύρωση", null, "kyrio"]]))) return;
+      D.removeDoc(c, doc); V.doc = null; V.dirty = true; render();
+    } }, "Αφαίρεση από την υπόθεση");
+
+    let mid;
+    if (!doc) mid = h("section", { class: "karta keni" }, h("h2", {}, "Δεν υπάρχουν ακόμα έγγραφα"), D.templates.length ? h("p", {}, "Διάλεξε κατηγορία στο πάνω μέρος ή πρόσθεσε ένα έγγραφο από τη λίστα αριστερά.")
+      : h("p", {}, "Άνοιξε πρώτα τα πρότυπα και μετά διάλεξε έγγραφα."));
+    else if (!def) mid = h("section", { class: "karta" }, h("h2", {}, D.docTitle(c, doc)), h("p", {}, "Το πρότυπό του δεν είναι ανοιχτό, γι' αυτό δεν βγαίνει. Με το «Άνοιγμα προτύπων» συνεχίζει από εκεί που έμεινε." + (doc.on ? "" : " Τώρα είναι εκτός δικογραφίας.")), !doc.on && D.templates.length > 0 && h("div", { class: "koumpia" }, tplButton()), written(doc) && h("p", {}, "Όσα είχες γράψει μένουν εδώ:"), Object.values(doc.values).concat(Object.values(doc.free)).filter((v) => !D.empty(v)).map((v) => h("p", { class: "simeiosi" }, String(v))), drop);
+    else {
+      const own = D.docFields(def).filter((f) => f.reuse === false && !D.isRole(f.id));
+      // όσοι δεν έχουν ήδη δικό τους έγγραφο αυτού του είδους
+      const rest = (r) => c.roles[r].filter((p) => !c.docs.some((d) => d !== doc && d.docId === doc.docId && D.personOf(c, d, r) === p));
+      mid = h("section", { class: "karta" }, h("h2", {}, def.title),
+        h("label", { class: "tik" }, h("input", { type: "checkbox", checked: doc.on, onchange: (e) => { doc.on = e.target.checked; delete doc.aside; V.dirty = true; render(); } }), "Μπαίνει στη δικογραφία"),
+        D.docRoles(def).map((r) => {
+          const L = c.roles[r], key = "w|" + doc.uid + "|" + r, now = D.personOf(c, doc, r);
+          if (!L.length) return h("p", {}, D.groupOf(r) + ": δεν έχει προστεθεί. ", h("button", { type: "button", class: "apla", onclick: () => go("add|" + r) }, D.addLabel(r)));
+          if (L.length < 2 && now) return null;
+          return h("div", { class: "pedio poios" }, h("label", { for: "poios" + r }, "Για ποιον είναι: " + D.groupOf(r).toLocaleLowerCase("el")),
+            h("select", { id: "poios" + r, "data-key": key, onchange: (e) => { if (e.target.value) doc.who[r] = [e.target.value]; else delete doc.who[r]; V.dirty = true; go(key); } }, h("option", { value: "" }, "Διάλεξε..."), L.map((p, i) => h("option", { value: p.uid, selected: p === now }, i + 1 + ". " + D.personName(r, p, i)))),
+            rest(r).length > 1 && h("button", { type: "button", class: "btn", onclick: () => {
+              const at = c.docs.indexOf(doc), R = rest(r), first = R.includes(now) ? now : R[0]; doc.who[r] = [first.uid];
+              c.docs.splice(at + 1, 0, ...R.filter((p) => p !== first).map((p) => { const d = D.newDoc(doc.docId); d.who = Object.assign({}, doc.who, { [r]: [p.uid] }); return d; }));
+              V.doc = doc.uid; V.dirty = true; render();
+            } }, "Χωριστό έγγραφο για καθέναν"));
+        }),
+        own.length > 0 && h("div", { class: "plegma" }, own.map((f) => field(Object.assign({}, f, { required: true }), f.label, "d|" + doc.uid + "|" + f.id, () => doc.values[f.id], (v) => (doc.values[f.id] = v)))),
+        def.free.map((x) => field({ id: x.id, type: "textarea", big: true, required: true }, x.label, "f|" + doc.uid + "|" + x.id, () => doc.free[x.id], (v) => (doc.free[x.id] = v))), drop);
+    }
+    const box = h("div", { class: "xarti" });
+    const side = def && h("aside", { class: "proep", "aria-label": "Προεπισκόπηση κειμένου" }, h("div", { class: "pbar" }, h("h2", {}, "Μόνο το κείμενο"), h("button", { type: "button", class: "btn kyrio", onclick: () => word([doc]) }, "Έγγραφο Word")),
+      h("p", { class: "mikro" }, "Η μορφή, οι εικόνες και οι σελίδες φαίνονται στο Word."), box);
+    let open = null;
+    const draw = () => {
+      if (!open) return;
+      const L = D.points(c, doc, def), y = box.scrollTop, to = (x) => ({ type: "button", title: "Κλικ για αλλαγή: " + x.label, onclick: () => go(x.key) });
+      box.replaceChildren(D.sheet(open.paras, (p) => D.cut(p.text).map((x) => (typeof x === "string" ? x : !L[x].key ? null : D.empty(L[x].text) ? h("button", Object.assign(to(L[x]), { class: "leipei" }), (L[x].who && c.roles[L[x].who].length ? "Διάλεξε για ποιον: " : "Λείπει: ") + L[x].label) : h("span", Object.assign(to(L[x]), { class: "timi", type: null }), L[x].text)))));
+      box.scrollTop = y;
+    };
+    if (def) D.docOf(def).then((d) => { open = d; draw(); }, (e) => box.replaceChildren(h("p", { class: "simeiosi" }, D.why(e))));
+    live = () => {
+      const stop = D.check(c).filter((x) => x.kind === "stop"); paintGaps(); draw();
+      for (const [d, m, n] of marks) { const k = d.on ? new Set((D.docDef(c, d) ? [...missing(c, d).keys()] : []).concat(stop.filter((x) => x.doc === d.uid).map((x) => x.key + x.text.replace(/^Διάλεξε.*/, "")))).size : 0; n.textContent = D.docTitle(c, d); m.textContent = d.on ? k || "✓" : "εκτός"; m.className = "metritis" + (k ? "" : d.on ? " ok" : " oudetero"); }
+    };
+    return h("div", { class: (def ? "tria" : "dyo") + (V.peek ? " peek" : "") }, list, h("div", { class: "forma" }, def && h("button", { type: "button", class: "btn monostena", onclick: () => { V.peek = true; render(); } }, "Κείμενο και έξοδος"), mid), def && h("div", { class: "pside" }, h("button", { type: "button", class: "btn monostena", onclick: () => { V.peek = false; render(); } }, "Πίσω στα πεδία"), side));
+  }
+
+  // ---- 3. έλεγχος και έξοδος ----
+  function outTab() {
+    const c = V.c, all = D.check(c), of = (k) => all.filter((x) => x.kind === k), docs = good(c), n = D.gaps(c).length;
+    live = paintGaps;
+    const part = (title, L) => L.length > 0 && [h("h3", {}, title + " (" + L.length + ")"), h("ul", { class: "evrimata" }, L.map((x) => h("li", {}, h("button", { type: "button", onclick: () => go(x.key) }, h("strong", {}, x.text), h("span", {}, x.place)))))];
+    return h("div", { class: "dyoisa" },
+      h("section", { class: "karta" }, h("h2", {}, "Έλεγχος"), n ? h("p", {}, "Πάτησε μια γραμμή για να πας κατευθείαν στο πεδίο.") : h("p", { class: "sima kalo" }, "Όλα τα απαραίτητα στοιχεία είναι συμπληρωμένα."),
+        part("Δεν αφήνουν το έγγραφο να βγει", of("stop")), part("Λείπουν στοιχεία", of("keno")), part("Θέλουν έλεγχο", of("elegxos")), part("Αρκετά μεγαλύτερα από το πρότυπο", of("makry")),
+        of("makry").length > 0 && h("p", { class: "simeiosi" }, "Το μεγαλύτερο κείμενο μπορεί να αλλάξει γραμμή ή σελίδα. Η εφαρμογή δεν μικραίνει γράμματα και δεν κόβει κείμενο. Δες το στο Word.")),
+      h("section", { class: "karta" }, h("h2", {}, "Έξοδος"), docs.length ? [h("p", {}, docs.length === 1 ? "Θα βγει 1 έγγραφο:" : "Θα βγουν " + docs.length + " έγγραφα:"), h("ol", {}, docs.map((d) => h("li", {}, D.docTitle(c, d)))),
+        h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn kyrio", onclick: () => word(docs) }, docs.length === 1 ? "Έγγραφο Word" : "Όλα σε Word")),
+        h("p", { class: "simeiosi" }, "Κάθε έγγραφο συγκρίνεται με το πρότυπό του πριν σου δοθεί. Η εκτύπωση γίνεται από το Word.")]
+        : h("p", {}, lost(c).length ? "Τα έγγραφα βγαίνουν μόλις ανοίξουν τα πρότυπά τους." : "Δεν υπάρχουν ακόμα έγγραφα για έξοδο.")));
+  }
+
+  // ---- πληκτρολόγιο: με τη θέση του πλήκτρου, ώστε να δουλεύει και με ελληνικά ----
+  document.addEventListener("keydown", (e) => {
+    if (document.querySelector("dialog[open]")) { if (e.ctrlKey && (e.code === "KeyS" || e.code === "KeyP")) e.preventDefault(); return; }
+    const ctrl = e.ctrlKey && !e.altKey && !e.shiftKey, alt = e.altKey && !e.ctrlKey && !e.shiftKey;
+    const run = (f) => { e.preventDefault(); if (!e.repeat) f(); };
+    if (ctrl && e.code === "KeyS") return run(() => V.view === "case" && save());
+    if (ctrl && e.code === "KeyP") return run(() => toast("Η εκτύπωση γίνεται από το Word: βγάλε πρώτα το έγγραφο και άνοιξέ το εκεί."));
+    if (alt && e.code === "KeyN") return run(async () => { if (V.view !== "home") await home(); const e = document.querySelector(".adikima .btn"); if (e) e.focus(); });
+    if (alt && e.code === "KeyA") return run(async () => { if (V.view !== "home") await home(); if ($("anaz")) $("anaz").focus(); });
+    if (alt && V.view === "case" && /^Digit[123]$/.test(e.code)) return run(() => go(null, +e.code[5] - 1));
+    if (V.view === "case" && e.key === "Enter" && !e.ctrlKey && !e.altKey && e.target.matches(".forma input[type=text]")) {
+      const L = [...document.querySelectorAll(".forma input[type=text], .forma textarea, .forma .prosthiki")], n = L[L.indexOf(e.target) + 1];
+      e.preventDefault(); if (n) n.focus();
+    }
+  });
+
+  function render() {
+    const y = V.view === "case" ? window.scrollY : 0, was = document.querySelector(".dlist"), ly = was ? was.scrollTop : 0;
+    header(); live = () => {};
+    $("kyrio").replaceChildren({ case: caseView, home: homeView, protypa: D.templatesView, protypo: D.templateView }[V.view]());
+    if (V.view === "case") { paintState(); live(); } else document.title = "Δικογραφίες";
+    window.scrollTo(0, y);
+    const L = document.querySelector(".dlist"), cur = L && L.querySelector("[aria-current]");      // το επιλεγμένο έγγραφο μένει ορατό στη λίστα
+    if (cur) {
+      L.scrollTop = ly;
+      const a = cur.getBoundingClientRect(), b = L.getBoundingClientRect();
+      if (a.top < b.top) L.scrollTop -= b.top - a.top; else if (a.bottom > b.bottom) L.scrollTop += a.bottom - b.bottom;
+    }
+  }
+  D.ui = { toast, dialog, trying, show, go: goView, openFiles, pickFolder };
+  D.loadReady().then((bad) => { render(); if (bad) toast("Δεν άνοιξαν " + bad + " από τα πρότυπα. Φόρτωσε ξανά τη σελίδα.", true); });
+})(window.D);
+</script>
+</body>
+</html>
