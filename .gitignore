@@ -1,0 +1,9 @@
+# Κανένα έγγραφο από το αρχείο δεν μπαίνει στο repo. Τα πρότυπα μπαίνουν μόνο καθαρισμένα, μέσα στο index.html.
+*.doc
+*.DOC
+*.docx
+*.pdf
+*.protypo
+*.dikografia
+ergasia/
+__pycache__/
