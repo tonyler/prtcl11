@@ -163,6 +163,23 @@ def hash_(s):
     return h
 
 
+def mia_lista(xml, simeia):
+    """Τα συνημμένα είναι ένα σημείο σε κάθε διαβιβαστικό, όσα κι αν είναι. Οι άλλες γραμμές της παλιάς λίστας φεύγουν.
+
+    Αν δίπλα σε γραμμή της λίστας στεκόταν υπογραφή, μένει μόνη της κάτω από τη λίστα.
+    """
+    out = []
+    for old, target, *rest in simeia:
+        if not target.startswith("syn:"):
+            out.append([old, target, *rest])
+            continue
+        n, prin = target.split(":")[1:3]
+        rx = ".*?".join(re.escape(x) for x in old.split("…"))
+        esoxi = next(m[1] for p in Meros(xml).paras for m in [re.match(r"( *)" + rx, p["text"])] if m)
+        out.append([esoxi + old, f"syn:1:{esoxi}{prin}:last"] if n == "1" else [old, "keno"])
+    return out
+
+
 def vgale_paragrafous(xml, simeia):
     """Πρόταση της παλιάς υπόθεσης που πιάνει ολόκληρη παράγραφο φεύγει μαζί με την παράγραφο: αλλιώς μένει κενή γραμμή."""
     menoun, n = [], 0
@@ -181,7 +198,7 @@ def simeiose(key, spec, koina):
     z = zipfile.ZipFile(os.path.join(ERGASIA, "docx", spec["pigi"] + ".docx"))
     parts = katharise({n: z.read(n) for n in z.namelist()})
     parts["word/document.xml"] = enimerose(key, parts["word/document.xml"].decode("utf-8")).encode("utf-8")      # κείμενα νόμου όπως ισχύουν
-    parts["word/document.xml"], simeia, vgikan = (lambda r: (r[0].encode("utf-8"), r[1], r[2]))(vgale_paragrafous(parts["word/document.xml"].decode("utf-8"), spec["simeia"]))
+    parts["word/document.xml"], simeia, vgikan = (lambda r: (r[0].encode("utf-8"), r[1], r[2]))(vgale_paragrafous(parts["word/document.xml"].decode("utf-8"), mia_lista(parts["word/document.xml"].decode("utf-8"), spec["simeia"])))
     mera = {n: Meros(b.decode("utf-8")) for n, b in parts.items() if STORY.search(n)}
     flat = [(n, p) for n, m in mera.items() for p in m.paras]
     for _, p in flat:

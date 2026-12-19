@@ -37,6 +37,8 @@ def elegxe(per, pedia, P):
         z = zipfile.ZipFile(docx)
         marks = {int(m[1]) for n in z.namelist() if n.startswith("word/") and n.endswith(".xml") for m in MARK.finditer(z.read(n).decode())}
         assert marks == set(range(len(t["points"]))), (k, "σημεία")
+        syn = [p for p in t["points"] if p.get("field") == "case.attachments"]
+        assert len(syn) == ("diavivastiko" in k) and all(p["thesi"] == 1 and p["last"] and p["lines"] for p in syn), (k, "τα συνημμένα είναι μία λίστα, χωρίς σταθερές γραμμές")
     n = 0
     for r in per:
         assert all(e["protypo"] in P for e in r["eggrafa"])
