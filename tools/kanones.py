@@ -25,6 +25,44 @@ SYN = {
     "somatiki_erevna": ("Μία (1) Έκθεση Σωματικής Έρευνας.", "Εκθέσεις Σωματικής Έρευνας."), "akinitopoiisi": ("Μία (1) Έκθεση Ακινητοποίησης Οχήματος.", "Εκθέσεις Ακινητοποίησης Οχήματος."),
     **{k: ENORKI for k in ("enorki", "astynomikos", "reyma_astynomikos", "apati_astynomikos", "listeia_enorki", "listeia_astynomikos")},
 }
+# ---- Κοινά έντυπα, διαφορετικές φράσεις ----
+# Το διαβιβαστικό (ένα με γνωστό, ένα με άγνωστο δράστη) και το Β.Α.Σ. (ένα) είναι ίδια για όλα τα αδικήματα. Ό,τι αλλάζει είναι μόνο εδώ.
+# Κάθε φράση: γραμμές (πότε μπαίνει, κείμενο). {πεδίο|μορφή} παίρνει την τιμή της υπόθεσης. {πεδίο?} είναι προαιρετικό: όσο είναι κενό, η γραμμή του λείπει από το Word.
+# Πότε: οι απαντήσεις (syllipsi, gnostos, ...), οι σημαίες του αδικήματος πιο κάτω, και polloi = πάνω από ένας κατηγορούμενος. «!» σημαίνει όχι.
+FRASEIS = {
+    "arxi": [(["sxet"], "ΣΧΕΤ: {case.sxet?}\n      "), ([], "Υποβάλλεται")],
+    "sylifthi": [
+        (["syllipsi", "!polloi"], ", {fylo:suspect:ο οποίος|η οποία} συνελήφθη την {arrest.date|d-m-yyyy} και περί ώρα {arrest.time|HH:MM}’ {arrest.place_in}"),
+        (["syllipsi", "polloi"], ", οι οποίοι συνελήφθησαν την {arrest.date|d-m-yyyy} και περί ώρα {arrest.time|HH:MM}’ {arrest.place_in}")],
+    "praxi": [([], "»"), (["!syllipsi"], ", πράξη που έλαβε χώρα {case.pote} {place.incident_in}"), (["!syllipsi", "pathon"], ", σε βάρος {complainant.gen}"), ([], ".")],
+    "ti": [([], "{case.ti_diavivastiko}"), (["syllipsi"], "\n     {case.entoli?}")],
+    "egine": [
+        ([], "{case.egine}"), (["energeies"], "\n       {case.energeies?}"),
+        (["prospatheies"], "\n       Σχετικά αναφέρεται ότι οι μέχρι σήμερα προσπάθειες της Υπηρεσίας μας, για {case.prospatheia}, δεν οδήγησαν σε θετικά αποτελέσματα."
+                           "\n       Οι προσπάθειες μας θα συνεχισθούν και σε θετική περίπτωση θα επανέλθουμε με νεότερη αναφορά μας.")],
+    "koinopoiisi": [(["koinopoiisi"], "\n\nΚΟΙΝΟΠΟΙΕΙΤΑΙ:\n{case.koinopoiisi?}")],
+    "vas_ti": [
+        (["syllipsi", "!polloi"], "Σήμερα ({arrest.date|d-m-yyyy}) και περί ώρα {arrest.time|HH:MM}’ {arrest.place_in}, συνελήφθη από αστυνομικούς {arrest.unit} {suspect.o_on}, διότι {case.ti_apologia}."),
+        (["syllipsi", "polloi"], "Σήμερα ({arrest.date|d-m-yyyy}) και περί ώρα {arrest.time|HH:MM}’ {arrest.place_in}, συνελήφθησαν από αστυνομικούς {arrest.unit} {suspect.o_on}, διότι {case.ti_apologia}."),
+        (["!syllipsi", "gnostos", "!pathon"], "Αναφέρεται ότι από την Υπηρεσία μας σχηματίσθηκε δικογραφία σε βάρος {suspect.gen}, διότι {case.pote} {place.incident_in} {case.ti_apologia}."),
+        (["!syllipsi", "pathon"], "Προσήλθε σήμερα ({time.report_date|d-m-yyyy}) στην Υπηρεσία μας {complainant.o_on} και "),
+        (["!syllipsi", "gnostos", "pathon", "egklisi"], "υπέβαλε έγκληση σε βάρος {suspect.gen}, διότι {case.pote} {place.incident_in} {case.ti_apologia}."),
+        (["!syllipsi", "gnostos", "pathon", "!egklisi"], "κατήγγειλε {suspect.ait}, διότι {case.pote} {place.incident_in} {case.ti_apologia}."),
+        (["!gnostos", "pathon"], "κατήγγειλε ενόρκως ότι {case.pote} {place.incident_in} {case.egine}"),
+        (["!gnostos", "!pathon"], "Αναφέρεται ότι {case.pote} {place.incident_in} {case.egine} Σχηματίσθηκε δικογραφία κατ’ αγνώστου δράστη."),
+        (["!syllipsi"], "\n{case.energeies?}")],
+    "vas_poreia": [
+        (["syllipsi", "!polloi"], "Δράστης μετά της σε βάρος {fylo:suspect:του|της} σχηματισθείσας δικογραφίας θα αποσταλεί αρμοδίως. "),
+        (["syllipsi", "polloi"], "Δράστες μετά της σε βάρος τους σχηματισθείσας δικογραφίας θα αποσταλούν αρμοδίως. "),
+        (["!syllipsi"], "Σχηματισθείσα δικογραφία θα υποβληθεί αρμοδίως στον κ. Εισαγγελέα Πρωτοδικών {service.court_gen}. ")],
+}
+# Σημαίες και λέξεις κάθε αδικήματος. Όποιο δεν είναι εδώ έχει τα ΚΟΙΝΑ. Το pathon και το egklisi βγαίνουν από τα έγγραφά του.
+KOINES_SIMAIES = ["prospatheies"]
+DIAFORES = {
+    "Απάτη": dict(simaies=["sxet", "koinopoiisi"]),                # οι απάτες του αρχείου δεν γράφουν ποτέ τις «προσπάθειες»
+    "Ληστεία": dict(simaies=["prospatheies", "energeies"], kata="αγνώστων δραστών", prospatheia="την ανακάλυψη των δραστών και την ανεύρεση - απόδοση των αφαιρεθέντων"),
+}
+SIMAIES = {"prospatheies", "energeies", "sxet", "koinopoiisi", "pathon", "egklisi", "polloi"}
 # Χαρτιά εκτός εφαρμογής: η γραμμή που γράφει στο διαβιβαστικό το «Το έχω» της υπενθύμισης. Διατυπώσεις από τα διαβιβαστικά του αρχείου.
 AUTOPSIA = ["Μία (1) Έκθεση Αυτοψίας Τροχαίου Ατυχήματος.", "Ένα (1) Πρόχειρο Σχεδιάγραμμα Τόπου Τροχαίου Ατυχήματος."]
 YP_SYN = {
@@ -52,18 +90,18 @@ ADIKIMATA = [
     dict(adikima="Κλοπή", lexeis="372 αφαίρεση κλέφτης", arthro="372 Π.Κ.", onoma="Κλοπή", gen="κλοπής", ait="κλοπή", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
         ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"), ("enorki", [], "πάντα, από τον παθόντα"),
         ("astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"), ("reyma_astynomikos", ["syllipsi"], "από τον αστυνομικό που συνέλαβε"), *SYLLIPSI, IATRIKI,
-        ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas_syllipsi", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
+        ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas", [], "πάντα")]),
     dict(adikima="Ρευματοκλοπή", lexeis="372 κλοπή ρεύμα ρεύματος ηλεκτρικής ενέργειας ηλεκτρικό ΔΕΔΔΗΕ ΔΕΗ", arthro="372 Π.Κ.", onoma="Κλοπή Ηλεκτρικής Ενέργειας", gen="κλοπής ηλεκτρικής ενέργειας", ait="κλοπή ηλεκτρικής ενέργειας", erotiseis=["syllipsi", "gnostos", "katasxesi"], ypenthymiseis=YP_KOINES, eggrafa=[
-        ("reyma_diavivastiko", ["syllipsi"], "πάντα"), ("diavivastiko_syllipsi", ["gnostos", "!syllipsi"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"),
-        ("reyma_astynomikos", [], "πάντα, από τον αστυνομικό που διαπίστωσε την παράνομη σύνδεση"), *[x for x in SYLLIPSI if x[0] != "apodosi"], ("reyma_vas", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
+        ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"),
+        ("reyma_astynomikos", [], "πάντα, από τον αστυνομικό που διαπίστωσε την παράνομη σύνδεση"), *[x for x in SYLLIPSI if x[0] != "apodosi"], ("vas", [], "πάντα")]),
     dict(adikima="Απάτη", lexeis="386 εξαπάτηση τηλεφωνική διαδικτυακή", arthro="386 Π.Κ.", onoma="Απάτη", gen="απάτης", ait="απάτη", erotiseis=KOINES + ["tilefono"], ypenthymiseis=YP_KOINES, eggrafa=[
-        ("apati_diavivastiko", [], "πάντα"), ("apati_minysi", [], "πάντα, από τον παθόντα"), ("enorki", None, "προαιρετικό, αν ο παθών καταθέσει και ως μάρτυρας"),
+        ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"), ("apati_minysi", [], "πάντα, από τον παθόντα"), ("enorki", None, "προαιρετικό, αν ο παθών καταθέσει και ως μάρτυρας"),
         ("apati_astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"), ("reyma_astynomikos", ["syllipsi"], "από τον αστυνομικό που συνέλαβε"), ("apati_parochos", ["tilefono"], "για τα στοιχεία του αριθμού"), *SYLLIPSI, IATRIKI,
-        ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas_syllipsi", ["syllipsi"], "πάντα"), ("apati_vas", ["!syllipsi"], "πάντα")]),
+        ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas", [], "πάντα")]),
     dict(adikima="Ληστεία", lexeis="380 ληστής", arthro="380 Π.Κ.", onoma="Ληστεία", gen="ληστείας", ait="ληστεία", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
-        ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("listeia_diavivastiko", ["!gnostos"], "πάντα"), ("listeia_enorki", [], "πάντα, από τον παθόντα"),
+        ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"), ("listeia_enorki", [], "πάντα, από τον παθόντα"),
         ("listeia_astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"), ("reyma_astynomikos", ["syllipsi"], "από τον αστυνομικό που συνέλαβε"), *SYLLIPSI, IATRIKI,
-        ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas_syllipsi", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
+        ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas", [], "πάντα")]),
 ]
 
 # ---- Αδικήματα που στήθηκαν από την έρευνα του Δεκεμβρίου 2026: νόμος, έντυπα Σειράς Δ και οι υποθέσεις του αρχείου ----
@@ -85,22 +123,22 @@ def me_egklisi(adikima, lexeis, arthro, onoma, gen, ait, extra=(), yp_extra=(), 
         ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"), ("apati_minysi", [], "πάντα, από τον παθόντα"),
         ("enorki", None, "προαιρετικό, αν ο παθών ή άλλος μάρτυρας καταθέσει χωριστά"), ASTYN_SYL, ("apati_astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"),
         *[x for x in SYLLIPSI if x[0] != "apodosi"], *([IATRIKI] if "travmatismos" in erotiseis else []), *extra,
-        ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas_syllipsi", ["syllipsi"], "πάντα"), ("apati_vas", ["!syllipsi"], "πάντα")])
+        ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas", [], "πάντα")])
 
 
 def xoris_pathonta(adikima, lexeis, arthro, onoma, gen, ait, erotiseis, extra=(), yp_extra=()):
     """Αδίκημα που το διαπιστώνει ο αστυνομικός, χωρίς παθόντα και με γνωστό δράστη."""
     return dict(adikima=adikima, lexeis=lexeis, arthro=arthro, onoma=onoma, gen=gen, ait=ait, erotiseis=erotiseis, xoris_pathonta=True, eggrafa=[
         ("diavivastiko_syllipsi", [], "πάντα"), ("reyma_astynomikos", [], "πάντα, από τον αστυνομικό που το διαπίστωσε ή συνέλαβε"), *[x for x in SYL_KSEROUME if x[0] != "katasxesi" or "katasxesi" in erotiseis], *extra,
-        ("vas_syllipsi", ["syllipsi"], "πάντα")],
-        ypenthymiseis=KSEROUME + [yp("Εγγραφή Β.Α.Σ.", "χωρίς σύλληψη γράφεται με το χέρι", "!syllipsi")] + list(yp_extra))
+        ("vas", [], "πάντα")],
+        ypenthymiseis=KSEROUME + list(yp_extra))
 
 
 def endo(adikima, lexeis, arthro, onoma, gen, ait):
     return dict(adikima=adikima, lexeis="3500 ενδοοικογενειακή οικογένεια σύζυγος σύντροφος κακοποίηση " + lexeis, arthro=arthro, onoma=onoma, gen=gen, ait=ait, xoris_enimerosi=True,
         erotiseis=["syllipsi", "katasxesi", "travmatismos", "anilikos"], eggrafa=[
             ("diavivastiko_syllipsi", [], "πάντα"), ("endo_choris_orko", [], "πάντα: τα μέλη της οικογένειας εξετάζονται χωρίς όρκο (άρθρο 19 Ν. 3500/2006)"),
-            ("enorki", None, "προαιρετικό, για μάρτυρα εκτός οικογένειας, π.χ. γείτονα"), ASTYN_SYL, *SYL_KSEROUME, IATRIKI, ("vas_syllipsi", ["syllipsi"], "πάντα"), ("apati_vas", ["!syllipsi"], "πάντα")],
+            ("enorki", None, "προαιρετικό, για μάρτυρα εκτός οικογένειας, π.χ. γείτονα"), ASTYN_SYL, *SYL_KSEROUME, IATRIKI, ("vas", [], "πάντα")],
         ypenthymiseis=KSEROUME + [
             yp("Ενημέρωση θύματος και φορέων στήριξης", "αμέσως και χωρίς να το ζητήσει το θύμα (άρθρο 21 Ν. 3500/2006, όπως ισχύει με τον Ν. 5090/2024). " + XORISTA),
             yp("Ασφαλής μεταφορά και παραμονή του θύματος", "χωρίς να βρίσκεται στον ίδιο χώρο με τον δράστη (εγκύκλιος Εισαγγελίας Αρείου Πάγου 6/2024)"),
@@ -148,7 +186,7 @@ ADIKIMATA += [
         yp("Δήλωση παθόντα αν θέλει δίωξη του οδηγού", "η δίωξη είναι αυτεπάγγελτη, αλλά ο Εισαγγελέας απέχει αν ο παθών δηλώσει ότι δεν τη θέλει (άρθρο 314 Π.Κ.)"), yp("Διορισμός πραγματογνώμονα", "αν χρειάζεται έλεγχος των οχημάτων. " + XORISTA)]),
     dict(adikima="Πλαστό χαρτονόμισμα", lexeis="207 208 παραχάραξη πλαστά χαρτονομίσματα ευρώ κίβδηλο", arthro="207 Π.Κ.", onoma="Παραχάραξη Νομίσματος", gen="παραχάραξης νομίσματος", ait="παραχάραξη νομίσματος", xoris_enimerosi=True, erotiseis=["syllipsi", "gnostos"], eggrafa=[
         ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"), ("enorki", [], "πάντα, από αυτόν που το παρέλαβε ή το παρέδωσε"), ASTYN_SYL, ("apati_astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"),
-        *[x for x in SYLLIPSI if x[0] not in ("katasxesi", "apodosi")], ("vas_syllipsi", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")],
+        *[x for x in SYLLIPSI if x[0] not in ("katasxesi", "apodosi")], ("vas", [], "πάντα")],
         ypenthymiseis=YP_KOINES + [yp("Έκθεση παράδοσης και κατάσχεσης του χαρτονομίσματος", "πάντα, με αξία και αριθμό σειράς. Το έτοιμο έντυπο μιλά για αντικείμενα στην κατοχή του δράστη, γι' αυτό " + XORISTA[0].lower() + XORISTA[1:]),
             yp("Αποστολή στα εγκληματολογικά εργαστήρια (Δ.Ε.Ε.)", "πάντα, για εξέταση γνησιότητας. " + XORISTA)]),
 ]
@@ -213,6 +251,10 @@ PEDIA = [
     f("suspect.marital", "Οικογενειακή κατάσταση (π.χ. άγαμος) κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης"), f("suspect.email", "Email κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης"),
     f("suspect.loipa", "Οικογενειακή κατάσταση, Α.Φ.Μ., email και κινητό κατηγορουμένου / δράστη", "κατηγορούμενος / δράστης", exei=["suspect.marital", "suspect.afm", "suspect.email", "suspect.phone"]),
     # Η ιστορία γράφεται μία φορά και κάθε έντυπο την πιάνει από τη δική του αρχή
+    f("case.pote", "Πότε έγινε (π.χ. την 10:30’ ώρα της 5-3-2026 ή τέλη Μαρτίου του έτους 2026)", "δικογραφία", exei=["time.incident_time_from", "time.incident_date_from"]),
+    f("case.sxet", "Σχετικά έγγραφα (ΣΧΕΤ), προαιρετικό", "δικογραφία", "textarea"), f("case.koinopoiisi", "Κοινοποίηση, προαιρετικό", "δικογραφία", "textarea"),
+    f("case.entoli", "Εντολή Εισαγγελέα, προαιρετικό (π.χ. αν αφέθηκε ελεύθερος, πότε και με ποια εντολή)", "δικογραφία", "textarea"),
+    f("case.energeies", "Ενέργειες της Υπηρεσίας, προαιρετικό (π.χ. αναζητήσεις, έλεγχοι, κλήση συνεργείου σήμανσης)", "δικογραφία", "textarea"),
     f("case.dioti", "Τι έκανε ο δράστης (ξεκίνα από το ρήμα, π.χ. αφαίρεσε από την οικία … ή κατελήφθη να …)", "δικογραφία", "textarea"),
     f("case.egine", "Τι έγινε (π.χ. άγνωστος δράστης εισήλθε στην οικία … και αφαίρεσε …)", "δικογραφία", "textarea"),
     f("case.ti_diavivastiko", "Τι έγινε, στο διαβιβαστικό", "δικογραφία", exei=["case.dioti"]), f("case.ti_vas", "Τι έγινε, στο σήμα ΒΑΣ", "δικογραφία", exei=["case.dioti"]),
@@ -232,5 +274,8 @@ def periptoseis():
         if "tilefono" in a["erotiseis"]:
             yp_a.append(yp("Απάντηση της εταιρείας τηλεφωνίας", "όταν έρθει", "tilefono"))
         yp_a = [{**y, **({"syn": YP_SYN[y["titlos"]]} if y["titlos"] in YP_SYN else {})} for y in yp_a]
-        out.append({**a, "eggrafa": docs, "ypenthymiseis": yp_a, "erotiseis": [[e, EROTISEIS[e], EPEXIGISI[e]] for e in a["erotiseis"]]})
+        panta = {k for k, o, _ in a["eggrafa"] if o == []}
+        d = DIAFORES.get(a["adikima"], {})
+        sim = d.get("simaies", KOINES_SIMAIES) + (["pathon"] if panta & {"enorki", "listeia_enorki", "apati_minysi", "endo_choris_orko"} else []) + (["egklisi"] if "apati_minysi" in panta else [])
+        out.append({**a, **{k: v for k, v in d.items() if k != "simaies"}, "simaies": sim, "eggrafa": docs, "ypenthymiseis": yp_a, "erotiseis": [[e, EROTISEIS[e], EPEXIGISI[e]] for e in a["erotiseis"]]})
     return out

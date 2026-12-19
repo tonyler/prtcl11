@@ -15,6 +15,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archeio import ERGASIA  # noqa: E402
+from kanones import FRASEIS  # noqa: E402
 from nomos import enimerose  # noqa: E402
 from stiles import kleidose  # noqa: E402
 
@@ -132,7 +133,14 @@ def katharise(parts):
 
 
 def stoxos(target, free, fields):
-    """Από «πεδίο|μορφή», «free:Ετικέτα», «keno» ή «fylo:ρόλος:αρσ|θηλ» φτιάχνει το σημείο του .protypo."""
+    """Από «πεδίο|μορφή», «free:Ετικέτα», «keno», «fylo:ρόλος:αρσ|θηλ» ή «frasi:όνομα» φτιάχνει το σημείο του .protypo."""
+    if target.startswith("frasi:"):                                 # φράση από το FRASEIS του kanones.py: κείμενα και σημεία, με συνθήκη
+        def kommati(x):
+            pt = stoxos(x[1:-1].rstrip("?"), free, fields)
+            if pt["field"].split(".")[0] in ("suspect", "complainant"):
+                pt["ola"] = True
+            return {**pt, "len": 0, **({"proair": True} if x.endswith("?}") else {})}
+        return dict(frasi=[dict(an=an, k=[kommati(x) if x[0] == "{" else x for x in re.split(r"(\{[^}]*\})", t) if x]) for an, t in FRASEIS[target[6:]]], how="")
     if target == "keno":
         return dict(keno=True)
     if target.startswith("free:"):

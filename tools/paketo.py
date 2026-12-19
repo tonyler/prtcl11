@@ -33,12 +33,17 @@ def elegxe(per, pedia, P):
         assert all(d == "*" or d in ids for d in f.get("apo", [])), f["id"]
     for k, (t, docx) in P.items():
         own, free = {x["id"] for x in t["fields"]}, {x["id"] for x in t["free"]}
-        assert all(p.get("keno") or p.get("free") in free or p.get("field") in ids | own for p in t["points"]), (k, [p.get("field") for p in t["points"] if p.get("field") and p["field"] not in ids | own])
+        ola = [x for p in t["points"] for x in ([y for b in p["frasi"] for y in b["k"] if isinstance(y, dict)] if p.get("frasi") else [p])]
+        assert all(p.get("keno") or p.get("free") in free or p.get("field") in ids | own for p in ola), (k, [p.get("field") for p in t["points"] if p.get("field") and p["field"] not in ids | own])
         z = zipfile.ZipFile(docx)
         marks = {int(m[1]) for n in z.namelist() if n.startswith("word/") and n.endswith(".xml") for m in MARK.finditer(z.read(n).decode())}
         assert marks == set(range(len(t["points"]))), (k, "σημεία")
         syn = [p for p in t["points"] if p.get("field") == "case.attachments"]
         assert len(syn) == ("diavivastiko" in k) and all(p["thesi"] == 1 and p["last"] and p["lines"] for p in syn), (k, "τα συνημμένα είναι μία λίστα, χωρίς σταθερές γραμμές")
+    assert [k for k in P if "diavivastiko" in k] == ["diavivastiko_syllipsi", "diavivastiko_agnostos"] and [k for k in P if "vas" in k.split("_")] == ["vas"], "ένα κοινό έντυπο για κάθε χρήση"
+    gnosta = set(kanones.EROTISEIS) | kanones.SIMAIES
+    assert all(x.lstrip("!") in gnosta for L in kanones.FRASEIS.values() for an, _ in L for x in an), "άγνωστη συνθήκη σε φράση"
+    assert all(set(r["simaies"]) <= kanones.SIMAIES for r in per) and set(kanones.DIAFORES) <= {r["adikima"] for r in per}
     n = 0
     lines = {y["titlos"] for r in per for y in r["ypenthymiseis"] if y.get("syn")}
     assert lines == set(kanones.YP_SYN), ("γραμμή χωρίς υπενθύμιση", set(kanones.YP_SYN) - lines)
@@ -53,8 +58,7 @@ def elegxe(per, pedia, P):
             yp = [y["titlos"] for y in r["ypenthymiseis"] if isxyei(y["otan"], a)]
             where = (r["adikima"], a, on)
             assert sum("diavivastiko" in k for k in on) == 1, where                         # διαβιβαστικό πάντα, ένα
-            vas = sum(k.startswith("vas_") or k.endswith("_vas") for k in on)
-            assert vas == 1 or (r.get("xoris_pathonta") and vas == 0 and any("Β.Α.Σ." in y for y in yp)), where
+            assert "vas" in on, where                                          # Β.Α.Σ. πάντα
             assert "reyma_astynomikos" in on or not a["syllipsi"], where      # σύλληψη: και κατάθεση του αστυνομικού
             assert ("dikaiomata" in on) == a["gnostos"] and any("Δικαιώματα" in y for y in yp) != a["gnostos"], where
             assert all((k in on) == a["syllipsi"] for k in ("deltio", "syllipsi", "apologia")), where

@@ -36,6 +36,9 @@ DATE = {"d": "5", "MMMM": "Νοεμβρίου", "yyyy": "2026", "WWWW": "Πέμ�
 
 
 def timi(t, p):
+    if p.get("frasi"):                                              # δείγμα: σύλληψη ενός, με όλα τα προαιρετικά
+        isxyei = {"syllipsi", "gnostos", "pathon", "prospatheies"} if any("syllipsi" in b["an"] for b in p["frasi"]) else {"pathon", "prospatheies"}
+        return "".join(x if isinstance(x, str) else timi(t, x) for b in p["frasi"] if all((k[1:] not in isxyei) if k[0] == "!" else k in isxyei for k in b["an"]) for x in b["k"])
     if p.get("keno"):
         return ""
     if p.get("free"):

@@ -102,7 +102,12 @@ def kleidose(p, xml, page, sz0):
                 out.append((i["a"] + q[s - i["o"]], i["a"] + q[e - i["o"]], '</w:t><w:tab/><w:t xml:space="preserve">' if put else ""))
                 put = False
         dirty = False
-    if stops:
+    if stops:                                                       # τα κενά στο τέλος θα μετρούσαν στο κεντράρισμα της τελευταίας στήλης
+        end = len(text.rstrip(" "))
+        for i in p["items"]:
+            s = max(end, i["o"])
+            if s < i["o"] + len(i["s"]) and "<w:u " not in i["look"]:
+                out.append((i["a"] + len(xml[i["a"]:i["e"]].rstrip(" ")) if s > i["o"] or i["s"].strip(" ") else i["a"], i["e"], ""))
         new = "".join(f'<w:tab w:val="{k}" w:pos="{v}"/>' for v, k in stops)
         old = re.search(r"<w:tabs>.*?</w:tabs>", ppr, re.S)
         if old:
