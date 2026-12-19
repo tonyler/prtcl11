@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-6EZd7+o4ZJWZF5q9O35VGuEegYLRopx1iCKXfgq86TA=' 'sha256-2kEOGm6YRzhzCev/Y00gRB9pbAbvFS4GgqFpjHRKE4g=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-DByOPkIUBXhJusJkJ7ASMkwLjNDY9kz70Cq8Lk6psvU=' 'sha256-5jb/w4wb4V6QyNVsabuxaTi44dSWPQOznbiCSVJzLSE=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-Yf8PvS3Xo3lidougsQqb8UdG6OZXN+r3T2+jTdh8Ym0=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-QX663aJzO6YQKGVhXErkBZn41qnsbcxbKR2BN6B6sq8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-6EZd7+o4ZJWZF5q9O35VGuEegYLRopx1iCKXfgq86TA=' 'sha256-2kEOGm6YRzhzCev/Y00gRB9pbAbvFS4GgqFpjHRKE4g=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-oVk/nHpIMBFFatKu0TUHKOEFOdNYmbC1/NuKsgS+xkg=' 'sha256-5jb/w4wb4V6QyNVsabuxaTi44dSWPQOznbiCSVJzLSE=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-5fNIIu25Z+EBQiDF7NACfXAFBAtJfhnxuyDD36m5OGY=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-dOVAl7KS89/WHwZ0N2t01qK86uGEiwgksz6zi+Ugmww='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -6128,7 +6128,7 @@ window.D = {};
   // ---- τιμές που βγαίνουν μόνες τους. Ό,τι γράφει ο χρήστης υπερισχύει ----
   D.auto = () => "";                                      // ορίζεται στο κομμάτι «Κανόνες δικογραφίας»
   const stored = (c, doc, f, p) => (p ? p.values : f.reuse === false && !D.isRole(f.id) ? (doc || { values: {} }).values : c.values)[f.id];
-  D.val = (c, doc, f, p) => { const v = stored(c, doc, f, p); return D.empty(v) && (f.apo || f.fylo) ? D.auto(c, doc, f, p) : v; };
+  D.val = (c, doc, f, p) => { const v = stored(c, doc, f, p); if (f.id === "case.attachments" && !D.empty(v)) return D.synimmena(c, v); return D.empty(v) && (f.apo || f.fylo) ? D.auto(c, doc, f, p) : v; };
   D.keyOf = (f, doc, p) => (p ? "p|" + p.uid + "|" + f.id : f.reuse === false && !D.isRole(f.id) ? "d|" + (doc || {}).uid + "|" + f.id : "c|" + f.id);
   /** Τα πεδία από τα οποία βγαίνει ένα αυτόματο: [{key, label, f, v}]. Κενό όταν το έγραψε ο χρήστης. */
   D.deps = (c, doc, f, p) => {
@@ -7138,6 +7138,17 @@ window.D = {};
     for (const d of c.docs) { const e = d.on && D.docDef(c, d) && D.entry(c, d); if (e && e.syn) n.set(e.syn[0], { k: ((n.get(e.syn[0]) || {}).k || 0) + 1, many: e.syn[1] }); }
     return [...n].map(([one, { k, many }]) => (k === 1 ? one : ((/^Δελτία/.test(many) && NUMO[k]) || NUM[k] || "") + " (" + k + ") " + many).trim()).join("\n");
   }
+  /**
+   * Η λίστα που πείραξε ο χρήστης συνεχίζει να ακολουθεί τα έγγραφα. c.synVasi: οι αυτόματες γραμμές όπως ήταν όταν έγραψε.
+   * Μένουν οι δικές του γραμμές και όσα έσβησε, φεύγουν όσα έγγραφα βγήκαν, μπαίνουν όσα προστέθηκαν.
+   */
+  const grammes = (t) => String(t || "").split("\n").filter((x) => x.trim());
+  D.synimmena = function (c, v) {
+    const now = attachments(c); if (typeof c.synVasi !== "string" || c.synVasi === now) return v;
+    const B = grammes(c.synVasi), N = grammes(now), out = grammes(v).filter((x) => !B.includes(x.trim()) || N.includes(x.trim())), at = (x) => out.findIndex((y) => y.trim() === x);
+    N.forEach((x, i) => { if (B.includes(x) || at(x) >= 0) return; let j = i - 1; while (j >= 0 && at(N[j]) < 0) j--; out.splice(j < 0 ? 0 : at(N[j]) + 1, 0, x); });
+    return out.join("\n");
+  };
   D.auto = function (c, doc, f, p) {
     const r = D.prefix(f.id), k = f.id.slice(r.length + 1), v = p ? p.values : c.values, g = (id) => { const x = D.val(c, doc, D.byId.get(id), null); return D.empty(x) ? "" : String(x).trim(); };
     if (f.panta) return f.panta;                             // σταθερά της υπηρεσίας (PANTA στο kanones.py)
@@ -7168,6 +7179,10 @@ window.D = {};
   /** Θέση αποθήκευσης ενός κλειδιού: {f, p, get, set}. */
   D.slot = function (c, key) {
     const [kind, a, b] = key.split("|"), box = (o, id, f, p) => ({ f, p: p || null, get: () => o[id], set: (v) => { o[id] = v; } });
+    if (key === "c|case.attachments") return Object.assign(box(c.values, a, D.byId.get(a)), {
+      get: () => (D.empty(c.values[a]) ? c.values[a] : D.synimmena(c, c.values[a])),
+      set: (v) => { const now = attachments(c), own = !D.empty(v) && v !== now; c.values[a] = own ? v : ""; if (own) c.synVasi = now; else delete c.synVasi; },
+    });
     if (kind === "c") return box(c.values, a, D.byId.get(a));
     if (kind === "p") { const p = D.roles.flatMap((r) => c.roles[r]).find((x) => x.uid === a); return p ? box(p.values, b, D.byId.get(b), p) : null; }
     const d = c.docs.find((x) => x.uid === a); if (!d) return null;
@@ -8094,6 +8109,7 @@ window.D = {};
       const tool = (t, fn) => h("button", { type: "button", class: "apla", onclick: fn }, t), fill = (v) => { input.value = shown(v); put(v); input.focus(); };
       const texts = f.type === "textarea" && !start ? good(c).flatMap((y) => D.docDef(c, y).free.map((g) => [D.docTitle(c, y), y.free[g.id]])).concat([["Τι έκανε ο δράστης", c.values["case.dioti"]], ["Τι έγινε", c.values["case.egine"]]]).filter(([, t]) => String(t || "").trim().length > 25).slice(0, 4) : [];
       const tip = h("span", { class: "fouska", onmousedown: (m) => m.preventDefault() }, h("strong", {}, slot.f.label.length > 90 ? z.label : z.p ? D.short(f) : f.label), z.r && h("span", {}, D.cap(roleName(c, z.r))),
+        f.id === "case.attachments" && h("span", {}, "Πρόσθεσε ό,τι άλλο στέλνεις, ένα σε κάθε γραμμή. Οι υπόλοιπες γραμμές ακολουθούν τα έγγραφα."),
         z === x && x.klisi && h("span", {}, "Γράψ' το στην ονομαστική, η πτώση μπαίνει μόνη της."), all > 0 && h("span", {}, "Μπαίνει μόνο του και σε " + (all === 1 ? "άλλο 1 έγγραφο." : "άλλα " + all + " έγγραφα.")),
         h("span", { class: "ergaleia" }, f.type === "date" && tool("Σήμερα", () => fill(D.today())), f.type === "time" && tool("Τώρα", () => fill(D.now())),
           z === x && x.klisi && r && tool(D.female(vals, r) ? "Είναι άνδρας" : "Είναι γυναίκα", () => { vals[r + ".gender"] = D.female(vals, r) ? "Α" : "Θ"; V.dirty = true; open(id); }),
