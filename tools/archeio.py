@@ -1,14 +1,15 @@
 """Κοινά για τα εργαλεία: διάβασμα του αρχείου υποθέσεων και αναγνώριση είδους εγγράφου από το όνομα αρχείου.
 
-Το αρχείο (/home/tony/protocol) δεν αλλάζει ποτέ: τα εργαλεία μόνο διαβάζουν από εκεί.
+Το αρχείο (../protocol) δεν αλλάζει ποτέ: τα εργαλεία μόνο διαβάζουν από εκεί.
 """
 import datetime
 import os
 import re
 import unicodedata
 
-ARXEIO = os.environ.get("PROTOCOL", "/home/tony/protocol")
-ERGASIA = os.environ.get("ERGASIA", "/home/tony/prtcl11-ergasia")
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ARXEIO = os.environ.get("PROTOCOL", os.path.join(_ROOT, "protocol"))
+ERGASIA = os.environ.get("ERGASIA", os.path.join(_ROOT, "ergasia"))
 
 ADIKIMATA = {
     "Κλοπή": ["ΚΛΟΠΕΣ"],
