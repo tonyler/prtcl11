@@ -16,6 +16,7 @@ import zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archeio import ERGASIA  # noqa: E402
 from nomos import enimerose  # noqa: E402
+from stiles import kleidose  # noqa: E402
 
 OMADES = {"suspect": "κατηγορούμενος / δράστης", "complainant": "μηνυτής / παθών", "witness": "μάρτυρας", "officer2": "συντάκτης"}
 A, B = "\ue5d0", "\ue5d1"
@@ -51,7 +52,7 @@ class Meros:
                 if end:
                     stack.pop()
                 else:
-                    p = dict(items=[], text="", box=box > 0, cell=cell > 0 and not box, fb=fb > 0)
+                    p = dict(s=m.end(), items=[], pts=[], text="", box=box > 0, cell=cell > 0 and not box, fb=fb > 0)
                     stack.append(p)
                     self.paras.append(p)
             elif n in ("w:sectPr", "w:pageBreakBefore") and not end and stack:
@@ -162,15 +163,30 @@ def hash_(s):
     return h
 
 
+def vgale_paragrafous(xml, simeia):
+    """Πρόταση της παλιάς υπόθεσης που πιάνει ολόκληρη παράγραφο φεύγει μαζί με την παράγραφο: αλλιώς μένει κενή γραμμή."""
+    menoun, n = [], 0
+    for old, target, *rest in simeia:
+        rx = r"\s*" + ".*?".join(re.escape(x) for x in old.split("…")) + r"\s*"
+        hits = [p for p in Meros(xml).paras if target == "keno" and not rest and not (p["cell"] or p["box"] or p["fb"] or p.get("spasi")) and re.fullmatch(rx, p["text"])]
+        if len(hits) != 1:
+            menoun.append([old, target, *rest])
+            continue
+        a, b = xml.rindex("<w:p", 0, hits[0]["s"]), xml.index("</w:p>", hits[0]["s"]) + len("</w:p>")
+        xml, n = xml[:a] + xml[b:], n + 1
+    return xml, menoun, n
+
+
 def simeiose(key, spec, koina):
     z = zipfile.ZipFile(os.path.join(ERGASIA, "docx", spec["pigi"] + ".docx"))
     parts = katharise({n: z.read(n) for n in z.namelist()})
     parts["word/document.xml"] = enimerose(key, parts["word/document.xml"].decode("utf-8")).encode("utf-8")      # κείμενα νόμου όπως ισχύουν
+    parts["word/document.xml"], simeia, vgikan = (lambda r: (r[0].encode("utf-8"), r[1], r[2]))(vgale_paragrafous(parts["word/document.xml"].decode("utf-8"), spec["simeia"]))
     mera = {n: Meros(b.decode("utf-8")) for n, b in parts.items() if STORY.search(n)}
     flat = [(n, p) for n, m in mera.items() for p in m.paras]
     for _, p in flat:
         p["taken"] = []
-    points, free, fields, errors, notes, edits = [], [], [], [], [], {n: [] for n in mera}
+    points, free, fields, errors, notes, edits = [], [], [], [], [f"έφυγαν {vgikan} παράγραφοι της παλιάς υπόθεσης"] if vgikan else [], {n: [] for n in mera}
 
     def add(n, p, a, b, target):
         if any(x < b and a < y for x, y in p["taken"]):
@@ -200,9 +216,10 @@ def simeiose(key, spec, koina):
             pt["ola"] = True                                        # το διαβιβαστικό αναφέρει όλα τα πρόσωπα μαζί
         pt.update(len=b - a, lines=not p["box"] and "spasi" not in p, tight=p["box"] or p["cell"])
         points.append(pt)
+        p["pts"].append((a, b, pt))
         return True
 
-    for old, target, *rest in spec["simeia"]:
+    for old, target, *rest in simeia:
         rx = ".*?".join(re.escape(x) for x in old.split("…"))      # «αρχή…τέλος»: ό,τι είναι ανάμεσα
         hits = [(n, p, m.start(), m.end()) for n, p in flat if not p["fb"] for m in re.finditer(rx, p["text"])
                 if not any(x < m.end() and m.start() < y for x, y in p["taken"])]
@@ -224,6 +241,15 @@ def simeiose(key, spec, koina):
             for m in re.finditer(rx, p["text"]):
                 for g, t in enumerate(targets, 1):
                     add(n, p, m.start(g), m.end(g), t)
+    body, styles = mera["word/document.xml"].xml, parts["word/styles.xml"].decode("utf-8")
+    num = lambda rx, d: int((re.findall(rx, body) or [d])[0])  # noqa: E731
+    page = num(r'<w:pgSz\b[^>]*w:w="(\d+)"', 11906) - num(r'<w:pgMar\b[^>]*w:left="(\d+)"', 1800) - num(r'<w:pgMar\b[^>]*w:right="(\d+)"', 1800)
+    base = re.search(r'<w:style\b[^>]*w:default="1"[^>]*>.*?</w:style>', styles, re.S)
+    size = re.findall(r'<w:sz w:val="(\d+)"', base[0] if base else "") + re.findall(r'<w:rPrDefault>.*?<w:sz w:val="(\d+)"', styles, re.S) + ["20"]
+    for p in mera["word/document.xml"].paras:
+        more, why = kleidose(p, body, page, int(size[0]))
+        edits["word/document.xml"] += more
+        notes += why
     for n, L in edits.items():
         x = mera[n].xml
         for a, b, mark in sorted(L, reverse=True):
