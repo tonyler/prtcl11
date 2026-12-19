@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-6EZd7+o4ZJWZF5q9O35VGuEegYLRopx1iCKXfgq86TA=' 'sha256-2kEOGm6YRzhzCev/Y00gRB9pbAbvFS4GgqFpjHRKE4g=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-9CwSCTU5mbmC3Z7tgo3Iaxhy8MvjA+ukcb93gjWroms=' 'sha256-5jb/w4wb4V6QyNVsabuxaTi44dSWPQOznbiCSVJzLSE=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-Yf8PvS3Xo3lidougsQqb8UdG6OZXN+r3T2+jTdh8Ym0=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-QX663aJzO6YQKGVhXErkBZn41qnsbcxbKR2BN6B6sq8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-6EZd7+o4ZJWZF5q9O35VGuEegYLRopx1iCKXfgq86TA=' 'sha256-2kEOGm6YRzhzCev/Y00gRB9pbAbvFS4GgqFpjHRKE4g=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-DByOPkIUBXhJusJkJ7ASMkwLjNDY9kz70Cq8Lk6psvU=' 'sha256-5jb/w4wb4V6QyNVsabuxaTi44dSWPQOznbiCSVJzLSE=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-Yf8PvS3Xo3lidougsQqb8UdG6OZXN+r3T2+jTdh8Ym0=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-QX663aJzO6YQKGVhXErkBZn41qnsbcxbKR2BN6B6sq8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -6158,7 +6158,8 @@ window.D = {};
     if (pt.thesi) {                                       // μία γραμμή από τη λίστα συνημμένων
       const all = String(vals[0] || "").split("\n").filter((x) => !D.empty(x)), L = pt.last ? all.slice(pt.thesi - 1) : all.slice(pt.thesi - 1, pt.thesi);
       const text = D.plain(L.map((x, i) => pt.prin.replace("{n}", pt.thesi + i) + x.trim().replace(/^(?:(?:\d+\s*[.)]\s*-?|[-–•])\s+)+/, "")).join(pt.lines ? "\n" : ", "));
-      return { key: text || !all.length ? key : null, label, f, v: text, text };
+      const esoxi = /^ */.exec(pt.prin)[0], shown = text && text.split("\n").map((x) => esoxi + x.trimStart()).join("\n");      // η εσοχή του πρωτοτύπου σε κάθε γραμμή
+      return { key: text || !all.length ? key : null, label, f, v: text, text: shown };
     }
     const gap = bad >= 0 && deps.find((x) => D.empty(x.v));      // λείπει κάτι από όσα το φτιάχνουν: αυτό ζητάμε
     if (gap) return Object.assign({ text: "", deps }, gap);
