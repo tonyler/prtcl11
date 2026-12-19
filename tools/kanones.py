@@ -42,13 +42,18 @@ FRASEIS = {
                            "\n       Οι προσπάθειες μας θα συνεχισθούν και σε θετική περίπτωση θα επανέλθουμε με νεότερη αναφορά μας.")],
     "koinopoiisi": [(["koinopoiisi"], "\n\nΚΟΙΝΟΠΟΙΕΙΤΑΙ:\n{case.koinopoiisi?}")],
     "vas_ti": [
-        (["syllipsi", "!polloi"], "Σήμερα ({arrest.date|d-m-yyyy}) και περί ώρα {arrest.time|HH:MM}’ {arrest.place_in}, συνελήφθη από αστυνομικούς {arrest.unit} {suspect.o_on}, διότι {case.ti_apologia}."),
-        (["syllipsi", "polloi"], "Σήμερα ({arrest.date|d-m-yyyy}) και περί ώρα {arrest.time|HH:MM}’ {arrest.place_in}, συνελήφθησαν από αστυνομικούς {arrest.unit} {suspect.o_on}, διότι {case.ti_apologia}."),
+        (["syllipsi"], "Σήμερα ({arrest.date|d-m-yyyy}) και περί ώρα {arrest.time|HH:MM}’ {arrest.place_in}, "),
+        (["syllipsi", "!polloi"], "συνελήφθη"), (["syllipsi", "polloi"], "συνελήφθησαν"),
+        (["syllipsi"], " από αστυνομικούς {arrest.unit} {suspect.o_on}"),
+        (["syllipsi", "pathon", "egklisi"], ", κατόπιν έγκλησης {complainant.gen}"), (["syllipsi", "pathon", "!egklisi"], ", κατόπιν καταγγελίας {complainant.gen}"),
+        (["syllipsi"], ", διότι {case.ti_apologia}."),
         (["!syllipsi", "gnostos", "!pathon"], "Αναφέρεται ότι από την Υπηρεσία μας σχηματίσθηκε δικογραφία σε βάρος {suspect.gen}, διότι {case.pote} {place.incident_in} {case.ti_apologia}."),
         (["!syllipsi", "pathon"], "Προσήλθε σήμερα ({time.report_date|d-m-yyyy}) στην Υπηρεσία μας {complainant.o_on} και "),
-        (["!syllipsi", "gnostos", "pathon", "egklisi"], "υπέβαλε έγκληση σε βάρος {suspect.gen}, διότι {case.pote} {place.incident_in} {case.ti_apologia}."),
-        (["!syllipsi", "gnostos", "pathon", "!egklisi"], "κατήγγειλε {suspect.ait}, διότι {case.pote} {place.incident_in} {case.ti_apologia}."),
-        (["!gnostos", "pathon"], "κατήγγειλε ενόρκως ότι {case.pote} {place.incident_in} {case.egine}"),
+        (["!syllipsi", "pathon", "egklisi"], "υπέβαλε έγκληση "), (["!syllipsi", "pathon", "!egklisi"], "κατήγγειλε "), (["!syllipsi", "pathon", "!egklisi", "orkos"], "ενόρκως "),
+        (["!syllipsi", "gnostos", "pathon", "egklisi"], "σε βάρος {suspect.gen}, διότι {case.pote} {place.incident_in} {case.ti_apologia}."),
+        (["!syllipsi", "gnostos", "pathon", "!egklisi"], "ότι {case.pote} {place.incident_in} {suspect.o_on} {case.ti_apologia}."),
+        (["!gnostos", "pathon", "egklisi"], "κατ’ αγνώστου δράστη, διότι {case.pote} {place.incident_in} {case.egine}"),
+        (["!gnostos", "pathon", "!egklisi"], "ότι {case.pote} {place.incident_in} {case.egine}"),
         (["!gnostos", "!pathon"], "Αναφέρεται ότι {case.pote} {place.incident_in} {case.egine} Σχηματίσθηκε δικογραφία κατ’ αγνώστου δράστη."),
         (["!syllipsi"], "\n{case.energeies?}")],
     "vas_poreia": [
@@ -56,13 +61,13 @@ FRASEIS = {
         (["syllipsi", "polloi"], "Δράστες μετά της σε βάρος τους σχηματισθείσας δικογραφίας θα αποσταλούν αρμοδίως. "),
         (["!syllipsi"], "Σχηματισθείσα δικογραφία θα υποβληθεί αρμοδίως στον κ. Εισαγγελέα Πρωτοδικών {service.court_gen}. ")],
 }
-# Σημαίες και λέξεις κάθε αδικήματος. Όποιο δεν είναι εδώ έχει τα ΚΟΙΝΑ. Το pathon και το egklisi βγαίνουν από τα έγγραφά του.
+# Σημαίες και λέξεις κάθε αδικήματος. Όποιο δεν είναι εδώ έχει τα ΚΟΙΝΑ. Το pathon και το orkos (κατάθεση με όρκο) βγαίνουν από τα έγγραφά του, το egklisi από το αν διώκεται μόνο με έγκληση (EGKLISI).
 KOINES_SIMAIES = ["prospatheies"]
 DIAFORES = {
     "Απάτη": dict(simaies=["sxet", "koinopoiisi"]),                # οι απάτες του αρχείου δεν γράφουν ποτέ τις «προσπάθειες»
     "Ληστεία": dict(simaies=["prospatheies", "energeies"], kata="αγνώστων δραστών", prospatheia="την ανακάλυψη των δραστών και την ανεύρεση - απόδοση των αφαιρεθέντων"),
 }
-SIMAIES = {"prospatheies", "energeies", "sxet", "koinopoiisi", "pathon", "egklisi", "polloi"}
+SIMAIES = {"prospatheies", "energeies", "sxet", "koinopoiisi", "pathon", "egklisi", "orkos", "polloi"}
 # Χαρτιά εκτός εφαρμογής: η γραμμή που γράφει στο διαβιβαστικό το «Το έχω» της υπενθύμισης. Διατυπώσεις από τα διαβιβαστικά του αρχείου.
 AUTOPSIA = ["Μία (1) Έκθεση Αυτοψίας Τροχαίου Ατυχήματος.", "Ένα (1) Πρόχειρο Σχεδιάγραμμα Τόπου Τροχαίου Ατυχήματος."]
 YP_SYN = {
@@ -276,6 +281,6 @@ def periptoseis():
         yp_a = [{**y, **({"syn": YP_SYN[y["titlos"]]} if y["titlos"] in YP_SYN else {})} for y in yp_a]
         panta = {k for k, o, _ in a["eggrafa"] if o == []}
         d = DIAFORES.get(a["adikima"], {})
-        sim = d.get("simaies", KOINES_SIMAIES) + (["pathon"] if panta & {"enorki", "listeia_enorki", "apati_minysi", "endo_choris_orko"} else []) + (["egklisi"] if "apati_minysi" in panta else [])
+        sim = d.get("simaies", KOINES_SIMAIES) + (["pathon"] if panta & {"enorki", "listeia_enorki", "apati_minysi", "endo_choris_orko"} else []) + (["orkos"] if panta & {"enorki", "listeia_enorki", "apati_minysi"} else []) + (["egklisi"] if EGKLISI[0] in a["ypenthymiseis"] else [])
         out.append({**a, **{k: v for k, v in d.items() if k != "simaies"}, "simaies": sim, "eggrafa": docs, "ypenthymiseis": yp_a, "erotiseis": [[e, EROTISEIS[e], EPEXIGISI[e]] for e in a["erotiseis"]]})
     return out
