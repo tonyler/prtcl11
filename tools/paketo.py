@@ -42,17 +42,20 @@ def elegxe(per, pedia, P):
         assert all(e["protypo"] in P for e in r["eggrafa"])
         for v in itertools.product([False, True], repeat=len(r["erotiseis"])):
             a = {q[0]: b for q, b in zip(r["erotiseis"], v)}
-            a["gnostos"] = a["gnostos"] or a["syllipsi"]
+            a["gnostos"] = a.get("gnostos", True) or a["syllipsi"]            # χωρίς ερώτηση, ο δράστης είναι πάντα γνωστός
             on = [e["protypo"] for e in r["eggrafa"] if not e.get("proairetiko") and isxyei(e["otan"], a)]
             yp = [y["titlos"] for y in r["ypenthymiseis"] if isxyei(y["otan"], a)]
             where = (r["adikima"], a, on)
             assert sum("diavivastiko" in k for k in on) == 1, where                         # διαβιβαστικό πάντα, ένα
-            assert sum(k.startswith("vas_") or k.endswith("_vas") for k in on) == 1, where
+            vas = sum(k.startswith("vas_") or k.endswith("_vas") for k in on)
+            assert vas == 1 or (r.get("xoris_pathonta") and vas == 0 and any("Β.Α.Σ." in y for y in yp)), where
             assert "reyma_astynomikos" in on or not a["syllipsi"], where      # σύλληψη: και κατάθεση του αστυνομικού
             assert ("dikaiomata" in on) == a["gnostos"] and any("Δικαιώματα" in y for y in yp) != a["gnostos"], where
             assert all((k in on) == a["syllipsi"] for k in ("deltio", "syllipsi", "apologia")), where
-            assert (r["adikima"] == "Ρευματοκλοπή") != ("enimerosi" in on), where
-            assert ("katasxesi" in on) == a["katasxesi"] and ("apodosi" in on) == a["apodosi"], where
+            xoris = r["adikima"] == "Ρευματοκλοπή" or r.get("xoris_pathonta")
+            assert ("enimerosi" in on) != bool(xoris or r.get("xoris_enimerosi")), where
+            assert any(k in on for k in ("enorki", "listeia_enorki", "apati_minysi", "endo_choris_orko", "reyma_astynomikos")), where      # πάντα μία κατάθεση
+            assert ("katasxesi" in on) == a.get("katasxesi", False) and ("apodosi" in on) == a.get("apodosi", False), where
             n += 1
     return n
 
