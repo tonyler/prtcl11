@@ -5,6 +5,19 @@ EROTISEIS = {
     "syllipsi": "Έγινε σύλληψη;", "gnostos": "Είναι γνωστός ο δράστης;", "katasxesi": "Έγινε κατάσχεση;", "apodosi": "Έγινε απόδοση;",
     "travmatismos": "Υπάρχει τραυματισμός;", "erevna": "Έγινε σωματική έρευνα;", "anilikos": "Υπάρχει ανήλικο θύμα ή μάρτυρας;", "atyxima": "Έγινε τροχαίο ατύχημα;", "arnisi": "Αρνήθηκε το αλκοτέστ;", "tilefono": "Χρειάζονται στοιχεία από εταιρεία τηλεφωνίας;",
 }
+# Τι σημαίνει το «ναι» και τι αλλάζει στη δικογραφία. Φαίνεται κάτω από κάθε ερώτηση.
+EPEXIGISI = {
+    "syllipsi": "Ο δράστης πιάστηκε. Προσθέτει έκθεση σύλληψης, δικαιώματα, εξέταση κατηγορουμένου, δελτίο ταυτότητας και κατάθεση του αστυνομικού.",
+    "gnostos": "Ξέρουμε ποιος είναι, αλλά δεν συνελήφθη. Η δικογραφία γίνεται κατά ονόματος αντί για «κατ’ αγνώστου» και προστίθενται τα δικαιώματα.",
+    "katasxesi": "Η Υπηρεσία πήρε και κρατά αντικείμενα, π.χ. κλοπιμαία, εργαλεία, όπλο. Προσθέτει έκθεση παράδοσης και κατάσχεσης.",
+    "apodosi": "Όσα κατασχέθηκαν δόθηκαν πίσω στον ιδιοκτήτη τους. Προσθέτει έκθεση απόδοσης.",
+    "travmatismos": "Χτύπησε ο παθών, έστω και ελαφρά. Προσθέτει έγγραφο προς το Κέντρο Υγείας για ιατρική βεβαίωση.",
+    "tilefono": "Χρειαζόμαστε σε ποιον ανήκει ένας αριθμός. Προσθέτει έγγραφο προς την εταιρεία.",
+    "erevna": "Ψάξαμε πάνω στον δράστη, ακόμα κι αν δεν βρέθηκε τίποτα. Προσθέτει έκθεση σωματικής έρευνας.",
+    "anilikos": "Δεν προσθέτει έγγραφο. Σου θυμίζει τι ισχύει για την κατάθεση ανηλίκου.",
+    "atyxima": "Δεν προσθέτει έγγραφο. Σου θυμίζει αυτοψία και λήψη αίματος, όπου χρειάζονται.",
+    "arnisi": "Δεν προσθέτει έγγραφο. Σου θυμίζει την έκθεση άρνησης.",
+}
 KOINES = ["syllipsi", "gnostos", "katasxesi", "apodosi", "travmatismos"]
 # Πώς γράφεται κάθε έγγραφο στα συνημμένα: (ένα, πολλά)
 ENORKI = ("Μία (1) Έκθεση Ένορκης Εξέτασης Μάρτυρα.", "Εκθέσεις Ένορκης Εξέτασης Μάρτυρα.")
@@ -25,16 +38,15 @@ SYLLIPSI = [
 YP_DIKAIOMATA = dict(titlos="Δικαιώματα κατηγορουμένου και απόδειξη χορήγησης", otan=["!gnostos"], logos="όταν βρεθεί ύποπτος")
 YP_EISAGGELEAS = dict(titlos="Ενημέρωση Εισαγγελέα για τη σύλληψη", otan=["syllipsi"], logos="το αργότερο σε 12 ώρες· προσαγωγή μέσα σε 24 ώρες από τη σύλληψη (άρθρο 279 Κ.Π.Δ.)")
 YP_KOINES = [YP_DIKAIOMATA, YP_EISAGGELEAS]
-YP_REYMA = YP_KOINES + [dict(titlos="Έγγραφο για ιατρική βεβαίωση", otan=["travmatismos"], logos="επειδή υπάρχει τραυματισμός. Το έτοιμο έντυπο αφορά παθόντα, πρόσθεσέ το με το χέρι αν χρειάζεται")]
 IATRIKI = ("iatriki", ["travmatismos"], "επειδή υπάρχει τραυματισμός")
 ADIKIMATA = [
     dict(adikima="Κλοπή", lexeis="372 αφαίρεση κλέφτης", arthro="372 Π.Κ.", onoma="Κλοπή", gen="κλοπής", ait="κλοπή", erotiseis=KOINES, ypenthymiseis=YP_KOINES, eggrafa=[
         ("diavivastiko_syllipsi", ["gnostos"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"), ("enorki", [], "πάντα, από τον παθόντα"),
         ("astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"), ("reyma_astynomikos", ["syllipsi"], "από τον αστυνομικό που συνέλαβε"), *SYLLIPSI, IATRIKI,
         ("enimerosi", [], "πάντα όταν υπάρχει παθών"), ("vas_syllipsi", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
-    dict(adikima="Ρευματοκλοπή", lexeis="372 κλοπή ρεύμα ρεύματος ηλεκτρικής ενέργειας ηλεκτρικό ΔΕΔΔΗΕ ΔΕΗ", arthro="372 Π.Κ.", onoma="Κλοπή Ηλεκτρικής Ενέργειας", gen="κλοπής ηλεκτρικής ενέργειας", ait="κλοπή ηλεκτρικής ενέργειας", erotiseis=KOINES, ypenthymiseis=YP_REYMA, eggrafa=[
+    dict(adikima="Ρευματοκλοπή", lexeis="372 κλοπή ρεύμα ρεύματος ηλεκτρικής ενέργειας ηλεκτρικό ΔΕΔΔΗΕ ΔΕΗ", arthro="372 Π.Κ.", onoma="Κλοπή Ηλεκτρικής Ενέργειας", gen="κλοπής ηλεκτρικής ενέργειας", ait="κλοπή ηλεκτρικής ενέργειας", erotiseis=["syllipsi", "gnostos", "katasxesi"], ypenthymiseis=YP_KOINES, eggrafa=[
         ("reyma_diavivastiko", ["syllipsi"], "πάντα"), ("diavivastiko_syllipsi", ["gnostos", "!syllipsi"], "πάντα"), ("diavivastiko_agnostos", ["!gnostos"], "πάντα"),
-        ("reyma_astynomikos", [], "πάντα, από τον αστυνομικό που διαπίστωσε την παράνομη σύνδεση"), *SYLLIPSI, ("reyma_vas", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
+        ("reyma_astynomikos", [], "πάντα, από τον αστυνομικό που διαπίστωσε την παράνομη σύνδεση"), *[x for x in SYLLIPSI if x[0] != "apodosi"], ("reyma_vas", ["syllipsi"], "πάντα"), ("vas_agnostos", ["!syllipsi"], "πάντα")]),
     dict(adikima="Απάτη", lexeis="386 εξαπάτηση τηλεφωνική διαδικτυακή", arthro="386 Π.Κ.", onoma="Απάτη", gen="απάτης", ait="απάτη", erotiseis=KOINES + ["tilefono"], ypenthymiseis=YP_KOINES, eggrafa=[
         ("apati_diavivastiko", [], "πάντα"), ("apati_minysi", [], "πάντα, από τον παθόντα"), ("enorki", None, "προαιρετικό, αν ο παθών καταθέσει και ως μάρτυρας"),
         ("apati_astynomikos", ["!gnostos"], "όταν ο δράστης είναι άγνωστος"), ("reyma_astynomikos", ["syllipsi"], "από τον αστυνομικό που συνέλαβε"), ("apati_parochos", ["tilefono"], "για τα στοιχεία του αριθμού"), *SYLLIPSI, IATRIKI,
@@ -207,5 +219,5 @@ def periptoseis():
     out = []
     for a in ADIKIMATA:
         docs = [dict(id=a["adikima"] + "/" + k, protypo=k, otan=o or [], logos=l, **({"proairetiko": True} if o is None else {}), **({"syn": SYN[k]} if k in SYN else {})) for k, o, l in a["eggrafa"]]
-        out.append({**a, "eggrafa": docs, "erotiseis": [[e, EROTISEIS[e]] for e in a["erotiseis"]]})
+        out.append({**a, "eggrafa": docs, "erotiseis": [[e, EROTISEIS[e], EPEXIGISI[e]] for e in a["erotiseis"]]})
     return out

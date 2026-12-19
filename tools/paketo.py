@@ -43,6 +43,7 @@ def elegxe(per, pedia, P):
         for v in itertools.product([False, True], repeat=len(r["erotiseis"])):
             a = {q[0]: b for q, b in zip(r["erotiseis"], v)}
             a["gnostos"] = a.get("gnostos", True) or a["syllipsi"]            # χωρίς ερώτηση, ο δράστης είναι πάντα γνωστός
+            a["apodosi"] = a.get("apodosi", False) and a.get("katasxesi", False)     # αποδίδεται μόνο ό,τι κατασχέθηκε
             on = [e["protypo"] for e in r["eggrafa"] if not e.get("proairetiko") and isxyei(e["otan"], a)]
             yp = [y["titlos"] for y in r["ypenthymiseis"] if isxyei(y["otan"], a)]
             where = (r["adikima"], a, on)
