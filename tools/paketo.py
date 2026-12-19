@@ -40,6 +40,9 @@ def elegxe(per, pedia, P):
         syn = [p for p in t["points"] if p.get("field") == "case.attachments"]
         assert len(syn) == ("diavivastiko" in k) and all(p["thesi"] == 1 and p["last"] and p["lines"] for p in syn), (k, "τα συνημμένα είναι μία λίστα, χωρίς σταθερές γραμμές")
     n = 0
+    lines = {y["titlos"] for r in per for y in r["ypenthymiseis"] if y.get("syn")}
+    assert lines == set(kanones.YP_SYN), ("γραμμή χωρίς υπενθύμιση", set(kanones.YP_SYN) - lines)
+    assert all(x.endswith(".") and "\n" not in x for L in kanones.YP_SYN.values() for x in L), "γραμμές συνημμένων"
     for r in per:
         assert all(e["protypo"] in P for e in r["eggrafa"])
         for v in itertools.product([False, True], repeat=len(r["erotiseis"])):
