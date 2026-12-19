@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-CRkF3ZI/O/rPWICsJb3CEEWmjI05U2/asfc6qc556HY=' 'sha256-7Htrj6Ac8ypl/hDd9oJYsTBhOYqto6zbOhUv4R/5WqM=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-71TimIxLGGbpr3CVN05/LRR0W9hu57H0kj/GKKzfDkA=' 'sha256-jb4ABORCBejjvn3ZXNI0sYWoV2ICt2sqkeEqeAARtqk=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-xEXoJ+mloKr7fF6PXehD1xcVuN0imQAF8Ixj90R5yvE=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-yLOUcvh6qWnig2hnfc1u3a/9wBbQVUSTK5gUsP/24Vs='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-CRkF3ZI/O/rPWICsJb3CEEWmjI05U2/asfc6qc556HY=' 'sha256-7Htrj6Ac8ypl/hDd9oJYsTBhOYqto6zbOhUv4R/5WqM=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-71TimIxLGGbpr3CVN05/LRR0W9hu57H0kj/GKKzfDkA=' 'sha256-jb4ABORCBejjvn3ZXNI0sYWoV2ICt2sqkeEqeAARtqk=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-R2npcTlhc5wUpUKSW3E0bJwXebMJ0UIF7V26ZAhNLPM=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-xEXoJ+mloKr7fF6PXehD1xcVuN0imQAF8Ixj90R5yvE=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-x+i0/FVCR5I0I2d1LYTG3PEOXbXROvAm0TTja1nnzoU=' 'sha256-GYRDDlPte+lsjw8D6vWQLT+LWuT72pHrtCbScko6ocg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -273,10 +273,16 @@ dialog h2 { font-size: 1.2rem; font-weight: 700; }
 .anadik { max-width: 580px; margin-bottom: 1.25rem; }
 .anadik-pedio { position: relative; }
 .anadik-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--sigano); pointer-events: none; width: 19px; height: 19px; }
-.anadik-pedio input[type=text] { min-height: 48px; font-size: 1.02rem; padding: .55rem 2.8rem .55rem 2.75rem; border-radius: var(--r); border-color: var(--grammi); background: var(--karta); box-shadow: var(--skia); }
+.anadik-pedio input[type=text] { min-height: 50px; font-size: 1.04rem; padding: .58rem 3rem .58rem 2.75rem; border-radius: var(--r); border-color: var(--grammi); background: var(--karta); box-shadow: var(--skia); }
 .anadik-pedio input[type=text]:hover { border-color: var(--pedio-grammi); }
-.anadik-pedio > .apla { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; padding: 0; font-size: 1.2rem; border-radius: 7px; }
-.ad-karta[aria-selected=true] { border-color: var(--tonos); box-shadow: 0 0 0 2px var(--tonos), var(--skia-pano); }
+.anadik-pedio > .apla { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; padding: 0; border-radius: 7px; }
+.anadik-pedio > .apla .ico { transition: transform .15s; }
+.anadik-pedio input[aria-expanded=true] + .apla .ico { transform: rotate(180deg); }
+.anadik ul { position: absolute; z-index: 8; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: .35rem; list-style: none; max-height: 60vh; overflow: auto; background: var(--karta); border: 1px solid var(--grammi); border-radius: var(--r); box-shadow: 0 14px 36px rgba(15, 23, 42, .18); }
+:root[data-theme="dark"] .anadik ul { box-shadow: 0 14px 36px rgba(0, 0, 0, .55); }
+.anadik li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; padding: .68rem .85rem; border-radius: var(--r-sm); cursor: pointer; font-size: 1rem; font-weight: 600; transition: background .1s, color .1s; }
+.anadik li .ad-li-meta { display: inline-flex; align-items: center; gap: .45rem; color: var(--sigano); font-size: .84rem; font-weight: 400; }
+.anadik li:hover, .anadik li[aria-selected=true] { background: var(--apalo); color: var(--tonos); }
 
 .ad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: .85rem; margin-bottom: .4rem; }
 .ad-karta { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; width: 100%; padding: 1.05rem 1.15rem; text-align: left; background: var(--karta); border: 1px solid var(--grammi); border-radius: var(--r); box-shadow: var(--skia); transition: border-color .15s, box-shadow .15s, transform .15s, background .15s; }
@@ -4382,41 +4388,46 @@ window.D = {};
   const COLS = [["title", "Υπόθεση"], ["category", "Κατηγορία"], ["number", "Αριθμός"], ["date", "Συμβάν"], ["first", "Πρώτο πρόσωπο"], ["gaps", "Εκκρεμότητες"], ["modified", "Τελευταία αλλαγή"]];
   const compare = D.collate;
 
-  /** Αναζήτηση + κάρτες άμεσης επιλογής αδικήματος: φιλτράρει ζωντανά και ανοίγει νέα υπόθεση με ένα κλικ ή Enter. */
+  /** Αναζήτηση με dropdown menu + κάρτες άμεσης επιλογής αδικήματος. Ψάχνει και σε συγγενικές λέξεις και άρθρα (lexeis). */
   function crimeBox(cats) {
     let L = [], at = -1;
     const all = cats.map((name) => {
       const r = D.rule({ category: name }), n = D.norm(name);
       return { name, n, words: n.split(/\s+/).concat(D.norm((r && r.lexeis) || "").split(/\s+/)), arthro: r && r.arthro, onoma: r && r.onoma, count: r && r.eggrafa ? r.eggrafa.length : 0 };
     });
-    const none = h("p", { class: "simeiosi", role: "status" }), grid = h("div", { class: "ad-grid" });
-    const clr = h("button", { type: "button", class: "apla", hidden: true, "aria-label": "Καθαρισμός αναζήτησης", onclick: () => { box.value = ""; update(); box.focus(); } }, "×");
-    const mark = () => [...grid.children].forEach((e, i) => e.setAttribute("aria-selected", i === at ? "true" : "false"));
-    const pick = (x) => { box.value = ""; update(); newCase(x.name); };
+    const list = h("ul", { id: "adlista", role: "listbox", "aria-label": "Αδικήματα", hidden: true }), none = h("p", { class: "simeiosi", role: "status" });
+    const grid = h("div", { class: "ad-grid" });
     const cardOf = (x) => h("button", { type: "button", class: "ad-karta", onclick: () => pick(x) },
       h("span", { class: "ad-karta-pano" }, h("span", { class: "ad-karta-titlos" }, x.name), ico("arrow", "ad-karta-velos")),
       x.arthro && h("span", { class: "ad-karta-arthro" }, "Άρθρο " + x.arthro + " Π.Κ."),
       h("span", { class: "ad-karta-meta" }, (x.onoma && x.onoma !== x.name ? x.onoma + " · " : "") + (x.count ? x.count + " πρότυπα εγγράφων" : "Έτοιμα πρότυπα")));
-    function update() {
+    grid.replaceChildren(...all.map(cardOf));
+    const mark = () => {
+      [...list.children].forEach((e, i) => e.setAttribute("aria-selected", i === at ? "true" : "false"));
+      if (at >= 0) { box.setAttribute("aria-activedescendant", "ad" + at); list.children[at].scrollIntoView({ block: "nearest" }); } else box.removeAttribute("aria-activedescendant");
+    };
+    const close = () => { list.hidden = true; at = -1; box.setAttribute("aria-expanded", "false"); box.removeAttribute("aria-activedescendant"); };
+    const pick = (x) => { close(); box.value = ""; none.textContent = ""; grid.replaceChildren(...all.map(cardOf)); newCase(x.name); };
+    function open() {
       const q = D.norm(box.value).split(/\s+/).filter(Boolean), first = (x) => (q.length && x.n.startsWith(q[0]) ? 0 : 1);
       L = all.filter((x) => q.every((w) => x.n.includes(w) || x.words.some((y) => y.startsWith(w)))).sort((x, y) => first(x) - first(y));
       grid.replaceChildren(...L.map(cardOf));
-      clr.hidden = !box.value;
+      list.replaceChildren(...L.map((x, i) => h("li", { id: "ad" + i, role: "option", "aria-selected": "false", onmousedown: (e) => e.preventDefault(), onclick: () => pick(x) },
+        h("span", {}, x.name),
+        h("span", { class: "ad-li-meta" }, x.arthro && h("span", { class: "ad-karta-arthro" }, "Άρθρο " + x.arthro + " Π.Κ."), x.count > 0 && h("span", {}, x.count + " έγγραφα")))));
       none.textContent = L.length ? "" : "Δεν υπάρχει ακόμα τέτοιο αδίκημα. Υπάρχουν: " + cats.join(", ") + ".";
+      list.hidden = !L.length; box.setAttribute("aria-expanded", L.length ? "true" : "false");
       at = q.length && L.length ? 0 : -1; mark();
     }
-    const box = h("input", { id: "adikima", type: "text", autocomplete: "off", spellcheck: "false", "aria-labelledby": "adtitlos",
-      placeholder: "Φιλτράρισμα αδικήματος ή άρθρου, π.χ. κλοπή, 386, ρεύμα", oninput: update, onkeydown: (e) => {
-        if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowLeft") {
-          if (!L.length || ((e.key === "ArrowLeft" || e.key === "ArrowRight") && box.value)) return;
-          e.preventDefault();
-          const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
-          at = at < 0 ? (d > 0 ? 0 : L.length - 1) : (at + d + L.length) % L.length; mark();
-        } else if (e.key === "Enter") { e.preventDefault(); if (L.length) pick(L[at >= 0 ? at : 0]); }
-        else if (e.key === "Escape" && box.value) { box.value = ""; update(); }
+    const box = h("input", { id: "adikima", type: "text", role: "combobox", autocomplete: "off", spellcheck: "false", "aria-labelledby": "adtitlos", "aria-controls": "adlista", "aria-autocomplete": "list", "aria-expanded": "false",
+      placeholder: "Αναζήτηση ή επιλογή αδικήματος, π.χ. κλοπή, 386, ρεύμα", onclick: open, oninput: open, onblur: close, onkeydown: (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault(); if (list.hidden) open(); if (list.hidden) return;
+          const d = e.key === "ArrowDown" ? 1 : -1; at = at < 0 ? (d > 0 ? 0 : L.length - 1) : (at + d + L.length) % L.length; mark();
+        } else if (e.key === "Enter") { e.preventDefault(); if (!list.hidden && at >= 0) pick(L[at]); else open(); } else if (e.key === "Escape") close();
       } });
-    update();
-    return h("div", {}, h("div", { class: "anadik" }, h("div", { class: "anadik-pedio" }, ico("search", "anadik-ico"), box, clr), none), grid);
+    return h("div", {}, h("div", { class: "anadik" }, h("div", { class: "anadik-pedio" }, ico("search", "anadik-ico"), box,
+      h("button", { type: "button", class: "apla", tabindex: "-1", "aria-label": "Όλα τα αδικήματα", onmousedown: (e) => e.preventDefault(), onclick: () => { const was = list.hidden; box.focus(); if (was) { box.value = ""; open(); } else close(); } }, ico("down")), list), none), grid);
   }
 
   function homeView() {
@@ -4468,9 +4479,7 @@ window.D = {};
     const E = h("div", { class: "arxiki" }, h("div", { class: "titlobar" },
       h("div", { class: "titlobar-kef" }, h("h1", { id: "adtitlos" }, cats2.length ? "Διάλεξε αδίκημα" : "Δικογραφίες"),
         cats2.length > 0 && h("p", { class: "ypogrammi" }, "Συμπλήρωσε τα στοιχεία μία φορά και κατέβασε έτοιμα τα επίσημα έντυπα της δικογραφίας σε Word.")),
-      h("div", { class: "koumpia", style: "margin-top:0" },
-        S.root && h("button", { type: "button", class: "btn", onclick: () => trying(async () => { await S.scan(); render(); toast("Η λίστα διαβάστηκε ξανά."); }) }, "Ανανέωση λίστας"),
-        h("button", { type: "button", class: "btn", onclick: openFiles }, ico("open"), "Άνοιγμα υπόθεσης από αρχείο"))), choose, empty, (S.root || S.list.length > 0) && h("h2", {}, "Υποθέσεις"), table, folder);
+      S.root && h("button", { type: "button", class: "btn", onclick: () => trying(async () => { await S.scan(); render(); toast("Η λίστα διαβάστηκε ξανά."); }) }, "Ανανέωση λίστας")), choose, empty, (S.root || S.list.length > 0) && h("h2", {}, "Υποθέσεις"), table, folder);
     if (S.list.length) rows();
     return E;
   }
