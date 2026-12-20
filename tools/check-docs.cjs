@@ -99,6 +99,25 @@ async function check() {
       c.apantiseis = Object.fromEntries(r.erotiseis.map(([k], j) => [k, !!(i & (1 << j))]));
       D.applyRules(c);
       const docs = D.ordered(c);
+      assert.equal(docs.some(d => D.entry(c, d).protypo === "dikaiomata"), !!D.answers(c).gnostos);
+      const extras = D.attachmentChoices(c);
+      assert.equal(new Set(extras.map(x => x.titlos)).size, extras.length);
+      const list = () => D.val(c, docs.at(-1), D.byId.get("case.attachments"));
+      for (const x of extras) {
+        assert.equal(x.syn.length, 1);
+        assert.ok(!D.echo(c, x));
+        if (x.group) {
+          c.echo = [x.group.titlos];
+          for (const line of x.group.syn) assert.ok(list().includes(line));
+          D.setEcho(c, x, false);
+          for (const line of x.group.syn) assert.equal(list().includes(line), line !== x.syn[0]);
+          c.echo = [];
+        }
+        D.setEcho(c, x, true);
+        assert.ok(list().includes(x.syn[0]));
+        D.setEcho(c, x, false);
+        assert.ok(!list().includes(x.syn[0]));
+      }
       assert.match(docs.at(-1).docId, /\/diavivastiko_/);
       if (c.apantiseis.syllipsi) {
         assert.match(docs[0].docId, /\/syllipsi$/);

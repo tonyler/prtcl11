@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-+lF2ptDEX6wT4BCprr3tI/u7oJP7htnEHhYGISZS6Co=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-zWp5mhQQt9VIHoxEY78XK89dHn8xG6ww1fUz0I/k+hQ='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-taohIek5RJBael8zZngjGXi7c21DnnlHqO0nI5BTt6Y=' 'sha256-+lF2ptDEX6wT4BCprr3tI/u7oJP7htnEHhYGISZS6Co=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-MCT7dGTE2Hm7i93XW5xXJYF6L4k26qKBY4V0bKWBOZA='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -359,11 +359,23 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
 .lista button:hover { background: var(--apalo); color: var(--tonos); }
 .lista [aria-current] { background: var(--apalo); color: var(--tonos); font-weight: 600; box-shadow: inset 3px 0 0 var(--tonos); }
 
-.ypen { margin: .85rem 0 0; padding: .75rem 0 0 1.05rem; border-top: 1px solid var(--grammi-apali); color: var(--sigano); font-size: .86rem; line-height: 1.42; }
-.ypen li + li { margin-top: .45rem; }
-.ypen .echo { display: flex; align-items: center; gap: .4rem; width: fit-content; color: var(--tonos); padding-block: .3rem; cursor: pointer; }
-.ypen .echo:has(:checked) { font-weight: 600; }
-.ypen .apla, .rolos .apla { padding: .12rem .35rem; white-space: normal; text-align: left; color: var(--tonos); }
+.extras summary, .checks summary { min-height: 44px; align-items: center !important; }
+.plai details.extras, .plai details.checks { padding-block: .25rem; }
+.extras .echo, .extras .add-word {
+  display: flex; align-items: center; gap: .65rem; min-height: 44px; width: 100%; padding: .5rem .3rem;
+  font-size: .9rem; text-align: left; cursor: pointer; border: 0; border-radius: 6px; background: transparent;
+}
+.extras .add-word { color: var(--tonos); }
+.extras .echo:has(:checked), .extras .add-word:hover { background: var(--apalo); color: var(--tonos); }
+.extras input { flex: none; width: 18px; height: 18px; }
+.extras h3 { margin-top: .8rem; }
+.extras .simeiosi, .checks p { margin-bottom: .65rem; }
+@media (max-width: 960px) {
+  .ergasia > .plai { display: contents; }
+  .plai .extras { order: -2; border-block: 1px solid var(--grammi); }
+  .ergasia { row-gap: .5rem; }
+}
+.rolos .apla { padding: .12rem .35rem; white-space: normal; text-align: left; color: var(--tonos); }
 .atomo { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .3rem; font-size: .92rem; overflow-wrap: anywhere; }
 
 .xartia { min-width: 0; }
@@ -2130,6 +2142,33 @@ window.KATALOGOS = {
      "syn": [
       "Ένα (1) Ιατρικό Πιστοποιητικό."
      ]
+    },
+    {
+     "titlos": "Αποδεικτικά κυριότητας",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Αποδεικτικά κυριότητας αφαιρεθέντων αντικειμένων."
+     ]
+    },
+    {
+     "titlos": "Έκθεση αναγνώρισης αντικειμένων",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Μία (1) Έκθεση Αναγνώρισης Αντικειμένων."
+     ]
+    },
+    {
+     "titlos": "Βιντεοληπτικό υλικό",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Βιντεοληπτικό υλικό."
+     ]
     }
    ],
    "eggrafa": [
@@ -2320,6 +2359,33 @@ window.KATALOGOS = {
       "syllipsi"
      ],
      "logos": "το αργότερο σε 12 ώρες· προσαγωγή μέσα σε 24 ώρες από τη σύλληψη (άρθρο 279 Κ.Π.Δ.)"
+    },
+    {
+     "titlos": "Δελτίο επίσκεψης συνεργείου ΔΕΔΔΗΕ",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Δελτίο Επίσκεψης Συνεργείου ΔΕΔΔΗΕ."
+     ]
+    },
+    {
+     "titlos": "Φωτογραφίες ευρημάτων ΔΕΔΔΗΕ",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Φωτογραφίες ευρημάτων ελέγχου ΔΕΔΔΗΕ."
+     ]
+    },
+    {
+     "titlos": "Υπολογισμός μη καταγραφείσας ενέργειας",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Φύλλο υπολογισμού μη καταγραφείσας ενέργειας."
+     ]
     }
    ],
    "eggrafa": [
@@ -2504,6 +2570,15 @@ window.KATALOGOS = {
      "logos": "αν το έφερε ο παθών ή το έστειλε το νοσοκομείο",
      "syn": [
       "Ένα (1) Ιατρικό Πιστοποιητικό."
+     ]
+    },
+    {
+     "titlos": "Στιγμιότυπα οθόνης",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Στιγμιότυπα οθόνης."
      ]
     },
     {
@@ -2744,6 +2819,33 @@ window.KATALOGOS = {
      "logos": "αν το έφερε ο παθών ή το έστειλε το νοσοκομείο",
      "syn": [
       "Ένα (1) Ιατρικό Πιστοποιητικό."
+     ]
+    },
+    {
+     "titlos": "Αποδεικτικά κυριότητας",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Αποδεικτικά κυριότητας αφαιρεθέντων αντικειμένων."
+     ]
+    },
+    {
+     "titlos": "Έκθεση αναγνώρισης αντικειμένων",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Μία (1) Έκθεση Αναγνώρισης Αντικειμένων."
+     ]
+    },
+    {
+     "titlos": "Βιντεοληπτικό υλικό",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Βιντεοληπτικό υλικό."
      ]
     }
    ],
@@ -3280,6 +3382,15 @@ window.KATALOGOS = {
      "logos": "αν το έφερε ο παθών ή το έστειλε το νοσοκομείο",
      "syn": [
       "Ένα (1) Ιατρικό Πιστοποιητικό."
+     ]
+    },
+    {
+     "titlos": "Στιγμιότυπα οθόνης",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Στιγμιότυπα οθόνης."
      ]
     }
    ],
@@ -4697,6 +4808,15 @@ window.KATALOGOS = {
       "Μία (1) Έκθεση Βεβαίωσης Έγγραφης Μήνυσης.",
       "Μία (1) Έκθεση Εγχείρισης Έγγραφης Μήνυσης."
      ]
+    },
+    {
+     "titlos": "Στιγμιότυπα οθόνης",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Στιγμιότυπα οθόνης."
+     ]
     }
    ],
    "eggrafa": [
@@ -4903,6 +5023,15 @@ window.KATALOGOS = {
       "Μία (1) Έκθεση Βεβαίωσης Έγγραφης Μήνυσης.",
       "Μία (1) Έκθεση Εγχείρισης Έγγραφης Μήνυσης."
      ]
+    },
+    {
+     "titlos": "Στιγμιότυπα οθόνης",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Στιγμιότυπα οθόνης."
+     ]
     }
    ],
    "eggrafa": [
@@ -5108,6 +5237,15 @@ window.KATALOGOS = {
      "syn": [
       "Μία (1) Έκθεση Βεβαίωσης Έγγραφης Μήνυσης.",
       "Μία (1) Έκθεση Εγχείρισης Έγγραφης Μήνυσης."
+     ]
+    },
+    {
+     "titlos": "Στιγμιότυπα οθόνης",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Στιγμιότυπα οθόνης."
      ]
     }
    ],
@@ -5327,6 +5465,15 @@ window.KATALOGOS = {
      "logos": "για την απόδειξη της φθοράς. Το έντυπο δεν περιλαμβάνεται στην εφαρμογή. Ετοίμασέ το χωριστά",
      "syn": [
       "Φωτογραφίες μετά της Έκθεσης Εγχείρισης αυτών."
+     ]
+    },
+    {
+     "titlos": "Βιντεοληπτικό υλικό",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Βιντεοληπτικό υλικό."
      ]
     }
    ],
@@ -5994,6 +6141,15 @@ window.KATALOGOS = {
      "logos": "αν το έφερε ο παθών ή το έστειλε το νοσοκομείο",
      "syn": [
       "Ένα (1) Ιατρικό Πιστοποιητικό."
+     ]
+    },
+    {
+     "titlos": "Έκθεση εξέτασης αίματος",
+     "otan": [],
+     "logos": "",
+     "attachmentOnly": true,
+     "syn": [
+      "Μία (1) Έκθεση Εξέτασης Αίματος."
      ]
     }
    ],
@@ -7712,9 +7868,20 @@ window.D = {};
   D.needed = (c, e) => !e.proairetiko && fits(e.otan, D.answers(c));
   D.reminders = (c) => { const r = D.rule(c); return r ? r.ypenthymiseis.filter((x) => fits(x.otan, D.answers(c))) : []; };
   /** Βάζει ή βγάζει έγγραφα ανάλογα με τις απαντήσεις. Ό,τι άλλαξε ο χρήστης με το χέρι (cheiro) μένει όπως το άφησε. */
-  /** «Στη λίστα συνημμένων»: χαρτί εκτός εφαρμογής που μπαίνει στα συνημμένα. c.echo: οι τίτλοι των υπενθυμίσεων. */
-  D.echo = (c, y) => !!y.syn && Array.isArray(c.echo) && c.echo.includes(y.titlos);
-  D.setEcho = (c, y, on) => { c.echo = (Array.isArray(c.echo) ? c.echo : []).filter((t) => t !== y.titlos).concat(on ? y.titlos : []); };
+  // Κάθε γραμμή επιλέγεται χωριστά. Οι παλιές υποθέσεις κρατούν την ομαδική επιλογή μέχρι την πρώτη αλλαγή.
+  D.attachmentChoices = (c) => D.reminders(c).filter(y => y.syn).flatMap(y =>
+    y.syn.length === 1 ? [y] : y.syn.map(line => ({
+      ...y, group: y, titlos: line.replace(/^(Μία|Ένα) \(1\) /, "").replace(/\.$/, ""), syn: [line]
+    })));
+  D.echo = (c, y) => !!y.syn && Array.isArray(c.echo) && (c.echo.includes(y.titlos) || !!y.group && c.echo.includes(y.group.titlos));
+  D.setEcho = (c, y, on) => {
+    const chosen = new Set(Array.isArray(c.echo) ? c.echo : []);
+    if (y.group && chosen.delete(y.group.titlos)) {
+      for (const item of D.attachmentChoices(c)) if (item.group === y.group) chosen.add(item.titlos);
+    }
+    if (on) chosen.add(y.titlos); else chosen.delete(y.titlos);
+    c.echo = [...chosen];
+  };
   D.applyRules = function (c) {
     const r = D.rule(c); if (!r) return;
     for (const d of c.docs) { const e = r.eggrafa.find((x) => x.id === d.docId); if (e && !d.cheiro) { d.on = D.needed(c, e); delete d.aside; } }
@@ -7825,7 +7992,7 @@ window.D = {};
     const n = new Map();
     for (const d of c.docs) { const e = d.on && D.docDef(c, d) && D.entry(c, d); if (e && e.syn) n.set(e.syn[0], { k: ((n.get(e.syn[0]) || {}).k || 0) + 1, many: e.syn[1] }); }
     const L = [...n].map(([one, { k, many }]) => (k === 1 ? one : ((/^Δελτία/.test(many) && NUMO[k]) || NUM[k] || "") + " (" + k + ") " + many).trim());
-    for (const y of D.reminders(c)) if (D.echo(c, y)) for (const x of y.syn) if (!L.includes(x)) L.push(x);      // χαρτιά εκτός εφαρμογής που ο χρήστης είπε ότι έχει
+    for (const y of D.attachmentChoices(c)) if (D.echo(c, y)) for (const x of y.syn) if (!L.includes(x)) L.push(x);      // χαρτιά εκτός εφαρμογής που ο χρήστης είπε ότι έχει
     return L.join("\n");
   }
   /**
@@ -8780,29 +8947,45 @@ window.D = {};
     const pick = (d, to) => { V.doc = d.uid; V.goto = to || null; render(); window.scrollTo(0, 0); };
     const off = c.docs.filter((d) => { const e = !d.on && D.docDef(c, d) && D.entry(c, d); return e && (e.proairetiko || (d.cheiro && D.needed(c, e))); }), later = D.reminders(c), total = h("p", { class: "synolo", role: "status" }), pbarFill = h("div", { class: "proodos-bar" });
     const roles = D.roles.filter((r) => c.roles[r].length && L.some((d) => D.spots(D.docDef(c, d)).some((pt) => pt.field && D.prefix(pt.field) === r)));
+    const choices = D.attachmentChoices(c);
+    const notes = later.filter(x => !x.attachmentOnly);
+    const caption = h("span", { role: "status" });
+    function updateCaption() {
+      const n = choices.filter(x => D.echo(c, x)).length;
+      caption.textContent = "Πρόσθετα έγγραφα" + (n ? " · " + many(n, "συνημμένο", "συνημμένα") : "");
+    }
+    updateCaption();
+    const extras = h("details", { class: "karta extras" }, h("summary", {}, caption, ico("down", "chev")),
+      off.length > 0 && h("h3", {}, "Δημιουργία σε Word"),
+      off.map(d => h("button", { type: "button", class: "add-word", title: D.entry(c, d).logos, onclick: () => {
+        d.on = true; d.cheiro = true; V.dirty = true; people(c); pick(d, "first");
+      } }, "+ " + D.docTitle(c, d))),
+      choices.length > 0 && h("h3", {}, "Συνημμένα διαβιβαστικού"),
+      choices.length > 0 && h("p", { class: "simeiosi" }, "Επίλεξε όσα θα επισυνάψεις χωριστά. Εδώ προστίθεται μόνο η περιγραφή τους."),
+      choices.map(x => h("label", { class: "echo" }, h("input", { type: "checkbox", checked: D.echo(c, x), onchange: event => {
+        D.setEcho(c, x, event.target.checked); V.dirty = true; updateCaption(); paintState(); live();
+      } }), x.titlos)),
+      h("label", { class: "filtro" }, "Προσθήκη άλλου εγγράφου", h("select", { onchange: (e) => {
+        if (!e.target.value) return;
+        const d = D.addDoc(c, e.target.value); d.cheiro = true; V.dirty = true; people(c); pick(d, "first");
+      } }, h("option", { value: "" }, "Όλα τα πρότυπα Word…"),
+        D.categories().map(k => h("optgroup", { label: k }, D.templates.filter(t => t.category === k).map(t => h("option", { value: t.id }, t.title)))))));
     const aside = h("aside", { class: "plai" },
       q && h("details", { class: "karta", open: V.ask, ontoggle: (e) => (V.ask = e.target.open) }, h("summary", {}, h("span", {}, answerSummary(q, a)), ico("down", "chev")),
         askList(q, a, answer)),
       h("section", { class: "karta" }, h("h2", {}, "Έγγραφα δικογραφίας"), h("div", { class: "proodos", "aria-hidden": "true" }, pbarFill), total,
         h("ol", { class: "lista" }, D.ordered(c).map((d) => { const m = h("span", { class: "metritis" }), e = D.entry(c, d); marks.push([d, m]); return h("li", {}, h("button", { type: "button", "aria-current": d === doc ? "true" : null, title: e ? e.logos : null, onclick: () => pick(d) }, h("span", {}, D.docTitle(c, d)), m)); })),
         L.length > 1 && h("button", { type: "button", class: "btn kyrio", onclick: () => word(good(c), "export-all") }, ico("dl"), "Λήψη όλων σε Word"),
-        h("p", { id: "export-all", class: "export-status", role: "status" }),
-        later.some(x => x.syn) && h("p", { class: "simeiosi" }, "Σημείωσε ποια έγγραφα θα αναφερθούν στο διαβιβαστικό. Επισύναψε τα αρχεία χωριστά."),
-        (later.length > 0 || off.length > 0) && h("ul", { class: "ypen" }, later.map((x, i) => {
-          const title = x.titlos === "Αν φέρει έγγραφη μήνυση" ? "Έγγραφη μήνυση" : x.titlos;
-          return h("li", {}, h("strong", {}, title), " — ", x.logos.replace(/([^.!;])$/, "$1."),
-            x.syn && h("label", { class: "echo" }, h("input", { type: "checkbox", id: "syn-" + i, checked: D.echo(c, x),
-              "aria-label": "Στη λίστα συνημμένων: " + title, onchange: (event) => {
-                D.setEcho(c, x, event.target.checked); V.dirty = true; render(); $("syn-" + i)?.focus({ preventScroll: true });
-              } }), "Στη λίστα συνημμένων"));
-        }), off.map((d) => h("li", {}, D.docTitle(c, d) + (D.entry(c, d).proairetiko ? ": " + D.entry(c, d).logos : "") + ". ", h("button", { type: "button", class: "apla", onclick: () => { d.on = true; d.cheiro = true; V.dirty = true; people(c); pick(d, "first"); } }, "Προσθήκη"))))),
+        h("p", { id: "export-all", class: "export-status", role: "status" })),
+      extras,
+      notes.length > 0 && h("details", { class: "karta checks" },
+        h("summary", {}, h("span", {}, "Τι να ελέγξω"), ico("down", "chev")),
+        notes.map(x => h("p", { class: "simeiosi" }, h("strong", {}, x.titlos), " — ", x.logos.replace(/([^.!;])$/, "$1.")))),
       roles.length > 0 && h("section", { class: "karta" }, h("h2", {}, "Πρόσωπα"), roles.map((r) => h("div", { class: "rolos" }, h("p", { class: "simeiosi" }, D.cap(roleName(c, r))), c.roles[r].map((p, i) => h("p", { class: "atomo" }, h("span", {}, D.empty(p.values[r + ".surname"]) ? "Δεν έχει συμπληρωθεί όνομα" : D.personName(r, p, i)), c.roles[r].length > 1 && h("button", { type: "button", class: "apla", "aria-label": "Αφαίρεση: " + D.personName(r, p, i), onclick: () => dropPerson(r, p, i) }, "Αφαίρεση"))),
         h("button", { type: "button", class: "apla", onclick: () => addPerson(r) }, "Προσθήκη προσώπου")))),
       h("section", { class: "karta" }, h("label", { class: "tik" }, h("input", { type: "checkbox", checked: !!memory(), onchange: (e) => remember(e.target.checked) }), "Απομνημόνευση στοιχείων υπηρεσίας και ανακριτικών υπαλλήλων"),
-        h("p", { class: "simeiosi" }, "Η επιλογή αφορά μόνο αυτά τα στοιχεία. Η υπόθεση αποθηκεύεται χωριστά."),
-        h("label", { class: "filtro" }, "Προσθήκη άλλου εγγράφου", h("select", { onchange: (e) => { if (!e.target.value) return; const d = D.addDoc(c, e.target.value); d.cheiro = true; V.dirty = true; people(c); pick(d, "first"); } }, h("option", { value: "" }, "Διάλεξε..."),
-          D.categories().map((k) => h("optgroup", { label: k }, D.templates.filter((t) => t.category === k).map((t) => h("option", { value: t.id }, t.title))))))));
-    const paper = doc ? paperView(doc, pick) : { node: h("section", { class: "karta keni" }, h("h2", {}, "Δεν έχουν επιλεγεί έγγραφα"), h("p", {}, "Επίλεξε έγγραφο από τη λίστα «Προσθήκη άλλου εγγράφου».")), live: () => {} };
+        h("p", { class: "simeiosi" }, "Η επιλογή αφορά μόνο αυτά τα στοιχεία. Η υπόθεση αποθηκεύεται χωριστά.")));
+    const paper = doc ? paperView(doc, pick) : { node: h("section", { class: "karta keni" }, h("h2", {}, "Δεν έχουν επιλεγεί έγγραφα"), h("p", {}, "Άνοιξε τα «Πρόσθετα έγγραφα» και επίλεξε πρότυπο Word.")), live: () => {} };
     live = () => {
       const all = new Set(), req = new Set(), issues = D.check(c), stop = issues.filter(x => x.kind === "stop");
       for (const [d, m] of marks) {
