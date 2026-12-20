@@ -614,7 +614,11 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
 <a class="skip" href="#kyrio">Μετάβαση στο περιεχόμενο</a>
 <div id="efarmogi">
   <header id="kefalida"></header>
-  <main id="kyrio" tabindex="-1"></main>
+  <main id="kyrio" tabindex="-1">
+    <h1>Δικογραφίες</h1>
+    <p role="status">Φόρτωση εφαρμογής…</p>
+    <a href="">Επαναφόρτωση σελίδας</a>
+  </main>
 </div>
 <footer id="simansi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Ό,τι γράφεις μένει στον υπολογιστή σου και δεν στέλνεται πουθενά.</span></footer>
 <div id="minymata" role="status" aria-live="polite"></div>
@@ -8801,7 +8805,7 @@ window.D = {};
       const results = all.filter(x => q.every(w => x.n.includes(w) || x.words.some(y => y.startsWith(w)))).sort((a,b) => rank(a) - rank(b));
       count.textContent = !results.length ? "Δεν βρέθηκε αδίκημα" : q.length ? results.length + " από " + all.length : all.length + " συνολικά";
       clear.hidden = !box.value; none.hidden = !!results.length;
-      grid.replaceChildren(...results.map(x => h("button", { type: "button", class: "ad-karta",
+      grid.replaceChildren(...results.map(x => h("button", { type: "button", class: "ad-karta", disabled: loading,
         onclick: () => newCase(x.name), onkeydown: (e) => {
           if (e.key === "Escape") { box.focus(); return; }
           const steps = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 };
@@ -8852,7 +8856,8 @@ window.D = {};
       count.textContent = on ? L.length + " από " + S.list.length + " υποθέσεις" : S.list.length === 1 ? "1 υπόθεση" : S.list.length + " υποθέσεις";
       clean.hidden = !on;
     }
-    const cats2 = D.categories(), archive = !!S.root || S.list.length > 0;
+    const cats2 = loading ? [...new Set(window.XRISI.map(row => row[2]))].sort(compare) : D.categories();
+    const archive = !!S.root || S.list.length > 0;
     const empty = !cats2.length && h("section", { class: "karta keni" }, h("h2", {}, "Τα έγγραφα δεν φόρτωσαν"), h("p", {}, "Τα έγγραφα βρίσκονται ήδη μέσα στη σελίδα. Άνοιξέ την ξανά με πρόσφατο Microsoft Edge ή Chrome."),
       ADMIN && h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn kyrio", onclick: () => goView("protypa") }, "Εισαγωγή πρωτοτύπων"), tplButton()));
     const folder = !S.root && S.can && h("section", { class: "karta xekinima" },
@@ -8872,6 +8877,7 @@ window.D = {};
       } }, h("thead", {}, heads), body))]
       : S.root && h("p", { class: "simeiosi" }, "Δεν υπάρχουν αποθηκευμένες υποθέσεις σε αυτόν τον φάκελο.");
     const E = h("div", { class: "arxiki welcome" },
+      loading && h("p", { id: "loading-docs", role: "status" }, "Φόρτωση εγγράφων…"),
       cats2.length > 0 && crimeBox(cats2, folder, archive), empty,
       archive && h("div", { class: "archive-head" },
         h("h2", { id: "archive-title", tabindex: "-1" }, "Αποθηκευμένες υποθέσεις"),
@@ -9308,7 +9314,34 @@ window.D = {};
     window.scrollTo(0, y);
   }
   D.ui = { toast, dialog, trying, show, go: goView, openFiles, pickFolder };
-  D.loadReady().then((bad) => { render(); if (bad) toast("Δεν άνοιξαν " + bad + " από τα πρότυπα. Φόρτωσε ξανά τη σελίδα.", true); });
+  let loading = !!window.XRISI?.length;
+  async function start() {
+    try {
+      if (loading) {
+        render();
+        $("kefalida").inert = true;
+        document.querySelector(".xekinima button")?.setAttribute("disabled", "");
+      }
+      const bad = await D.loadReady();
+      const painted = loading;
+      loading = false;
+      $("kefalida").inert = false;
+      if (!painted || bad) {
+        render();
+      } else {
+        $("loading-docs")?.remove();
+        document.querySelectorAll(".ad-karta, .xekinima button").forEach(button => button.disabled = false);
+      }
+      if (bad) toast("Δεν άνοιξαν " + bad + " από τα πρότυπα. Φόρτωσε ξανά τη σελίδα.", true);
+    } catch (error) {
+      console.error(error);
+      $("kyrio").replaceChildren(
+        h("h1", {}, "Δικογραφίες"),
+        h("p", { role: "alert" }, "Η εφαρμογή δεν φόρτωσε. Δοκίμασε ξανά."),
+        h("button", { class: "btn", onclick: () => location.reload() }, "Επαναφόρτωση"));
+    }
+  }
+  start();
 })(window.D);
 </script>
 </body>
