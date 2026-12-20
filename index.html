@@ -521,7 +521,37 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .ad-karta:active { background: var(--apalo-pano); }
 }
 /* Εξώφυλλο και ευρετήριο στο κινητό */
-.folio-art { display: none; }
+.folio-art {
+  display: block; position: relative; flex: none; width: clamp(52px, 5vw, 72px); aspect-ratio: 1.34;
+  border-radius: 7% 9% 9% 9%; background: #d65b47; transform: rotate(12deg);
+  box-shadow: 0 15px 26px #190f2855;
+}
+.folio-art::before { content: ""; position: absolute; inset: -10% 55% 80% 0; border-radius: 7px 8px 0 0; background: #d65b47; }
+.folio-art span {
+  position: absolute; inset: -18% 10% 12%; transform: rotate(-17deg); border-radius: 4px;
+  background: linear-gradient(#774361 0 0) 20% 12% / 35% 4% no-repeat,
+    repeating-linear-gradient(#cfb4bc 0 2px, transparent 2px 7px) center 40% / 76% 45% no-repeat, #fff5db;
+  box-shadow: 6px 5px #efc3ab;
+}
+.folio-art::after {
+  content: ""; position: absolute; inset: 14% -4% 0 4%; transform: skewX(-7deg); border-radius: 8%;
+  background: radial-gradient(circle at 79% 70%, #78304e 0 8%, transparent 9%), linear-gradient(140deg, #ffcb92, #ff805e);
+  box-shadow: inset 0 1px #ffdfb6, 0 -2px 7px #71294833;
+}
+.cover { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-right: .9rem; }
+.cover h1 { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 701px) {
+  .cover { flex-direction: column-reverse; align-items: flex-start; padding: 1.25rem 0 0; }
+  .cover .folio-art { margin-left: .5rem; }
+  .index-tools h1::before { display: none; }
+}
+.ad-karta { padding-left: 4.15rem; }
+.case-art {
+  position: absolute; left: .75rem; top: 50%; transform: translateY(-50%);
+  width: 42px; height: 42px; overflow: visible; pointer-events: none;
+  stroke: #582941; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; fill-rule: evenodd;
+  filter: drop-shadow(0 2px 1px #431e3826);
+}
 @media (max-width: 700px) {
   #kefalida { background: #281a37; color: #fff5ea; border: 0; padding: .6rem 1rem; }
   #kefalida .marka, #kefalida .apla, #kefalida .ftext strong { color: inherit; }
@@ -535,28 +565,12 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .catalogue { padding-top: 0; }
   .index-tools { display: contents; }
   .cover {
-    position: relative; overflow: hidden; margin: 0 -1rem; padding: 1.25rem 1.2rem 3.15rem;
+    margin: 0 -1rem; padding: 1.75rem 7% 3.4rem 1.2rem;
     background: radial-gradient(ellipse at 98% 110%, #a34a66, transparent 63%), linear-gradient(#281a37, #462449);
   }
+  .cover .folio-art { width: min(26vw, 135px); margin-block: 4vw 1vw; }
   .cover h1 { width: 65%; white-space: pre-line; color: #fff5e8; font: 500 clamp(1.75rem, 9vw, 3.4rem)/1.07 Georgia, "Noto Serif", serif; letter-spacing: -.04em; }
   .cover h1::first-line { color: #ffb18e; }
-  .folio-art {
-    display: block; position: absolute; width: 29%; max-width: 155px; aspect-ratio: 1.34; right: 6%; bottom: 3.1rem;
-    border-radius: 7% 9% 9% 9%; background: #d65b47; transform: rotate(12deg);
-    box-shadow: 0 15px 26px #190f2855;
-  }
-  .folio-art::before { content: ""; position: absolute; inset: -10% 55% 80% 0; border-radius: 7px 8px 0 0; background: #d65b47; }
-  .folio-art span {
-    position: absolute; inset: -18% 10% 12%; transform: rotate(-17deg); border-radius: 4px;
-    background: linear-gradient(#774361 0 0) 20% 12% / 35% 4% no-repeat,
-      repeating-linear-gradient(#cfb4bc 0 2px, transparent 2px 7px) center 40% / 76% 45% no-repeat, #fff5db;
-    box-shadow: 6px 5px #efc3ab;
-  }
-  .folio-art::after {
-    content: ""; position: absolute; inset: 14% -4% 0 4%; transform: skewX(-7deg); border-radius: 8%;
-    background: radial-gradient(circle at 79% 70%, #78304e 0 8%, transparent 9%), linear-gradient(140deg, #ffcb92, #ff805e);
-    box-shadow: inset 0 1px #ffdfb6, 0 -2px 7px #71294833;
-  }
   .index-tools .ypogrammi { display: none; }
   .index-tools .anadik-pedio { position: sticky; top: .5rem; z-index: 4; margin: -1.7rem 0 1.35rem; }
   .index-tools .anadik-pedio input[type=text] {
@@ -574,14 +588,6 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .ad-karta:first-child { border-radius: 20px 20px 0 0; }
   .ad-karta:last-child { border-bottom: 0; border-radius: 0 0 20px 20px; }
   .ad-karta:only-child { border-radius: 20px; }
-  .ad-karta::before {
-    content: attr(data-initial); content: attr(data-initial) / ""; position: absolute; left: .85rem; top: calc(50% - 20px);
-    display: grid; place-items: center; width: 40px; height: 40px; font: 600 1.25rem Georgia, serif;
-    color: #612c43; background: #ffdfbf; border-radius: 5px 13px 5px 5px;
-  }
-  .ad-karta:nth-child(4n+2)::before { background: #eadff9; color: #512e6e; }
-  .ad-karta:nth-child(4n+3)::before { background: #ffd9df; color: #762943; }
-  .ad-karta:nth-child(4n)::before { background: #f7e9b9; color: #654214; }
   .ad-karta-velos { right: .9rem; }
   .setup-title h1 { font-size: 2rem; }
   .setup .er-eggrafa { border-radius: 16px; }
@@ -593,7 +599,7 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
 }
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   @keyframes unfold { from { transform: translateY(12px) rotate(0); } }
-  .view-enter .folio-art span { animation: unfold .55s cubic-bezier(.2,.8,.2,1); }
+  .view-enter .cover .folio-art span { animation: unfold .55s cubic-bezier(.2,.8,.2,1); }
 }
 </style>
 <script>
@@ -8672,6 +8678,100 @@ window.D = {};
   const COLS = [["title", "Υπόθεση"], ["category", "Κατηγορία"], ["number", "Αριθμός"], ["date", "Συμβάν"], ["first", "Πρώτο πρόσωπο"], ["gaps", "Εκκρεμότητες"], ["modified", "Τελευταία αλλαγή"]];
   const compare = D.collate;
 
+  // Each layer uses the same 48-unit canvas and the cover's warm palette.
+  const house = "M10 22L24 9L38 22V42H10Z";
+  const roof = "M4 21L24 4L44 21L40 25L24 12L8 25Z";
+  const note = "M4 12L41 8L44 34L7 38Z";
+  const car = "M6 22L11 10H35L40 22Q44 23 44 28V38H37V34H11V38H4V28Q4 24 6 22Z";
+  const windshield = "M11 21L15 13H32L35 21Z";
+  const alertMark = "M21 15H27L26 28H22ZM22 32H26V36H22Z";
+  const caseArt = {
+    "Οπλοκατοχή": [
+      "M4 10H43V21H28Q27 31 16 28L13 41H3L10 22H4ZM19 21L17 25Q24 28 25 21Z",
+      "M5 10H43V16H5Z", "M11 24H16L12 38H7Z", "M10 11V15M14 11V15M18 11V15M21 21L22 24"],
+    "Οπλοφορία": [
+      "M5 7H33V16L42 18L40 27L26 22H6Z", "M8 16L32 20L27 43H12Z",
+      "M10 17L29 20L20 30L12 27Z", "M19 24H21M32 13L39 15"],
+    "Κλοπή": [
+      "M7 17L28 4L37 19Z", "M5 16H39V41H5Z", "M27 24H43V34H27Q22 29 27 24Z",
+      "M30 29H32M10 21H20"],
+    "Ληστεία": [
+      "M4 15Q24 7 44 15L41 30Q34 40 24 29Q14 40 7 30Z",
+      "M8 20L20 23Q12 32 8 20ZM40 20L28 23Q36 32 40 20Z", "M12 12L24 5L36 12Z"],
+    "Απάτη": [
+      "M4 11H39V35H4Z", "M4 16H39V21H4Z", "M33 21L45 42H21Z",
+      "M33 29V34M33 38H33.2M9 28H15"],
+    "Ρευματοκλοπή": [
+      "M6 18H27V24Q26 32 19 32V42H14V32Q6 30 6 23Z",
+      "M10 7H13V18H10ZM20 7H23V18H20Z", "M33 5H43L35 20H44L26 43L31 26H24Z"],
+    "Φθορά ξένης ιδιοκτησίας": [
+      "M6 5H42V43H6Z", "M10 9H38V39H10Z", "M23 18L33 13L29 24L35 30L23 28L16 34L18 23L13 17Z",
+      "M10 9L18 20M29 24L38 21M23 28L27 39M23 18L26 9"],
+    "Διατάραξη οικιακής ειρήνης": [
+      house, roof, "M16 23L30 20V42H16Z", "M25 31V32M36 9L40 5M40 14L45 13"],
+    "Ενδοοικογενειακή απειλή": [house, roof, alertMark],
+    "Ενδοοικογενειακή βία": [
+      house, roof, "M24 37Q8 25 17 21Q21 19 24 23Q30 17 33 24Q35 29 24 37Z", "M24 23L22 27L26 29L24 35"],
+    "Απειλή": [
+      "M24 4L45 41H3Z", alertMark, "M9 36L15 25L13 36Z"],
+    "Εξύβριση": [
+      "M4 8H44V34H24L13 42V34H4Z", "M31 14H36L35 24H32ZM32 27H35V30H32Z",
+      "M13 13L26 28L23 30L10 16Z", "M10 26L26 16M18 13V30"],
+    "Συκοφαντική δυσφήμηση": [
+      "M5 18H16L38 7V35L16 26H5Z", "M11 26H18L22 40H14Z", "M30 12L38 7V35L30 31Z",
+      "M42 14L44 12M42 21H45M42 28L44 30"],
+    "Αντίσταση": [
+      "M24 4L42 11V23Q40 36 24 44Q8 36 6 23V11Z",
+      "M17 28L12 21Q12 17 16 20L19 23V14Q21 11 23 14V19V11Q25 9 27 12V19V14Q30 12 31 16V26L28 33H20Z"],
+    "Σωματική βλάβη": [
+      "M6 16Q1 11 7 6Q12 2 17 7L42 32Q46 37 41 42Q36 46 31 41Z",
+      "M7 32L32 7Q37 2 42 8Q46 13 41 17L16 42Q11 46 6 41Q2 37 7 32Z",
+      "M14 24L24 14L34 24L24 34Z", "M21 24H27M24 21V27M34 12H35M12 35H13"],
+    "Παραβίαση δικαστικής απόφασης": [
+      "M7 40L28 19L32 23L11 44Z", "M13 14L23 4L42 23L32 33Z",
+      "M21 6L24 3L43 22L40 25ZM12 15L15 12L34 31L31 34Z", "M23 42H43M28 38H39"],
+    "Πλαστό χαρτονόμισμα": [
+      note, "M15 23A9 9 0 1 0 33 23A9 9 0 1 0 15 23Z",
+      "M21 17H26L25 24H22ZM22 27H25V29H22Z", "M9 18H11M37 28H39"],
+    "Κυκλοφορία πλαστού χαρτονομίσματος": [
+      "M8 17H40V31H8Z", "M19 24A5 5 0 1 0 29 24A5 5 0 1 0 19 24Z",
+      "M6 13Q18 1 33 7L35 3L41 14L28 13L31 10Q19 6 6 13ZM42 35Q30 47 15 41L13 45L7 34L20 35L17 38Q29 42 42 35Z"],
+    "Ναρκωτικά για δική του χρήση": [
+      "M7 23L23 7Q34 0 39 13Q40 18 35 23L19 39Q13 45 7 39Q1 32 7 23Z",
+      "M15 15L23 7Q34 0 39 13Q40 18 35 23L30 28Z",
+      "M28 36A8 8 0 1 0 44 36A8 8 0 1 0 28 36Z", "M32 40L40 32"],
+    "Διακίνηση ναρκωτικών": [
+      "M5 14L24 5L43 14V34L24 43L5 34Z", "M5 14L24 23L43 14L24 5Z",
+      "M13 10L32 19V28L37 25V17L18 8Z", "M24 23V43M10 27L18 31M14 25V33"],
+    "Οδήγηση ενώ έχει αφαιρεθεί η άδεια": [
+      "M4 9H42V36H4Z", "M9 28Q14 20 20 28ZM11 18A4 4 0 1 0 19 18A4 4 0 1 0 11 18Z",
+      "M24 33A10 10 0 1 0 44 33A10 10 0 1 0 24 33Z", "M28 33H40M25 16H36"],
+    "Οδήγηση υπό την επήρεια αλκοόλ": [
+      car, windshield, "M31 5H43L42 15Q37 24 32 15Z", "M37 20V29M33 29H41M32 11H42M10 28H14"],
+    "Τροχαίο με τραυματισμό": [
+      car, windshield, "M27 26H32V21H39V26H44V33H39V39H32V33H27Z",
+      "M10 28H14M21 13L18 17L24 18L22 21"]
+  };
+
+  function caseIcon(name) {
+    const layers = caseArt[name];
+    if (!layers) return folderIcon();
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "case-art");
+    svg.setAttribute("viewBox", "0 0 48 48");
+    svg.setAttribute("aria-hidden", "true");
+    const fills = ["#ff976e", "#fff1ce", "#ffcb75", "none"];
+    layers.forEach((d, i) => {
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("fill", fills[i]);
+      path.setAttribute("d", d);
+      svg.append(path);
+    });
+    return svg;
+  }
+
+  function folderIcon() { return h("span", { class: "folio-art", "aria-hidden": "true" }, h("span", {})); }
+
   // Μία λίστα αποτελεσμάτων για ποντίκι, αφή και πληκτρολόγιο.
   function crimeBox(cats, folder, archive) {
     const all = cats.map((name) => {
@@ -8701,7 +8801,7 @@ window.D = {};
       const results = all.filter(x => q.every(w => x.n.includes(w) || x.words.some(y => y.startsWith(w)))).sort((a,b) => rank(a) - rank(b));
       count.textContent = !results.length ? "Δεν βρέθηκε αδίκημα" : q.length ? results.length + " από " + all.length : all.length + " συνολικά";
       clear.hidden = !box.value; none.hidden = !!results.length;
-      grid.replaceChildren(...results.map(x => h("button", { type: "button", class: "ad-karta", data: { initial: x.name[0] },
+      grid.replaceChildren(...results.map(x => h("button", { type: "button", class: "ad-karta",
         onclick: () => newCase(x.name), onkeydown: (e) => {
           if (e.key === "Escape") { box.focus(); return; }
           const steps = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 };
@@ -8712,13 +8812,13 @@ window.D = {};
           if (i < 0) box.focus(); else cards[i]?.focus();
         } },
         h("span", { class: "ad-karta-pano" }, h("span", { class: "ad-karta-titlos" }, x.name), ico("arrow", "ad-karta-velos")),
-        x.article && h("span", { class: "ad-karta-arthro" }, "Άρθρο " + x.article))));
+        x.article && h("span", { class: "ad-karta-arthro" }, "Άρθρο " + x.article), caseIcon(x.name))));
     }
     filter();
     return h("section", { class: "catalogue" },
       h("div", { class: "index-tools" },
         h("div", { class: "cover" }, h("h1", { id: "adtitlos" }, "Νέα\nδικογραφία"),
-          h("span", { class: "folio-art", "aria-hidden": "true" }, h("span", {}))),
+          folderIcon()),
         h("p", { class: "ypogrammi" }, "Διάλεξε αδίκημα για να δεις τα έγγραφα."),
         h("div", { class: "anadik-pedio" }, ico("search", "anadik-ico"), box, clear),
         archive && h("a", { href: "#archive-title" }, "Αποθηκευμένες υποθέσεις ↓"), folder),
