@@ -11,6 +11,26 @@ const last = scripts.findIndex(s => s.includes("D.paperRank ="));
 assert.ok(first >= 0 && last > first);
 for (const source of scripts.slice(first, last + 1)) (0, eval)(source);
 
+// Preview sizing must preserve Word geometry through rotation and desktop resize.
+{
+  const sheet = { style: {}, offsetHeight: 1123, querySelectorAll() {
+    assert.equal(this.style.transform, "none");
+    return [];
+  } };
+  global.getComputedStyle = () => ({ width: "793.7px" });
+  let compact;
+  const frame = { firstElementChild: sheet, style: {}, classList: { toggle(_, on) { compact = on; } } };
+  for (const width of [320, 375, 430, 768, 900, 360]) {
+    frame.clientWidth = width;
+    D.fitPaper(frame);
+    const scale = Math.min(1, width / 794);
+    assert.equal(compact, width < 794);
+    assert.equal(sheet.style.transform, compact ? "scale(" + scale + ")" : "none");
+    assert.equal(frame.style.height, compact ? Math.ceil(1123 * scale) + "px" : "");
+  }
+  delete global.getComputedStyle;
+}
+
 // Expected native tables, rows and cells. Drawing fallbacks must not duplicate a table.
 const tableShape = {
   deltio: [1, 2, 4], listeia_enorki: [1, 2, 4], apati_parochos: [2, 10, 15],

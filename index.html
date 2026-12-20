@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-5jb/w4wb4V6QyNVsabuxaTi44dSWPQOznbiCSVJzLSE=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-/YzT0nK98XbbnV0fztq9M9YO87Za/Prt+3Xy+i3BMRg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-+hjbthxf2bLGIDmt86wD6i3CGTNswWLXqhk7Nosq810=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-ZPA1pHlsRW6zhY28qwba84RCK3fS3uLqbTA+5ZwhWqM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -382,7 +382,15 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
 .odigia .leipei { background: #fef3c7; color: #78350f; border: 0; border-bottom: 2px solid #d97706; }
 .odigia .timi { background: #dbeafe; color: #1e3a8a; border: 0; }
 
-.fyllo { box-sizing: border-box; width: 595pt; max-width: 100%; margin: 0 auto; padding-top: 42pt; padding-bottom: 50pt; background: #ffffff; color: #111827; border: 1px solid var(--grammi); border-radius: 4px; box-shadow: var(--xarti-skia); font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; line-height: 1.4; overflow-wrap: anywhere; }
+.grafeio { position: relative; }
+.paper-fit.compact { overflow: clip; }
+.grafeio > .epitopou, .grafeio > select {
+  position: absolute; left: 0; width: 100%; z-index: 3; margin: 0; font-size: 16px;
+}
+.grafeio > .epitopou input.grapse:not([type=checkbox]):not([type=file]),
+.grafeio > .epitopou textarea.grapse { width: 100%; min-height: 44px; }
+.grafeio > .epitopou .fouska { width: 100%; max-width: 100%; }
+.fyllo { box-sizing: border-box; width: 595pt; max-width: none; transform-origin: top left; -webkit-text-size-adjust: none; text-size-adjust: none; margin: 0 auto; padding-top: 42pt; padding-bottom: 50pt; background: #ffffff; color: #111827; border: 1px solid var(--grammi); border-radius: 4px; box-shadow: var(--xarti-skia); font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; line-height: 1.4; overflow-wrap: anywhere; }
 .fyllo p { margin: 0; white-space: pre-wrap; min-height: 1lh; }
 .fyllo .stilothetis { display: inline-block; height: 1px; text-indent: 0; }
 .fyllo .meros { margin: 1.4rem 0 .5rem; border-bottom: 1px solid #cbd5e1; color: #64748b; font: 600 .8rem "Segoe UI", "Noto Sans", sans-serif; }
@@ -434,7 +442,7 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .ergasia { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .xartia { order: -1; }
   .xartia .pbar { position: static; }
-  .fyllo { padding-left: 14px !important; padding-right: 14px !important; }
+  .pbar-erg, .pbar-erg .btn { max-width: 100%; white-space: normal; }
 }
 
 .welcome > .titlobar {
@@ -7167,6 +7175,16 @@ window.D = {};
   const FONTS = { "Comic Sans MS": ['"Comic Sans MS", "Comic Relief", "Comic Neue", cursive', 1.394], Calibri: ['Calibri, Carlito, sans-serif', 1.22], Candara: ['Candara, Calibri, Carlito, sans-serif', 1.22], Arial: ['Arial, "Liberation Sans", sans-serif', 1.15], Tahoma: ["Tahoma, sans-serif", 1.207] };
   const fontOf = (n) => FONTS[n] || ['"' + String(n || "Times New Roman").replace(/["\\]/g, "") + '", "Times New Roman", "Liberation Serif", serif', 1.15];
   /** Στηλοθέτες όπως στο Word. Τρέχει αφού μπει η σελίδα στην οθόνη, γιατί χρειάζεται τις πραγματικές θέσεις. */
+  // Measure Word tab stops in unscaled CSS pixels before fitting the entire sheet.
+  D.fitPaper = (frame, measure = true) => {
+    const page = frame.firstElementChild;
+    if (!page || !frame.clientWidth) return;
+    if (measure) { page.style.transform = "none"; D.tabs(page); }
+    const scale = Math.min(1, frame.clientWidth / Math.ceil(parseFloat(getComputedStyle(page).width)));
+    frame.classList.toggle("compact", scale < 1);
+    page.style.transform = scale < 1 ? "scale(" + scale + ")" : "none";
+    frame.style.height = scale < 1 ? Math.ceil(page.offsetHeight * scale) + "px" : "";
+  };
   D.tabs = (page) => {
     const PT = 96 / 72;
     for (const p of page.querySelectorAll("p")) {
@@ -7917,6 +7935,7 @@ window.D = {};
   };
 
   S.download = function (blob, name) {
+    if (name.endsWith(".zip") && !blob.type) blob = blob.slice(0, blob.size, "application/zip");
     const a = D.h("a", { href: URL.createObjectURL(blob), download: name });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
@@ -8696,13 +8715,33 @@ window.D = {};
   }
 
   /** Το έγγραφο. Κάθε στοιχείο είναι κουμπί που γίνεται πεδίο στη θέση του. Ό,τι γράφεται περνά σε όλα τα έγγραφα. */
+  let paperObserver;
   function paperView(doc, pick) {
+    const frame = h("div", { class: "paper-fit" });
+    function positionField(field, anchor) {
+      field.style.top = (anchor.getBoundingClientRect().top - box.getBoundingClientRect().top) + "px";
+    }
+    function placeField(field, anchor) {
+      if (frame.classList.contains("compact")) {
+        box.append(field);
+        positionField(field, anchor);
+      } else {
+        anchor.replaceWith(field);
+        D.fitPaper(frame);
+      }
+    }
     const c = V.c, def = D.docDef(c, doc), box = h("div", { class: "grafeio" }, h("p", { class: "simeiosi" }, "Ανοίγει το έγγραφο...")), next = h("button", { type: "button", class: "btn" });
     let d = null, segs = [], ed = null;
     const at = (id) => { const [n, j] = id.split("."); return segs[n] && segs[n][j]; }, find = (id) => box.querySelector('[data-seg="' + id + '"]'), spots = () => [...box.querySelectorAll("[data-seg]")];
     const wrong = (x) => { const s = x.f && D.slot(c, x.key); return s ? D.wrong(x.f, s.get()) : ""; };
     const chip = (x, id) => (!x.key ? x.t : h("span", { class: !x.t ? (x.opt ? "leipei proair" : "leipei") : wrong(x) ? "timi lathemeno" : "timi", "data-seg": id, role: "button", tabindex: "0", title: wrong(x) || x.label, "aria-label": x.label + ": " + (x.t || "κενό") }, x.t || x.label));
-    const paint = () => { if (!d) return; segs = def.points.map((pt) => D.segs(c, doc, def, pt)); box.replaceChildren(D.paper(d, (n) => segs[n].map((x, j) => chip(x, n + "." + j)))); requestAnimationFrame(() => D.tabs(box)); };
+    const paint = () => {
+      if (!d) return;
+      segs = def.points.map((pt) => D.segs(c, doc, def, pt));
+      frame.replaceChildren(D.paper(d, (n) => segs[n].map((x, j) => chip(x, n + "." + j))));
+      box.replaceChildren(frame);
+      D.fitPaper(frame);
+    };
     const gapAfter = (id) => { const L = spots(), i = id ? Math.max(L.findIndex((e) => e.dataset.seg === id), L.findIndex((e) => e.dataset.seg.split(".")[0] === id.split(".")[0])) : -1; return L.slice(i + 1).concat(L.slice(0, i + 1)).find((e) => e.matches(".leipei:not(.proair)")); };
     const other = () => { const L = good(c), i = L.indexOf(doc); return L.slice(i + 1).concat(L.slice(0, i)).find((x) => missing(c, x).size); };
     const label = () => { const n = missing(c, doc).size, o = n ? null : other(); next.hidden = !n && !o; next.textContent = n ? "Επόμενο κενό πεδίο (" + n + ")" : o ? "Επόμενο έγγραφο: " + D.docTitle(c, o) : ""; };
@@ -8721,7 +8760,9 @@ window.D = {};
       if (kind === "add") return addPerson(a);
       if (kind === "w") {
         const s = h("select", { "aria-label": "Για ποιον είναι το έγγραφο", onchange: () => { if (s.value) { doc.who[b] = [s.value]; V.dirty = true; render(); } } }, h("option", { value: "" }, "Για ποιον είναι;"), c.roles[b].map((p, i) => h("option", { value: p.uid }, i + 1 + ". " + D.personName(b, p, i))));
-        e.replaceWith(s); return void s.focus();
+        placeField(s, e);
+        if (s.parentNode === box) s.addEventListener("blur", () => s.remove());
+        return void s.focus();
       }
       const z = whole && x.whole ? x.whole : x, slot = D.slot(c, z.key); if (!slot) return;
       const f = slot.f, area = f.type === "textarea" || !!(whole && f.type === "text"), first = slot.get(), shown = (v) => (f.type === "date" ? D.showDate(v) : D.empty(v) ? "" : String(v));
@@ -8731,7 +8772,7 @@ window.D = {};
         placeholder: f.type === "date" ? "ΗΗ/ΜΜ/ΕΕΕΕ" : f.type === "time" ? "ΩΩ:ΛΛ" : z.label, oninput: () => put(read(input.value)), onblur: () => { if (ed && ed.input === input) close(); },
         onkeydown: (k) => {
           if (k.key === "Escape") { k.preventDefault(); if (ed.touched) slot.set(first); return close(); }
-          if (k.key === "Tab" && k.shiftKey) { const L = spots(), i = L.findIndex((y) => y.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_PRECEDING), y = L[(i < 0 ? L.length : i) - 1]; if (y) { k.preventDefault(); open(y.dataset.seg, false, true); } return; }
+          if (k.key === "Tab" && k.shiftKey) { const L = spots(), i = L.findIndex((y) => y.dataset.seg === id || (y.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_PRECEDING)), y = L[(i < 0 ? L.length : i) - 1]; if (y) { k.preventDefault(); open(y.dataset.seg, false, true); } return; }
           if (k.key !== "Tab" && !(k.key === "Enter" && (!area || k.ctrlKey))) return;
           k.preventDefault(); close(); const y = gapAfter(id); if (y) open(y.dataset.seg, false, true); else if (!next.hidden) next.focus();
         } });
@@ -8747,15 +8788,23 @@ window.D = {};
           z === x && x.whole && tool(x.whole.f.type === "date" ? "Ημερομηνία μόνο για αυτό το έγγραφο" : "Επεξεργασία ολόκληρης της φράσης", () => open(id, true)),
           f.apo && !D.empty(first) && tool("Επαναφορά αυτόματης τιμής", () => { slot.set(""); V.dirty = true; close(); }), texts.map(([t, v]) => tool("Αντιγραφή από: " + t, () => fill(v)))));
       const wrap = h("span", { class: "epitopou" + (area ? " megalo" : "") }, input, tip);
-      ed = { id, input, slot, key: z.key, touched: false }; e.replaceWith(wrap); D.tabs(box);
+      ed = { id, input, slot, key: z.key, touched: false }; placeField(wrap, e);
       input.focus({ preventScroll: true }); if (area) input.setSelectionRange(input.value.length, input.value.length); else input.select();
-      const w = wrap.getBoundingClientRect(), g = box.getBoundingClientRect(); if (w.left + 330 > g.right) tip.classList.add("dexia");
+      const w = wrap.getBoundingClientRect(), g = box.getBoundingClientRect(); if (wrap.parentNode !== box && w.left + 330 > g.right) tip.classList.add("dexia");
       wrap.scrollIntoView({ block: far ? "center" : "nearest" });
     }
     box.addEventListener("mousedown", (e) => { const s = e.button === 0 && e.target.closest("[data-seg]"); if (s) { e.preventDefault(); open(s.dataset.seg); } });
     box.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-seg]")) { e.preventDefault(); open(e.target.dataset.seg); } });
     D.docOf(def).then((x) => {
       d = x; if (!box.isConnected) return; paint(); label();
+      if (typeof ResizeObserver !== "undefined") {
+        paperObserver = new ResizeObserver(() => {
+          if (!frame.isConnected) return;
+          D.fitPaper(frame, false);
+          if (ed && ed.input.parentNode.parentNode === box) positionField(ed.input.parentNode, find(ed.id));
+        });
+        paperObserver.observe(frame);
+      }
       const k = V.goto; V.goto = null; if (!k) return;
       const n = k === "first" ? gapAfter(null) : spots().find((e) => { const y = at(e.dataset.seg); return y.key === k || (y.whole && y.whole.key === k); }); if (n) open(n.dataset.seg, false, k !== "first");
     }, (e) => box.replaceChildren(h("p", { class: "simeiosi" }, D.why(e))));
@@ -8771,7 +8820,7 @@ window.D = {};
         h("button", { type: "button", class: "btn sm kyrio", onclick: () => word([doc]) }, ico("dl"), "Λήψη σε Word"),
         h("button", { type: "button", class: "apla", onclick: () => { if (e) { doc.on = false; doc.cheiro = true; } else D.removeDoc(c, doc); V.doc = null; V.dirty = true; render(); } }, "Αφαίρεση εγγράφου"))),
       h("p", { id: "export-status", class: "export-status", role: "status" }),
-      h("p", { class: "odigia" }, h("span", { class: "leipei" }, "Κενό πεδίο"), h("span", { class: "timi" }, "Συμπληρωμένο πεδίο"), "Επίλεξε ένα πεδίο για επεξεργασία. Με Enter περνάς στο επόμενο."), box);
+      h("p", { class: "odigia" }, h("span", { class: "leipei" }, "Κενό πεδίο"), h("span", { class: "timi" }, "Συμπληρωμένο πεδίο"), "Πάτησε σε ένα πεδίο για να το συμπληρώσεις. Με Enter περνάς στο επόμενο."), box);
     return { node, live: () => { if (!ed) { paint(); label(); } } };
   }
 
@@ -8853,6 +8902,7 @@ window.D = {};
   let previousView;
   function render() {
     const y = V.view === "case" ? window.scrollY : 0;
+    if (paperObserver) { paperObserver.disconnect(); paperObserver = null; }
     header(); live = () => {};
     const page = { case: caseView, home: homeView, setup: setupView, protypa: D.templatesView, protypo: D.templateView }[V.view]();
     if (previousView !== V.view) page.className += " view-enter";
