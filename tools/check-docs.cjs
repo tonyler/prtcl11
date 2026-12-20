@@ -96,6 +96,16 @@ async function check() {
       assert.equal(downloads[i].blob, f.blob);
     });
   }
+  downloads.length = 0;
+  assert.deepEqual(await D.store.downloadZip(files, "Δοκιμή"), { n: 2, zip: true });
+  assert.equal(downloads.length, 1);
+  assert.equal(downloads[0].name, "Δοκιμή.zip");
+  assert.equal(downloads[0].blob.type, "application/zip");
+  const archive = await D.unzip(new Uint8Array(await downloads[0].blob.arrayBuffer()));
+  assert.deepEqual(archive.map(f => f.name), files.map(f => f.name + ".docx"));
+  for (const [i, f] of archive.entries()) {
+    assert.deepEqual(f.data, new Uint8Array(await files[i].blob.arrayBuffer()));
+  }
   assert.equal(await D.loadReady(), 0);
   let count = 0;
   const tested = new Set();
