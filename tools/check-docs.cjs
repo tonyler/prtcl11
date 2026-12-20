@@ -5,7 +5,13 @@ const path = require("node:path");
 global.window = global;
 const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-for (const source of scripts) new Function(source);
+const { createHash } = require("node:crypto");
+const allowed = new Set(html.match(/<meta http-equiv="Content-Security-Policy" content="[^"]*?script-src ([^;]+);/)[1].split(/\s+/));
+for (const [index, source] of scripts.entries()) {
+  const hash = createHash("sha256").update(source.replace(/\r\n?/g, "\n")).digest("base64");
+  assert.ok(allowed.has(`'sha256-${hash}'`), `CSP blocks script ${index + 1}. Run tools/paketo.py to refresh script hashes.`);
+  new Function(source);
+}
 const first = scripts.findIndex(s => s.includes("window.ETOIMA ="));
 const last = scripts.findIndex(s => s.includes("D.paperRank ="));
 assert.ok(first >= 0 && last > first);
