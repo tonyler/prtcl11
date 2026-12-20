@@ -119,3 +119,113 @@ def kleidose(p, xml, page, sz0):
         else:
             out.append((p["s"], p["s"], "<w:pPr><w:tabs>" + new + "</w:tabs></w:pPr>"))
     return out, [f"{len(stops)} στήλη στα " + ", ".join(f"{v / 567:.1f} εκ." for v, _ in stops)] if stops else []
+
+
+# Κέντρα τίτλων υπογραφής σε twips από την αρχή της στήλης ή του κελιού.
+# Τα ονόματα και οι βαθμοί μοιράζονται τους ίδιους στηλοθέτες.
+CENTRES = {
+    "deltio": (4970,),
+    "iatriki": (1400, 6050),
+    "diavivastiko_syllipsi": (6490,),
+    "diavivastiko_agnostos": (6645,),
+    "apati_parochos": (6215,),
+    "enimerosi": (2340,),
+}
+
+
+def signatures(key, xml, points):
+    if key not in CENTRES:
+        return xml
+    stops = CENTRES[key]
+    tabs = "<w:tabs>" + "".join(f'<w:tab w:val="center" w:pos="{x}"/>' for x in stops) + "</w:tabs>"
+    found = []
+
+    def align(match):
+        p = match[0]
+        text = re.sub("<[^>]+>", "", p)
+        marks = re.findall("\ue5d0(\\d+)\ue5d1", text)
+        if not marks or re.sub("\ue5d0\\d+\ue5d1", "", text).strip():
+            return p
+        fields = [points[int(m)].get("field", "") for m in marks]
+        if not all(KENTRO.fullmatch(f) or f == "service.commander_rank" for f in fields):
+            return p
+        assert len(fields) == len(stops), (key, fields)
+        found.append(fields)
+        p = re.sub(r"<w:tabs>.*?</w:tabs>|<w:(?:ind|jc) [^>]*/>|<w:tab\s*/>", "", p)
+        p = re.sub(r"(<w:pPr>(?:<w:pStyle [^>]*/>)?)", lambda m: m[0] + tabs, p, count=1)
+        # Διατηρούμε τα run properties του κάθε πεδίου, αφαιρώντας μόνο τα κενά στοίχισης.
+        return re.sub(r"<w:t\b[^>]*>([^<]*)</w:t>", lambda m: "<w:tab/><w:t>" + m[1].strip() + "</w:t>" if m[1].strip() else "", p)
+
+    xml = re.sub(r"<w:p\b.*?</w:p>", align, xml, flags=re.S)
+    assert len(found) == 2, (key, found)
+    # Ο τίτλος, το κενό της υπογραφής, το όνομα και ο βαθμός αλλάζουν σελίδα μαζί.
+    paragraphs = list(re.finditer(r"<w:p\b.*?</w:p>", xml, re.S))
+    name, rank = [i for i, p in enumerate(paragraphs) if tabs in p[0]]
+    first = name - (3 if key == "enimerosi" else 4)
+    assert first >= 0 and rank == name + 1 and all(
+        not re.sub("<[^>]+>", "", paragraphs[i][0]).strip() for i in (name - 2, name - 1)
+    ), key
+    block = xml[paragraphs[first].start():paragraphs[rank].start()]
+    assert "<w:sectPr" not in block and "</w:tbl>" not in block, key
+    block, count = re.subn(r"(<w:pPr>(?:<w:pStyle[^>]*/>)?)", r"\1<w:keepNext/>", block)
+    assert count == rank - first, key
+    return xml[:paragraphs[first].start()] + block + xml[paragraphs[rank].start():]
+
+
+def witness_table(key, xml):
+    """Μεταφέρει αυτούσιο τον πίνακα από το πλαίσιο σχεδίασης στο σώμα του Word."""
+    if key not in ("apati_astynomikos", "reyma_astynomikos"):
+        return xml
+    before, body = xml.split("<w:body>")
+    frame, rest = body.split("</mc:AlternateContent></w:r></w:p>", 1)
+    table = re.search(r"<w:tbl>.*?</w:tbl>", frame, re.S)[0]
+    assert table.count("<w:tr>") == 2 and table.count("<w:tc>") == 6 and "\ue5d0" not in frame
+    x, y = [round(int(v) / 635) for v in re.findall(r"<wp:posOffset>(-?\d+)</wp:posOffset>", frame)[:2]]
+    # Απόσταση πλαισίου από το περιεχόμενο και κενό πριν από τον τίτλο στο αρχείο.
+    x += 114
+    rest = '<w:p><w:pPr><w:spacing w:line="264" w:lineRule="exact"/></w:pPr></w:p>' + rest
+    anchor = f'<w:tblpPr w:vertAnchor="page" w:horzAnchor="margin" w:tblpX="{x}" w:tblpY="{y}"/>'
+    return before + "<w:body>" + table.replace("<w:tblPr>", "<w:tblPr>" + anchor, 1) + rest
+
+
+# Μετρημένες αφετηρίες του δεύτερου τμήματος (twips από την αρχή της γραμμής).
+# Δεν εξαρτώνται από την εγκατεστημένη γραμματοσειρά ή τα κενά του παλιού ονόματος.
+SIGNATURE_LEFT = {
+    "akinitopoiisi": 4760, "apati_astynomikos": 2364, "apati_minysi": 2354,
+    "apodosi": 2235, "astynomikos": 1264, "enorki": 2300,
+    "listeia_astynomikos": 2239, "listeia_enorki": 2140, "reyma_astynomikos": 2070,
+    "somatiki_erevna": 2438, "syllipsi": 1570, "endo_choris_orko": 3399,
+    "nark_gnostopoiisi": 2350,
+}
+COLUMNS = {
+    "deltio": {"suspect.afm": 2162},
+    "apati_parochos": {"officer.short": 5955},
+    "iatriki": {"service.department": 5598, "service.address": 4736, "officer.short": 5708},
+    "diavivastiko_agnostos": {"service.department": 6012, "officer.short": 4875, "service.address": 5617},
+}
+
+
+def columns(key, xml, points):
+    def align(match):
+        p = match[0]
+        if "<w:tab/>" not in p:
+            return p
+        mark = re.search("\ue5d0(\\d+)\ue5d1", p)
+        if not mark:
+            return p
+        f = points[int(mark[1])].get("field", "")
+        pos = COLUMNS.get(key, {}).get(f)
+        if ".fylo_" in f:
+            pos = SIGNATURE_LEFT.get(key)
+            if key == "apologia":
+                pos = 3450 if "Ανακριτικός" not in p else 2650
+            if key == "endo_choris_orko":
+                p = re.sub(r" {15,}Ο Ανακριτικός", "       Ο Ανακριτικός", p)
+            if key == "nark_gnostopoiisi":
+                p = re.sub(r"(?<=>) {100,}(?=</w:t>)", "", p)
+        if not pos:
+            return p
+        stops = f'<w:tabs><w:tab w:val="left" w:pos="{pos}"/></w:tabs>'
+        return re.sub(r"<w:tabs>.*?</w:tabs>", stops, p, count=1)
+
+    return re.sub(r"<w:p\b.*?</w:p>", align, xml, flags=re.S)

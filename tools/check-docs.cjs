@@ -11,6 +11,50 @@ const last = scripts.findIndex(s => s.includes("D.paperRank ="));
 assert.ok(first >= 0 && last > first);
 for (const source of scripts.slice(first, last + 1)) (0, eval)(source);
 
+// Expected native tables, rows and cells. Drawing fallbacks must not duplicate a table.
+const tableShape = {
+  deltio: [1, 2, 4], listeia_enorki: [1, 2, 4], apati_parochos: [2, 10, 15],
+  reyma_astynomikos: [1, 2, 6], listeia_astynomikos: [1, 1, 3], apati_minysi: [1, 2, 6],
+  enorki: [1, 2, 4], diavivastiko_syllipsi: [1, 1, 2], enimerosi: [2, 2, 4],
+  apati_astynomikos: [1, 2, 6], astynomikos: [1, 2, 6],
+};
+const centers = {
+  deltio: [4970], iatriki: [1400, 6050], apati_parochos: [6215],
+  diavivastiko_syllipsi: [6490], diavivastiko_agnostos: [6645], enimerosi: [2340],
+};
+const columnStops = {
+  akinitopoiisi: [4760], apati_astynomikos: [2364], apati_minysi: [2354],
+  apodosi: [2235], astynomikos: [1264], enorki: [2300], apologia: [3450, 2650, 3450, 2650],
+  listeia_astynomikos: [2239], listeia_enorki: [2140], reyma_astynomikos: [2070],
+  somatiki_erevna: [2438], syllipsi: [1570], endo_choris_orko: [3399],
+  nark_gnostopoiisi: [2350], deltio: [2162], apati_parochos: [5955],
+  iatriki: [5598, 4736, 5708], diavivastiko_agnostos: [6012, 4875, 5617],
+};
+function checkLayout(key, xml) {
+  if (columnStops[key]) {
+    const active = [...xml.matchAll(/<w:p\b[\s\S]*?<\/w:p>/g)].filter(([p]) => p.includes("<w:tab/>")).map(([p]) => p).join("");
+    const stops = [...active.matchAll(/<w:tab w:val="left" w:pos="(\d+)"/g)].map(m => Number(m[1]));
+    assert.deepEqual(stops, columnStops[key], key);
+  }
+  const shape = ["tbl", "tr", "tc"].map(tag => xml.split("<w:" + tag + ">").length - 1);
+  assert.deepEqual(shape, tableShape[key] || [0, 0, 0], key);
+  if (["apati_astynomikos", "reyma_astynomikos"].includes(key)) {
+    assert.match(xml, /<w:body><w:tbl><w:tblPr><w:tblpPr /);
+    assert.doesNotMatch(xml, /<w:txbxContent>/);
+  }
+  for (const pos of centers[key] || []) {
+    const stop = '<w:tab w:val="center" w:pos="' + pos + '"/>';
+    const rows = [...xml.matchAll(/<w:p\b[\s\S]*?<\/w:p>/g)].filter(([p]) => p.includes(stop));
+    assert.equal(rows.length, 2, key);
+    assert.match(rows[0][0], /<w:keepNext\/>/, key);
+    for (const [p] of rows) assert.equal(p.split("<w:tab/>").length - 1, centers[key].length, key);
+  }
+  if (key === "dikaiomata") {
+    assert.match(xml, /<w:keepNext\/><w:keepLines\/>/);
+    assert.doesNotMatch(xml, /<w:pageBreakBefore\/>/);
+  }
+}
+
 async function check() {
   assert.equal(await D.loadReady(), 0);
   let count = 0;
@@ -39,7 +83,7 @@ async function check() {
       const xml = new TextDecoder().decode(part.data);
       assert.doesNotMatch(xml, /[\ue5d0\ue5d1]/);
       if (key === "akinitopoiisi") assert.match(xml, /> 50 <\/w:t>/);
-      if (key === "dikaiomata") assert.match(xml, /<w:pageBreakBefore\/>/);
+      checkLayout(key, xml);
       tested.add(key);
     }
   }

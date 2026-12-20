@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archeio import ERGASIA  # noqa: E402
 from kanones import FRASEIS  # noqa: E402
 from nomos import enimerose  # noqa: E402
-from stiles import kleidose  # noqa: E402
+from stiles import kleidose, signatures, witness_table, columns  # noqa: E402
 
 OMADES = {"suspect": "κατηγορούμενος / δράστης", "complainant": "μηνυτής / παθών", "witness": "μάρτυρας", "officer2": "συντάκτης"}
 A, B = "\ue5d0", "\ue5d1"
@@ -202,6 +202,25 @@ def vgale_paragrafous(xml, simeia):
     return xml, menoun, n
 
 
+def receipt(xml):
+    """Κρατά την απόδειξη μαζί με τις υπογραφές, χωρίς αναγκαστική αλλαγή σελίδας."""
+    paragraphs = list(re.finditer(r"<w:p\b.*?</w:p>", xml, re.S))
+    text = lambda p: re.sub("<[^>]+>", "", p[0]).strip()
+    start, = [i for i, p in enumerate(paragraphs) if text(p).startswith("ΑΠΟΔΕΙΞΗ ΧΟΡΗΓΗΣΗΣ")]
+    end = next(i for i in range(start, len(paragraphs)) if "<w:sectPr" in paragraphs[i][0])
+    # Οι κενές γραμμές του πρωτοτύπου καταναλώνουν χώρο μετά την επικαιροποίηση νόμου.
+    first = start
+    while first and not text(paragraphs[first - 1]) and not re.search(r"<w:(sectPr|br|drawing|pict)\b", paragraphs[first - 1][0]):
+        first -= 1
+    block = []
+    for i in range(start, end + 1):
+        p = paragraphs[i][0].replace('w:before="130"', 'w:before="30"')
+        if i < end:
+            p = re.sub(r"(<w:pPr>(?:<w:pStyle[^>]*/>)?)", r"\1<w:keepNext/><w:keepLines/>", p, count=1)
+        block.append(p)
+    return xml[:paragraphs[first].start()] + "".join(block) + xml[paragraphs[end].end():]
+
+
 def simeiose(key, spec, koina):
     z = zipfile.ZipFile(os.path.join(ERGASIA, "docx", spec["pigi"] + ".docx"))
     parts = katharise({n: z.read(n) for n in z.namelist()})
@@ -281,17 +300,17 @@ def simeiose(key, spec, koina):
             x = x[:a] + mark + x[b:]
         # κομμάτι που αρχίζει ή τελειώνει πια με κενό χρειάζεται xml:space, αλλιώς το Word χάνει το κενό
         x = re.sub(r"<w:t>(\s[^<]*|[^<]*\s)</w:t>", r'<w:t xml:space="preserve">\1</w:t>', x)
-        if n == "word/document.xml" and key in ("dikaiomata", "akinitopoiisi"):
-            def layout(m):
-                paragraph = m[0]
-                text = re.sub("<[^>]+>", "", paragraph).strip()
-                if key == "dikaiomata" and text.startswith("ΑΠΟΔΕΙΞΗ ΧΟΡΗΓΗΣΗΣ"):
-                    # Η απόδειξη και οι υπογραφές της χρειάζονται δική τους σελίδα.
-                    return re.sub(r"(<w:pPr>(?:<w:pStyle[^>]*/>)?)", r"\1<w:pageBreakBefore/>", paragraph, count=1)
-                if key == "akinitopoiisi" and text.startswith("Ο/Η"):
-                    return paragraph.replace('w:val="both"', 'w:val="left"').replace("………………", " ……………… ", 1)
-                return paragraph
-            x = re.sub(r"<w:p\b.*?</w:p>", layout, x, flags=re.S)
+        if n == "word/document.xml":
+            x = witness_table(key, signatures(key, columns(key, x, points), points))
+            if key == "dikaiomata":
+                x = receipt(x)
+            if key == "akinitopoiisi":
+                def layout(m):
+                    paragraph = m[0]
+                    if re.sub("<[^>]+>", "", paragraph).strip().startswith("Ο/Η"):
+                        return paragraph.replace('w:val="both"', 'w:val="left"').replace("………………", " ……………… ", 1)
+                    return paragraph
+                x = re.sub(r"<w:p\b.*?</w:p>", layout, x, flags=re.S)
         parts[n] = x.encode("utf-8")
     # τα σημεία αριθμούνται με τη σειρά που μπήκαν, όπως τα θέλει η D.docOf
     buf = io.BytesIO()
