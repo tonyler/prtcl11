@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-+hjbthxf2bLGIDmt86wD6i3CGTNswWLXqhk7Nosq810=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-ZPA1pHlsRW6zhY28qwba84RCK3fS3uLqbTA+5ZwhWqM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-+lF2ptDEX6wT4BCprr3tI/u7oJP7htnEHhYGISZS6Co=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-MyTq3QLSpOg9Lq1Z/globhv8uJt3XKW9QY+OqLBOhlg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -7935,7 +7935,6 @@ window.D = {};
   };
 
   S.download = function (blob, name) {
-    if (name.endsWith(".zip") && !blob.type) blob = blob.slice(0, blob.size, "application/zip");
     const a = D.h("a", { href: URL.createObjectURL(blob), download: name });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
@@ -7973,12 +7972,10 @@ window.D = {};
   };
 
   /** Έξοδος Word. clash: τι να γίνει αν υπάρχουν ήδη ("neo" | "pano" | null). Επιστρέφει {n, where} ή null. */
-  S.exportDocs = async function (files, at, title, clash) {
+  S.exportDocs = async function (files, at, clash) {
     if (!S.root) {
-      const one = files.length === 1;
-      if (one) S.download(files[0].blob, files[0].name + ".docx");
-      else S.download(D.zip(await Promise.all(files.map(async (f) => ({ name: f.name + ".docx", data: new Uint8Array(await f.blob.arrayBuffer()) })))), D.fileName(title) + " - Έγγραφα.zip");
-      return { n: files.length, where: one ? "στις Λήψεις" : "στις Λήψεις, σε ένα αρχείο .zip" };
+      for (const f of files) S.download(f.blob, f.name + ".docx");
+      return { n: files.length, where: "στις Λήψεις" };
     }
     if (!at || !at.dir) throw new Error("Αποθήκευσε πρώτα την υπόθεση στον φάκελο.");
     await allow();
@@ -8840,7 +8837,7 @@ window.D = {};
   }
   function exportMessage(r) {
     const count = many(r.n, "έγγραφο", "έγγραφα");
-    if (r.where.startsWith("στις Λήψεις")) return r.n === 1 ? "Ξεκίνησε η λήψη του εγγράφου Word." : "Ξεκίνησε η λήψη αρχείου ZIP με " + count + ".";
+    if (r.where.startsWith("στις Λήψεις")) return r.n === 1 ? "Ξεκίνησε η λήψη του εγγράφου Word." : "Ζητήθηκε λήψη για " + count + " Word σε ξεχωριστά αρχεία.";
     return (r.n === 1 ? "Αποθηκεύτηκε " : "Αποθηκεύτηκαν ") + count + " " + r.where + ".";
   }
   async function word(list, target = "export-status") {
@@ -8871,7 +8868,7 @@ window.D = {};
       let r; try { r = await D.produce(c, d); } catch (e) { r = { diff: [D.why(e)] }; }
       if (r.blob) files.push({ name: n, blob: r.blob }); else fail.push([n, r.diff]);
     }
-    const r = files.length ? await trying(() => S.exportDocs(files, V.at, c.title, () => dialog("Υπάρχουν ήδη έγγραφα με το ίδιο όνομα", h("p", {}, "Η αντικατάσταση θα διαγράψει τυχόν αλλαγές που έκανες στο Word. Μπορείς να αποθηκεύσεις τα νέα αρχεία με διαφορετικά ονόματα."), [["Αποθήκευση αντιγράφων", "neo", "kyrio"], ["Αντικατάσταση", "pano", "kindynos"], ["Ακύρωση", null]]))) : null;
+    const r = files.length ? await trying(() => S.exportDocs(files, V.at, () => dialog("Υπάρχουν ήδη έγγραφα με το ίδιο όνομα", h("p", {}, "Η αντικατάσταση θα διαγράψει τυχόν αλλαγές που έκανες στο Word. Μπορείς να αποθηκεύσεις τα νέα αρχεία με διαφορετικά ονόματα."), [["Αποθήκευση αντιγράφων", "neo", "kyrio"], ["Αντικατάσταση", "pano", "kindynos"], ["Ακύρωση", null]]))) : null;
     if (pending) { pending.removeAttribute("aria-busy"); pending.textContent = ""; }
     if (!r && !fail.length) return;
     if (!fail.length) {

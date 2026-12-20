@@ -76,6 +76,20 @@ function checkLayout(key, xml) {
 }
 
 async function check() {
+  (0, eval)(scripts.find(s => s.includes("S.exportDocs =")));
+  const downloads = [];
+  const files = ["01 Έκθεση", "02 Διαβιβαστικό"].map(name => ({ name, blob: new Blob([name]) }));
+  D.store.download = (blob, name) => downloads.push({ blob, name });
+  for (const batch of [files.slice(0, 1), files]) {
+    downloads.length = 0;
+    const result = await D.store.exportDocs(batch, null);
+    assert.equal(result.n, batch.length);
+    assert.equal(downloads.length, batch.length);
+    batch.forEach((f, i) => {
+      assert.equal(downloads[i].name, f.name + ".docx");
+      assert.equal(downloads[i].blob, f.blob);
+    });
+  }
   assert.equal(await D.loadReady(), 0);
   let count = 0;
   const tested = new Set();
