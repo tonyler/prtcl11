@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-5jb/w4wb4V6QyNVsabuxaTi44dSWPQOznbiCSVJzLSE=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-2Fms1n8BSaGWNDmGHB2uIGdiYA6b7nm+nkuV9ikkDQU='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-5jb/w4wb4V6QyNVsabuxaTi44dSWPQOznbiCSVJzLSE=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-lKZGCgIjJOCVPALtK3mc44rfNAYATI1L8D7CMN/bzEQ=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-/YzT0nK98XbbnV0fztq9M9YO87Za/Prt+3Xy+i3BMRg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -8478,7 +8478,6 @@ window.D = {};
     const E = h("div", { class: "arxiki welcome" }, h("div", { class: "titlobar" },
       h("div", { class: "titlobar-kef" }, h("h1", { id: "adtitlos" }, cats2.length ? "Διάλεξε αδίκημα" : "Δικογραφίες"),
         cats2.length > 0 && h("p", { class: "ypogrammi" }, "Συμπλήρωσε τα στοιχεία μία φορά. Θα εμφανιστούν αυτόματα όπου χρειάζονται.")),
-      h("button", { type: "button", class: "btn", onclick: openFiles }, ico("folder"), "Άνοιγμα υπόθεσης"),
       S.root && h("button", { type: "button", class: "btn", onclick: () => trying(async () => { await S.scan(); render(); toast("Η λίστα υποθέσεων ενημερώθηκε."); }) }, "Ανανέωση λίστας")), choose, empty, (S.root || S.list.length > 0) && h("h2", {}, "Υποθέσεις"), table, folder);
     if (S.list.length) rows();
     return E;
