@@ -66,6 +66,11 @@ def elegxe(per, pedia, P):
             assert ("enimerosi" in on) != bool(xoris or r.get("xoris_enimerosi")), where
             assert any(k in on for k in ("enorki", "listeia_enorki", "apati_minysi", "endo_choris_orko", "reyma_astynomikos")), where      # πάντα μία κατάθεση
             assert ("katasxesi" in on) == a.get("katasxesi", False) and ("apodosi" in on) == a.get("apodosi", False), where
+            if "arnisi" in a:
+                assert ("Αποδείξεις αλκοτέστ" in yp) != a["arnisi"], where
+                assert ("Έκθεση άρνησης αλκοτέστ" in yp) == a["arnisi"], where
+            if r["arthro"].startswith("98 "):
+                assert "akinitopoiisi" not in on, where
             n += 1
     return n
 

@@ -30,9 +30,17 @@ ALLES = {"service.name": "Α.Τ. Πόλης", "service.full": "Αστυνομι�
          "officer.ait": "Ανθυπαστυνόμο ΓΡΑΦΙΔΗ Δοκίμιο", "officer.on": "ΓΡΑΦΙΔΗΣ Δοκίμιος", "officer.short": "Ανθ. ΓΡΑΦΙΔΗΣ Δοκ.", "officer.rank": "Ανθυπαστυνόμος", "officer2.gen": "Αρχιφύλακα ΔΕΥΤΕΡΟΥ Δοκίμιου",
          "place.report_in": "Στην Πόλη", "place.report_city": "Πόλη", "place.incident_in": "στην Πόλη – Οδός 2", "arrest.place_in": "στην Πόλη – Οδός 2", "arrest.by": "τον Αρχιφύλακα ΤΡΙΤΟ Δοκίμιο της Ο.Π.Κ.Ε. Νομού", "arrest.unit": "της Ο.Π.Κ.Ε. Νομού",
          "case.dioti": "αφαίρεσε δείγμα", "case.egine": "άγνωστος δράστης αφαίρεσε δείγμα.", "case.ti_diavivastiko": "ο ανωτέρω δράστης αφαίρεσε δείγμα.", "case.ti_vas": "διότι αφαίρεσε δείγμα.", "case.ti_syllipsi": "αφαίρεσε δείγμα.", "case.ti_apologia": "αφαίρεσε δείγμα", "arrest.who": "ο Αρχιφύλακας ΤΡΙΤΟΣ Δοκίμιος", "suspect.loipa": "άγαμος, Α.Φ.Μ. 000000000, κιν. 0000000000",
-         "numbers.protocol": "0000/0/0", "offence.article": "372", "offence.name": "Κλοπή", "offence.gen": "κλοπής", "offence.acc": "κλοπή", "case.against_gen": "αγνώστου δράστη", "case.against_gen_bare": "αγνώστων δραστών",
+         "numbers.protocol": "0000/0/0", "offence.article": "372 Π.Κ.", "offence.name": "Κλοπή", "offence.gen": "κλοπής", "offence.acc": "κλοπή", "case.against_gen": "αγνώστου δράστη", "case.against_gen_bare": "αγνώστων δραστών",
          "case.result": "από άγνωστα άτομα, σε βάρος σας, μέχρι σήμερα δεν προέκυψαν θετικά στοιχεία"}
 DATE = {"d": "5", "MMMM": "Νοεμβρίου", "yyyy": "2026", "WWWW": "Πέμπτη", "d-m-yyyy": "5-11-2026", "dd-mm-yyyy": "05-11-2026", "d MMMM yyyy": "5 Νοεμβρίου 2026"}
+
+
+# Αποκλειστικά για φανταστικά δείγματα εκτύπωσης. Δεν μπαίνουν στην εφαρμογή.
+DEIGMA_ORON = {
+    "syllipsi": ("10:15", "10:26"), "reyma_astynomikos": ("10:32", "10:47"),
+    "dikaiomata": ("10:28", None), "apologia": ("11:40", "12:02"),
+    "katasxesi": ("10:52", "11:05"), "apodosi": ("11:12", "11:21"),
+}
 
 
 def timi(t, p):
@@ -49,7 +57,14 @@ def timi(t, p):
         return own[f]["fylo"][0]
     if p.get("thesi"):
         return p["prin"].replace("{n}", str(p["thesi"])) + "Μία (1) Έκθεση Δείγμα."
-    v = DATE.get(how) or ("10:30" if how == "HH:MM" else None) or ALLES.get(f) or TIMES.get(f.split(".")[1]) or "Δείγμα"
+    if t["id"] == "akinitopoiisi" and f == "case.ti_syllipsi":
+        return "οδηγούσε υπό την επίδραση οινοπνεύματος."
+    if t["id"] == "apati_parochos" and f in ("offence.article", "offence.name"):
+        return "386 Π.Κ." if f == "offence.article" else "Απάτη"
+    start, end = DEIGMA_ORON.get(t["id"], ("11:07", "11:26"))
+    clock = {"arrest.time": "10:00", "time.doc_start_time": start, "time.doc_end_time": end,
+             "time.incident_time_from": "09:10", "time.incident_time_to": "09:25"}
+    v = DATE.get(how) or (clock[f] if how == "HH:MM" else None) or ALLES.get(f) or TIMES.get(f.split(".")[1]) or "Δείγμα"
     return v.upper() if how.startswith("^") else v
 
 

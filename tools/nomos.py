@@ -47,6 +47,11 @@ def enimerose(key, xml):
         m = hits[0]
         p = _grapse(m[0], text if text else re.sub(r"»\.?\s*$", "", _keimeno(m[0])))
         xml = xml[:m.start()] + p + (_grapse(m[0], extra) if extra else "") + xml[m.end():]
+    if key == "akinitopoiisi":
+        # Η γενική διάταξη ακινητοποίησης είναι το άρθρο 50 του ν. 5209/2025.
+        assert xml.count("> 46 </w:t>") == 1
+        xml = xml.replace("> 46 </w:t>", "> 50 </w:t>")
+        xml = xml.replace(">Ηυ</w:t>", ">Η υ</w:t>")
     if key == "nark_gnostopoiisi":                                     # το παλιό έντυπο γράφει 243: η αυτεπάγγελτη προανάκριση είναι στο 245 παρ. 2 (ν. 4620/2019)
         xml, n = re.subn(r"243(?=(?:<[^>]+>|\s)*παρ)", "245", xml)
         assert n == 1, n

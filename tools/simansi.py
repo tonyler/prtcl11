@@ -281,6 +281,17 @@ def simeiose(key, spec, koina):
             x = x[:a] + mark + x[b:]
         # κομμάτι που αρχίζει ή τελειώνει πια με κενό χρειάζεται xml:space, αλλιώς το Word χάνει το κενό
         x = re.sub(r"<w:t>(\s[^<]*|[^<]*\s)</w:t>", r'<w:t xml:space="preserve">\1</w:t>', x)
+        if n == "word/document.xml" and key in ("dikaiomata", "akinitopoiisi"):
+            def layout(m):
+                paragraph = m[0]
+                text = re.sub("<[^>]+>", "", paragraph).strip()
+                if key == "dikaiomata" and text.startswith("ΑΠΟΔΕΙΞΗ ΧΟΡΗΓΗΣΗΣ"):
+                    # Η απόδειξη και οι υπογραφές της χρειάζονται δική τους σελίδα.
+                    return re.sub(r"(<w:pPr>(?:<w:pStyle[^>]*/>)?)", r"\1<w:pageBreakBefore/>", paragraph, count=1)
+                if key == "akinitopoiisi" and text.startswith("Ο/Η"):
+                    return paragraph.replace('w:val="both"', 'w:val="left"').replace("………………", " ……………… ", 1)
+                return paragraph
+            x = re.sub(r"<w:p\b.*?</w:p>", layout, x, flags=re.S)
         parts[n] = x.encode("utf-8")
     # τα σημεία αριθμούνται με τη σειρά που μπήκαν, όπως τα θέλει η D.docOf
     buf = io.BytesIO()
