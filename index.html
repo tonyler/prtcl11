@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-taohIek5RJBael8zZngjGXi7c21DnnlHqO0nI5BTt6Y=' 'sha256-xqeMXdzUFHaNX9Yi0C90Rad9f2VXN6I0v+7NDGbbdXc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-rak5p/M/PvNMzk2Ros8A+SoNT62q4RrlcSNnj59sEe4='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-ZArIcvQxiwzpQa78NZFw32j+Moz5mCWIN6zcmcxbJdQ=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-+hKG6PA90t1An4CZaUN5pHZSZVZXCBCJl1cVTw7oRZk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -598,6 +598,7 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .view-enter .cover .folio-art span { animation: unfold .55s cubic-bezier(.2,.8,.2,1); }
 }
 
+.index-tools .case-tools .portable { display:inline-flex; margin:0; }
 .recent, .case-tools { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin:.75rem 0; }
 .recent button { border:1px solid var(--grammi); border-radius:1rem; padding:.42rem .7rem; background:var(--apalo); color:var(--tonos); }
 .field-list { display:grid; gap:1rem; margin-block:1rem; }
@@ -7924,6 +7925,16 @@ window.D = {};
     const r = D.rule(c); if (!r) return;
     for (const d of c.docs) { const e = r.eggrafa.find((x) => x.id === d.docId); if (e && !d.cheiro) { d.on = D.needed(c, e); delete d.aside; } }
   };
+  // Η αναίρεση ακολουθεί τις τρέχουσες απαντήσεις και διατηρεί τα συμπληρωμένα πεδία.
+  D.restoreRemoved = function (c, doc, index, manual) {
+    if (!c.docs.includes(doc)) c.docs.splice(index, 0, doc);
+    if (c.gone) c.gone = c.gone.filter(id => id !== doc.docId);
+    const entry = D.rule(c)?.eggrafa.find(e => e.id === doc.docId);
+    const cover = entry?.protypo.startsWith("diavivastiko_");
+    doc.cheiro = cover && !D.needed(c, entry) ? false : manual;
+    doc.on = true;
+    D.applyRules(c);
+  };
   const set = D.setCategory;
   D.setCategory = function (c, category) {
     const was = D.rule(c);
@@ -8148,9 +8159,7 @@ window.D = {};
       if (e.name === "SecurityError") S.can = false;
       throw e;
     }
-    S.root = h;
-    await S.scan();
-    return true;
+    return S.scan(h);
   };
 
   async function allow() {
@@ -8206,12 +8215,15 @@ window.D = {};
   };
 
   /** Διαβάζει τον φάκελο: έτος / κατηγορία / υπόθεση. Ό,τι δεν είναι δικό μας το αφήνει. */
-  S.scan = async function () {
+  // Publish a folder only after its complete scan. Discard superseded reads.
+  let scanVersion = 0;
+  S.scan = async function (root = S.root) {
+    const version = ++scanVersion;
     const list = [], bad = [];
     const walk = async (dir, depth, path) => {
       const f = await find(dir, FILE, "file");
       if (f) {
-        try { const file = await f.getFile(); list.push(entry(D.parseCase(await file.text()), dir, path)); } catch (e) { bad.push(path.join(" › ") || S.root.name); }
+        try { const file = await f.getFile(); list.push(entry(D.parseCase(await file.text()), dir, path)); } catch (e) { bad.push(path.join(" › ") || root.name); }
         return;
       }
       if (depth === 3) return;
@@ -8219,14 +8231,17 @@ window.D = {};
       for await (const h of dir.values()) if (h.kind === "directory" && (depth > 0 || /^\d{4}$/.test(h.name))) subs.push(h);
       for (let i = 0; i < subs.length; i += 8) await Promise.all(subs.slice(i, i + 8).map((h) => walk(h, depth + 1, path.concat(h.name)).catch(() => bad.push(path.concat(h.name).join(" › ")))));
     };
-    await walk(S.root, 0, []);
-    const tdir = await find(S.root, TPL, "dir"), found = [];
+    await walk(root, 0, []);
+    const tdir = await find(root, TPL, "dir"), found = [];
     if (tdir) for await (const h of tdir.values()) {
       if (h.kind !== "file" || !h.name.endsWith(EXT)) continue;
       try { found.push(Object.assign(await D.readTemplate(reader(h)), { file: h.name })); } catch (e) { bad.push(TPL + " › " + h.name); }
     }
-    templates(found.concat(D.templates.filter((t) => !t.file)));
-    S.list = list.concat(S.list.filter((x) => x.file)); S.bad = bad;
+    if (version !== scanVersion) return false;
+    const entries = list.concat(S.list.filter(x => x.file));
+    templates(found.concat(D.templates.filter(t => !t.file)));
+    S.root = root; S.list = entries; S.bad = bad;
+    return true;
   };
 
   S.open = async function (x) {
@@ -8633,17 +8648,19 @@ window.D = {};
   async function trying(fn) { try { return await fn(); } catch (e) { toast(D.why(e), true); return undefined; } }
 
   /** Πριν φύγουμε από υπόθεση με αλλαγές. true: μπορούμε να φύγουμε. */
-  async function leave() {
+  let switchingFolder = false;
+  async function leave(deferDiscard = false) {
+    if (switchingFolder) return false;
     if (V.saving || V.exporting) { toast("Περίμενε να ολοκληρωθεί η αποθήκευση ή η εξαγωγή."); return false; }
     if (V.view === "protypo") {
       if (D.draft() && !(await dialog("Το πρότυπο δεν έχει αποθηκευτεί", h("p", {}, "Αν φύγεις τώρα, όσα σημεία όρισες χάνονται. Το αρχείο σου στο Word δεν πειράζεται."), [["Συνέχεια εδώ", null, "kyrio"], ["Έξοδος χωρίς αποθήκευση", true, "kindynos"]]))) return false;
-      D.dropDraft();
+      if (!deferDiscard) D.dropDraft();
     }
     if (!V.dirty) return true;
     const a = await dialog("Υπάρχουν μη αποθηκευμένες αλλαγές", h("p", {}, "Αν συνεχίσεις χωρίς αποθήκευση, οι τελευταίες αλλαγές στην υπόθεση «" + V.c.title + "» χάνονται."),
       [["Αποθήκευση", "save", "kyrio"], ["Συνέχεια χωρίς αποθήκευση", "drop", "kindynos"], ["Ακύρωση", null]]);
     if (a === "save") return await save();
-    if (a === "drop") { V.dirty = false; return true; }
+    if (a === "drop") { if (!deferDiscard) V.dirty = false; return true; }
     return false;
   }
   window.addEventListener("beforeunload", (e) => { if (V.dirty || D.draft()) { e.preventDefault(); e.returnValue = ""; } });
@@ -8671,14 +8688,26 @@ window.D = {};
   }
   // ---- φάκελος ----
   async function pickFolder() {
-    if (!(await leave())) return;
-    const was = S.root;
-    const ok = await trying(() => S.pick());
-    if (ok === undefined && !S.can) toast("Μπορείς να δουλέψεις κανονικά: η αποθήκευση γίνεται με λήψη αρχείου.");
-    if (ok || S.root !== was) { V.setup = null; V.c = V.at = null; V.view = ["case", "home", "setup"].includes(V.view) ? "home" : "protypa"; }
-    else if (V.view === "case") return;
-    render();
-    if (ok && S.bad.length) toast("Δεν διαβάστηκαν: " + S.bad.join(", "), true);
+    if (!(await leave(true))) return;
+    switchingFolder = true;
+    const app = $("efarmogi");
+    app.inert = true;
+    try {
+      const ok = await trying(() => S.pick());
+      if (!ok) {
+        if (ok === undefined && !S.can) toast("Μπορείς να δουλέψεις κανονικά με λήψη αρχείου.");
+        return;
+      }
+      if (V.view === "protypo") D.dropDraft();
+      V.dirty = false;
+      V.setup = V.c = V.at = null;
+      V.view = ["case", "home", "setup"].includes(V.view) ? "home" : "protypa";
+      render();
+      if (S.bad.length) toast("Δεν διαβάστηκαν: " + S.bad.join(", "), true);
+    } finally {
+      switchingFolder = false;
+      app.inert = false;
+    }
   }
   const pickFiles = (accept) => {
     const i = h("input", { type: "file", multiple: true, accept, onchange: () => trying(() => addFiles([...i.files])) });
@@ -8882,6 +8911,7 @@ window.D = {};
         recent.length > 0 && h("div", { class: "recent" }, "Πρόσφατα", recent.filter(name => cats.includes(name)).map(name =>
           h("button", { type: "button", onclick: () => newCase(name) }, name))),
         h("div", { class: "case-tools" }, h("button", { type:"button", class:"apla", disabled:loading, id:"open-case", onclick:() => pickFiles(".dikografia") }, ico("open"), "Άνοιγμα αρχείου υπόθεσης"),
+          /^https?:$/.test(location.protocol) && h("a", { class:"apla portable", href:"./index.html", download:"Dikografies.html" }, ico("dl"), "Λήψη εφαρμογής για USB"),
           archive && h("button", { type:"button", class:"apla", onclick:() => $("archive-title").scrollIntoView() }, "Αποθηκευμένες υποθέσεις ↓")), folder),
       h("div", { class: "index-results" }, h("div", { class: "index-heading" }, h("h2", {}, "Αδικήματα"), count), none, grid));
   }
@@ -9057,7 +9087,7 @@ window.D = {};
 
   // ---- υπόθεση ----
   // Αυτόματη αποθήκευση μόνο σε επιλεγμένο φάκελο.
-  setInterval(() => { if (V.view === "case" && V.c && V.dirty && S.root && !V.at?.file && !V.saving && !V.exporting && !document.querySelector("dialog[open]")) save(true); }, 15000);
+  setInterval(() => { if (V.view === "case" && V.c && V.dirty && !switchingFolder && S.root && !V.at?.file && !V.saving && !V.exporting && !document.querySelector("dialog[open]")) save(true); }, 15000);
   async function save(auto) {
     const quiet = auto === true;
     if (V.saving || !V.c) return false;
@@ -9115,10 +9145,11 @@ window.D = {};
   }
   function restoreDoc(c) {
     const { doc, index, manual } = undoDoc;
-    if (!c.docs.includes(doc)) c.docs.splice(index, 0, doc);
-    if (c.gone) c.gone = c.gone.filter(id => id !== doc.docId);
-    doc.on = true; doc.cheiro = manual; undoDoc = null;
-    V.doc = doc.uid; V.dirty = true; render();
+    D.restoreRemoved(c, doc, index, manual);
+    undoDoc = null;
+    if (doc.on) V.doc = doc.uid;
+    else toast("Η αφαίρεση αναιρέθηκε. Το έγγραφο δεν απαιτείται με τις τρέχουσες απαντήσεις.");
+    V.dirty = true; render();
   }
 
   // Αριστερά τι χρειάζεται η δικογραφία, δεξιά το έγγραφο: ο χρήστης γράφει πάνω του

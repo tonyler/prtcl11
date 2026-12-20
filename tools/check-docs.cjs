@@ -107,6 +107,17 @@ async function check() {
     assert.deepEqual(f.data, new Uint8Array(await files[i].blob.arrayBuffer()));
   }
   assert.equal(await D.loadReady(), 0);
+  const store = D.store;
+  const previous = { name: "original" }, entries = [{ id: "original" }];
+  store.root = previous;
+  store.list = entries;
+  const templates = D.templates;
+  await assert.rejects(store.scan({ getFileHandle: async () => { throw new Error("unreadable"); } }), /unreadable/);
+  assert.equal(store.root, previous);
+  assert.equal(store.list, entries);
+  assert.equal(D.templates, templates);
+  store.root = null;
+  store.list = [];
   let count = 0;
   const tested = new Set();
   for (const r of KATALOGOS.periptoseis) {
@@ -157,6 +168,20 @@ async function check() {
     }
   }
   assert.equal(tested.size, ETOIMA.length);
+  for (const known of [false, true]) for (const manual of [false, true]) {
+    const test = D.newCase("Δοκιμή", "Κλοπή");
+    test.apantiseis = { syllipsi: known };
+    D.applyRules(test);
+    const cover = D.ordered(test).find(d => d.docId.includes("/diavivastiko_"));
+    cover.on = false;
+    cover.cheiro = true;
+    test.apantiseis.syllipsi = !known;
+    D.applyRules(test);
+    D.restoreRemoved(test, cover, test.docs.indexOf(cover), manual);
+    const active = D.ordered(test).filter(d => d.docId.includes("/diavivastiko_"));
+    assert.equal(active.length, 1);
+    assert.ok(D.needed(test, D.entry(test, active[0])));
+  }
   const c = D.newCase("Δοκιμή", "Κλοπή");
   c.apantiseis = { syllipsi: true };
   D.applyRules(c);
