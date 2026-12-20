@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-taohIek5RJBael8zZngjGXi7c21DnnlHqO0nI5BTt6Y=' 'sha256-+lF2ptDEX6wT4BCprr3tI/u7oJP7htnEHhYGISZS6Co=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-wSK4AA6l5czuZxoQ7fY+OGwQpNsD89OhzYr110hlvYM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-taohIek5RJBael8zZngjGXi7c21DnnlHqO0nI5BTt6Y=' 'sha256-+lF2ptDEX6wT4BCprr3tI/u7oJP7htnEHhYGISZS6Co=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-wSK4AA6l5czuZxoQ7fY+OGwQpNsD89OhzYr110hlvYM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -301,9 +301,7 @@ dialog h2 { font-size: 1.2rem; font-weight: 700; }
 }
 
 /* ---- μόνο στη δημόσια σελίδα ---- */
-#efarmogi { min-height: calc(100vh - 2.3rem); }
-#simansi { position: sticky; bottom: 0; z-index: 5; min-height: 2.3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .5rem; padding: .35rem 1.25rem; background: var(--karta); color: var(--sigano); border-top: 1px solid var(--grammi); font-size: .84rem; text-align: center; }
-#simansi .ico { color: var(--kalo); }
+#efarmogi { min-height: 100vh; }
 
 .ad-count { color: var(--sigano); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .ad-empty { background: var(--karta); padding: 2rem; text-align: center; color: var(--sigano); border-radius: var(--r); }
@@ -620,7 +618,6 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
     <a href="">Επαναφόρτωση σελίδας</a>
   </main>
 </div>
-<footer id="simansi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Ό,τι γράφεις μένει στον υπολογιστή σου και δεν στέλνεται πουθενά.</span></footer>
 <div id="minymata" role="status" aria-live="polite"></div>
 <noscript><p style="padding:2rem;font-family:'Segoe UI',sans-serif">Η εφαρμογή χρειάζεται JavaScript. Άνοιξέ την με πρόσφατο Microsoft Edge ή Chrome.</p></noscript>
 <script>
@@ -8296,7 +8293,7 @@ window.D = {};
       h("button", { type: "button", class: "btn", onclick: D.ui.openFiles }, "Άνοιγμα αρχείου προτύπου"),
       h("button", { type: "button", class: "btn kyrio", onclick: choose }, "Εισαγωγή εγγράφου Word")),
     !D.templates.length && h("section", { class: "karta keni protypa" }, h("h2", {}, "Φέρε τα πρωτότυπα έγγραφα Word"),
-      h("p", {}, "Η εφαρμογή δεν φτιάχνει έγγραφα. Συμπληρώνει τα δικά σου πρωτότυπα, χωρίς να αλλάζει τίποτα άλλο πάνω τους. Μένουν στον υπολογιστή σου."),
+      h("p", {}, "Η εφαρμογή δεν φτιάχνει έγγραφα. Συμπληρώνει τα δικά σου πρωτότυπα, χωρίς να αλλάζει τίποτα άλλο πάνω τους."),
       h("ol", {}, ["Πάτα «Εισαγωγή εγγράφου Word» και διάλεξε ένα έγγραφο Word (.docx).", "Διάλεξε με το ποντίκι κάθε στοιχείο που αλλάζει από υπόθεση σε υπόθεση και πες τι είναι.", "Διάβασε όσα μένουν σταθερά, για να μη μείνει στοιχείο παλιάς υπόθεσης.", "Δώσε τίτλο, γράψε ως κατηγορία το αδίκημα και αποθήκευσε. Χωρίς φάκελο, το πρότυπο πάει στις Λήψεις και το ανοίγεις ξανά από εδώ."].map((t) => h("li", {}, t))),
       h("p", { class: "simeiosi" }, "Παλιό αρχείο .doc: άνοιξέ το μία φορά στο Word, πάτα Αρχείο, Αποθήκευση ως, «Έγγραφο Word (.docx)», και σύγκρινε τα δύο με το μάτι.")),
     cats.map((cat) => h("section", { class: "karta protypa" }, h("h2", {}, cat), h("ul", { class: "evrimata" }, D.templates.filter((t) => t.category === cat).map((t) =>
