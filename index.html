@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-+lF2ptDEX6wT4BCprr3tI/u7oJP7htnEHhYGISZS6Co=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-MyTq3QLSpOg9Lq1Z/globhv8uJt3XKW9QY+OqLBOhlg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-yuMQWWE3Y+uOjoLuyKq7+klY9J3KUV+O6HrzK22tALo=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-yPKbFywbzZo4AEcJnk1T74nhTY75j/DB1VnDb577voI=' 'sha256-+lF2ptDEX6wT4BCprr3tI/u7oJP7htnEHhYGISZS6Co=' 'sha256-pu9kNbDXywEjZio4GpL1dGXbyRfG7ckYlWhWssHrXNs=' 'sha256-uC/jBsv47QWu6s6YUC/LGEhJ+n7S9YMiFOCZGh94iDA='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -304,7 +304,6 @@ dialog h2 { font-size: 1.2rem; font-weight: 700; }
 #simansi { position: sticky; bottom: 0; z-index: 5; min-height: 2.3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .5rem; padding: .35rem 1.25rem; background: var(--karta); color: var(--sigano); border-top: 1px solid var(--grammi); font-size: .84rem; text-align: center; }
 #simansi .ico { color: var(--kalo); }
 
-.anadik { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 1.1rem; }
 .ad-count { color: var(--sigano); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .ad-empty { background: var(--karta); padding: 2rem; text-align: center; color: var(--sigano); border-radius: var(--r); }
 .anadik-pedio { position: relative; flex: 1; }
@@ -314,9 +313,6 @@ dialog h2 { font-size: 1.2rem; font-weight: 700; }
 .anadik-pedio > .apla { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; padding: 0; border-radius: 7px; }
 .anadik-pedio > .apla { font-size: 1.35rem; }
 .anadik-pedio input:focus { border-color: var(--tonos); box-shadow: 0 0 0 4px var(--apalo); }
-.ad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr)); gap: .75rem; }
-.ad-karta { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: .65rem; width: 100%; padding: 1rem 1.1rem; text-align: left; background: var(--karta); border: 1px solid var(--grammi); border-radius: var(--r); transition: border-color .15s, box-shadow .15s; }
-.ad-karta:is(:hover,:focus-visible) { border-color: var(--tonos); box-shadow: var(--skia-pano); }
 .ad-karta-pano { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; }
 .ad-karta-titlos { font-size: 1.08rem; font-weight: 700; color: var(--keimeno); letter-spacing: -.01em; }
 .ad-karta:hover .ad-karta-titlos { color: var(--tonos); }
@@ -336,7 +332,6 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
 
 .ergasia { display: grid; grid-template-columns: 328px minmax(0, 1fr); gap: 1.45rem; max-width: 1320px; margin: 1.15rem auto 0; align-items: start; }
 .plai { display: grid; gap: .85rem; }
-.plai .karta { padding: .95rem 1.05rem; }
 .plai details summary { list-style: none; display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; cursor: pointer; font-weight: 600; font-size: .94rem; line-height: 1.35; }
 .plai details summary::-webkit-details-marker { display: none; }
 .plai details summary .chev { flex: none; margin-top: .15rem; color: var(--sigano); transition: transform .18s; }
@@ -430,9 +425,6 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .ypothesi > .ybar .ttitlos { flex-basis: 100%; }
   .arxiki .titlobar .btn { white-space: normal; }
   .er-plegma { grid-template-columns: minmax(0, 1fr); }
-  .anadik { flex-direction: column; align-items: stretch; gap: .55rem; }
-  .ad-grid { gap: .5rem; }
-  .ad-karta { gap: .32rem; padding: .85rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ad-karta, .ad-karta-velos, .diakoptis, .diakoptis::after { transition: none; }
@@ -445,24 +437,65 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .pbar-erg, .pbar-erg .btn { max-width: 100%; white-space: normal; }
 }
 
-.welcome > .titlobar {
-  position: relative; isolation: isolate; overflow: hidden; border-radius: 20px;
-  background: var(--apalo); padding: 1.25rem 1.5rem; justify-content: flex-start;
+/* Ευρετήριο υποθέσεων */
+.welcome { max-width: 1240px; }
+.catalogue { display: grid; grid-template-columns: minmax(270px, 28%) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding: 2rem 0 3rem; }
+.index-tools { position: sticky; top: 2rem; }
+.index-tools h1, .setup-title h1, .archive-head h2 {
+  font: 500 clamp(2rem, 3.25vw, 2.85rem)/1.12 Georgia, "Noto Serif", "Liberation Serif", serif;
+  letter-spacing: -.035em; text-wrap: balance;
 }
-.welcome .titlobar-kef { flex-basis: 100%; }
-.welcome .anadik { margin-top: 1rem; }
-.ad-karta { box-shadow: 0 2px 5px rgb(21 65 58 / 4%); }
-.ad-karta-velos { color: var(--tonos); }
-.btn.kyrio, .marka-sima { background-image: linear-gradient(120deg, transparent, rgb(255 255 255 / 9%)); }
-.er:has(.diakoptis:checked) { background-color: var(--apalo); }
-@media (min-width: 760px) {
-  .welcome > .titlobar { padding-right: 36%; }
-  .welcome > .titlobar::after {
-    content: ""; position: absolute; inset: 0 0 0 auto; width: 38%; z-index: -1;
-    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20166%22%20preserveAspectRatio%3D%22none%22%3E%0A%3Ccircle%20cx%3D%22269%22%20cy%3D%2266%22%20r%3D%2235%22%20fill%3D%22%23f3bd75%22%2F%3E%0A%3Cpath%20fill%3D%22%2394c7bb%22%20d%3D%22M0%20130Q60%2060%20163%2097T420%2066V166H0%22%2F%3E%0A%3Cpath%20fill%3D%22%23569b94%22%20d%3D%22M150%20123C295%20106%20321%2031%20420%2048V166H150%22%2F%3E%0A%3Cpath%20fill%3D%22%23246d70%22%20d%3D%22M264%20135Q379%2059%20420%2084V166H264%22%2F%3E%0A%3Cpath%20fill%3D%22%23aadbd3%22%20d%3D%22M0%20118Q140%20100%20255%20118T420%20127V166H0%22%2F%3E%0A%3Cpath%20fill%3D%22%2372b8b2%22%20d%3D%22M0%20152Q112%20119%20275%20142T420%20138V166H0%22%2F%3E%0A%3Cpath%20stroke%3D%22%23fff9de%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20d%3D%22M243%20121h44m-27%206h37m-62%206h34m10%206h12m-27%207h15%22%2F%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23367a79%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20d%3D%22M146%2054q8-2%2014%205%204-9%2013-9m7-16q6%200%2010%205%204-6%2010-6%22%2F%3E%0A%3C%2Fsvg%3E") center / 100% 100% no-repeat;
-    mask-image: linear-gradient(to right, transparent, black 44%);
-  }
-  :root[data-theme="dark"] .welcome > .titlobar::after { opacity: .63; }
+.index-tools h1::before { content: ""; display: block; width: 2.8rem; height: 4px; background: #c57747; margin-bottom: 1.15rem; }
+.index-tools .ypogrammi { margin: .85rem 0 1.35rem; line-height: 1.55; }
+.index-tools .anadik-pedio input { font-size: 1rem; border-radius: 8px; border-color: var(--pedio-grammi); }
+.index-tools .anadik-pedio input:focus { border-color: var(--tonos); }
+.index-tools a { display: inline-block; margin-top: 1.5rem; color: var(--tonos); text-underline-offset: .28em; }
+.index-heading, .archive-head { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.index-heading { padding-bottom: .85rem; border-bottom: 2px solid var(--keimeno); }
+.index-heading h2 { font-size: 1.1rem; }
+.archive-head { padding: 1.5rem 0 1rem; border-top: 1px solid var(--grammi); }
+.archive-head h2 { font-size: 2rem; }
+.ad-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+.ad-karta {
+  display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left;
+  position: relative; justify-content: center; gap: .2rem; padding: .8rem 2rem .8rem .35rem;
+  background: transparent; border: 0; border-bottom: 1px solid var(--grammi); border-radius: 0;
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+.ad-karta:is(:hover,:focus-visible) { background: var(--apalo); box-shadow: none; }
+.ad-karta-titlos { font-size: 1rem; font-weight: 600; }
+.ad-karta-velos { position: absolute; right: .6rem; top: calc(50% - .5em); color: var(--tonos); }
+.ad-karta .ad-karta-arthro { font-size: .83rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.index-tools .xekinima { padding: 1.2rem 0 0; border: 0; border-top: 1px solid var(--grammi); border-radius: 0; box-shadow: none; background: none; gap: .75rem; }
+.index-tools .xekinima h2 { font-size: .98rem; }
+.index-tools .xekinima p { font-size: .88rem; }
+.setup .er-stili, .plai { gap: 0; }
+.setup .er, .plai .karta {
+  background: transparent; border: 0; border-bottom: 1px solid var(--grammi);
+  border-radius: 0; box-shadow: none; padding: 1.1rem .65rem;
+}
+.setup .er-stili, .plai { border-top: 2px solid var(--keimeno); }
+.setup .er-eggrafa { border-radius: 3px; border-top: 3px solid var(--tonos); }
+.setup .er-lista { gap: .65rem; }
+.plai { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.plai .lista [aria-current] { border-radius: 0 6px 6px 0; }
+@media (min-width: 961px) {
+  .plai { position: sticky; top: 70px; max-height: calc(100dvh - 84px); overflow: auto; padding-right: .55rem; scrollbar-width: thin; }
+  .setup .er-eggrafa { position: sticky; top: 1.5rem; }
+}
+@media (max-width: 1020px) {
+  .catalogue { display: block; padding: .75rem 0 2rem; }
+  .index-tools { position: static; margin-bottom: 1.5rem; }
+  .index-tools .ypogrammi { margin: .55rem 0 1rem; }
+  .index-tools h1::before { display: none; }
+  .index-tools .xekinima { display: block; padding: 0; margin: .7rem 0 0; border: 0; }
+  .index-tools .xekinima-ico, .index-tools .xekinima h2 { display: none; }
+  .index-tools .xekinima p { margin: 0 0 .45rem; }
+  .index-tools a { margin-top: .75rem; }
+}
+@media (max-width: 700px) {
+  .ad-grid { grid-template-columns: minmax(0, 1fr); }
+  .ad-karta { padding-block: .7rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
@@ -471,11 +504,8 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .er-lista .added, dialog[open] { animation: arrive .2s ease-out; }
   dialog[open]::backdrop { animation: reveal .18s ease-out; }
   .er, .lista button, .anadik-pedio input { transition: background-color .18s, border-color .18s, box-shadow .18s; }
-  .ad-karta { transition: transform .2s, border-color .2s, box-shadow .2s; }
-  @media (hover: hover) {
-    .ad-karta:hover { transform: translateY(-2px); }
-  }
-  .ad-karta:active { transform: scale(.99); }
+  .ad-karta { transition: background-color .18s, border-color .18s; }
+  .ad-karta:active { background: var(--apalo-pano); }
 }
 </style>
 <script>
@@ -8400,7 +8430,7 @@ window.D = {};
   const compare = D.collate;
 
   // Μία λίστα αποτελεσμάτων για ποντίκι, αφή και πληκτρολόγιο.
-  function crimeBox(cats) {
+  function crimeBox(cats, folder, archive) {
     const all = cats.map((name) => {
       const r = D.rule({ category: name }), n = D.norm(name);
       return { name, n, words: D.norm(r ? r.lexeis + " " + r.arthro : "").split(/\s+/), article: r?.arthro };
@@ -8411,7 +8441,7 @@ window.D = {};
     const clear = h("button", { class: "apla", type: "button", "aria-label": "Καθαρισμός αναζήτησης", onclick: reset }, "×");
     const box = h("input", { id: "adikima", type: "text", autocomplete: "off", spellcheck: "false",
       "aria-label": "Αναζήτηση αδικήματος ή άρθρου", "aria-controls": "adlista",
-      value: V.search || "", placeholder: "Αδίκημα ή άρθρο, π.χ. κλοπή, 386, ρεύμα", oninput: filter,
+      value: V.search || "", placeholder: "Αδίκημα ή αριθμός άρθρου", oninput: filter,
       onkeydown: (e) => {
         if (e.isComposing) return;
         if (e.key === "Escape") reset();
@@ -8426,7 +8456,7 @@ window.D = {};
       const q = D.norm(box.value).split(/\s+/).filter(Boolean);
       const rank = x => q.length && x.n.startsWith(q[0]) ? 0 : 1;
       const results = all.filter(x => q.every(w => x.n.includes(w) || x.words.some(y => y.startsWith(w)))).sort((a,b) => rank(a) - rank(b));
-      count.textContent = !results.length ? "Δεν βρέθηκε αδίκημα" : q.length ? results.length + " από " + all.length : all.length + " αδικήματα";
+      count.textContent = !results.length ? "Δεν βρέθηκε αδίκημα" : q.length ? results.length + " από " + all.length : all.length + " συνολικά";
       clear.hidden = !box.value; none.hidden = !!results.length;
       grid.replaceChildren(...results.map(x => h("button", { type: "button", class: "ad-karta",
         onclick: () => newCase(x.name), onkeydown: (e) => {
@@ -8442,7 +8472,13 @@ window.D = {};
         x.article && h("span", { class: "ad-karta-arthro" }, "Άρθρο " + x.article))));
     }
     filter();
-    return h("div", {}, h("div", { class: "anadik" }, h("div", { class: "anadik-pedio" }, ico("search", "anadik-ico"), box, clear), count), none, grid);
+    return h("section", { class: "catalogue" },
+      h("div", { class: "index-tools" },
+        h("h1", { id: "adtitlos" }, "Νέα δικογραφία"),
+        h("p", { class: "ypogrammi" }, "Διάλεξε αδίκημα για να δεις ποια έγγραφα χρειάζονται."),
+        h("div", { class: "anadik-pedio" }, ico("search", "anadik-ico"), box, clear),
+        archive && h("a", { href: "#archive-title" }, "Αποθηκευμένες υποθέσεις ↓"), folder),
+      h("div", {}, h("div", { class: "index-heading" }, h("h2", {}, "Αδικήματα"), count), none, grid));
   }
 
   function homeView() {
@@ -8472,13 +8508,13 @@ window.D = {};
       count.textContent = on ? L.length + " από " + S.list.length + " υποθέσεις" : S.list.length === 1 ? "1 υπόθεση" : S.list.length + " υποθέσεις";
       clean.hidden = !on;
     }
-    const cats2 = D.categories(), choose = cats2.length > 0 && crimeBox(cats2);
+    const cats2 = D.categories(), archive = !!S.root || S.list.length > 0;
     const empty = !cats2.length && h("section", { class: "karta keni" }, h("h2", {}, "Τα έγγραφα δεν φόρτωσαν"), h("p", {}, "Τα έγγραφα βρίσκονται ήδη μέσα στη σελίδα. Άνοιξέ την ξανά με πρόσφατο Microsoft Edge ή Chrome."),
       ADMIN && h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn kyrio", onclick: () => goView("protypa") }, "Εισαγωγή πρωτοτύπων"), tplButton()));
     const folder = !S.root && S.can && h("section", { class: "karta xekinima" },
       h("div", { class: "xekinima-k" }, h("span", { class: "xekinima-ico" }, ico("folder")),
-        h("div", {}, h("h2", {}, "Φάκελος υποθέσεων (προαιρετικά)"),
-          h("p", {}, "Αν επιλέξεις φάκελο, οι υποθέσεις οργανώνονται ανά έτος και κατηγορία. Διαφορετικά, τα αρχεία αποθηκεύονται στις Λήψεις. Απόφυγε φακέλους που συγχρονίζονται με το OneDrive ή άλλη υπηρεσία αποθήκευσης στο διαδίκτυο."))),
+        h("div", {}, h("h2", {}, "Τοπική αποθήκευση"),
+          h("p", {}, "Για οργάνωση ανά έτος και κατηγορία, επίλεξε φάκελο που δεν συγχρονίζεται στο διαδίκτυο."))),
       h("div", { class: "koumpia" }, h("button", { type: "button", class: "btn", onclick: pickFolder }, ico("folder"), "Επιλογή φακέλου")));
 
     const table = S.list.length ? [
@@ -8491,10 +8527,11 @@ window.D = {};
         e.preventDefault(); if (n) n.focus();
       } }, h("thead", {}, heads), body))]
       : S.root && h("p", { class: "simeiosi" }, "Δεν υπάρχουν αποθηκευμένες υποθέσεις σε αυτόν τον φάκελο.");
-    const E = h("div", { class: "arxiki welcome" }, h("div", { class: "titlobar" },
-      h("div", { class: "titlobar-kef" }, h("h1", { id: "adtitlos" }, cats2.length ? "Διάλεξε αδίκημα" : "Δικογραφίες"),
-        cats2.length > 0 && h("p", { class: "ypogrammi" }, "Συμπλήρωσε τα στοιχεία μία φορά. Θα εμφανιστούν αυτόματα όπου χρειάζονται.")),
-      S.root && h("button", { type: "button", class: "btn", onclick: () => trying(async () => { await S.scan(); render(); toast("Η λίστα υποθέσεων ενημερώθηκε."); }) }, "Ανανέωση λίστας")), choose, empty, (S.root || S.list.length > 0) && h("h2", {}, "Υποθέσεις"), table, folder);
+    const E = h("div", { class: "arxiki welcome" },
+      cats2.length > 0 && crimeBox(cats2, folder, archive), empty,
+      archive && h("div", { class: "archive-head" },
+        h("h2", { id: "archive-title", tabindex: "-1" }, "Αποθηκευμένες υποθέσεις"),
+        S.root && h("button", { type: "button", class: "btn", onclick: () => trying(async () => { await S.scan(); render(); toast("Η λίστα υποθέσεων ενημερώθηκε."); }) }, "Ανανέωση λίστας")), table, !cats2.length && folder);
     if (S.list.length) rows();
     return E;
   }
@@ -8899,12 +8936,14 @@ window.D = {};
   let previousView;
   function render() {
     const y = V.view === "case" ? window.scrollY : 0;
+    const sidebarY = V.view === "case" && previousView === "case" ? document.querySelector(".plai")?.scrollTop : 0;
     if (paperObserver) { paperObserver.disconnect(); paperObserver = null; }
     header(); live = () => {};
     const page = { case: caseView, home: homeView, setup: setupView, protypa: D.templatesView, protypo: D.templateView }[V.view]();
     if (previousView !== V.view) page.className += " view-enter";
     previousView = V.view;
     $("kyrio").replaceChildren(page);
+    if (sidebarY) page.querySelector(".plai").scrollTop = sidebarY;
     if (V.view === "case") { paintState(); live(); } else document.title = "Δικογραφίες";
     window.scrollTo(0, y);
   }
