@@ -107,6 +107,55 @@ async function check() {
     assert.deepEqual(f.data, new Uint8Array(await files[i].blob.arrayBuffer()));
   }
   assert.equal(await D.loadReady(), 0);
+  for (const category of ["Κλοπή", "Διακίνηση ναρκωτικών"]) {
+    const file = D.newCase("Δοκιμή", category);
+    file.apantiseis = { syllipsi:true, gnostos:true, katasxesi:true, apodosi:true };
+    D.applyRules(file);
+    const source = D.seizures(file)[0];
+    const target = D.ordered(file).find(d => D.needsSeizure(file,d));
+    file.values["time.report_date"] = "2026-12-10";
+    source.values["time.doc_date"] = "2026-12-11";
+    assert.equal(D.points(file,target,D.docDef(file,target))[2].text, "11-12-2026");
+    source.on = false;
+    D.addDoc(file,source.docId);
+    assert.equal(D.sourceDate(file,target), "");
+    const blocked = D.check(file).filter(x=>x.kind==="stop" && x.key==="source|"+target.uid);
+    assert.ok(blocked.some(x=>x.doc===target.uid));
+    assert.ok(blocked.some(x=>x.doc!==target.uid));
+    target.seizure = "external";
+    target.externalDate = "2026-12-09";
+    const copy = D.parseCase(JSON.stringify(file));
+    assert.equal(D.sourceDate(copy,copy.docs.find(d=>d.uid===target.uid)),target.externalDate);
+  }
+  {
+    const file = D.newCase("Δοκιμή","Απάτη");
+    D.applyRules(file);
+    const oral = D.oralDocs(file)[0];
+    oral.free.k1 = "Δοκιμή";
+    const role = D.docRoles(D.docDef(file,oral))[0];
+    const person = D.newPerson();
+    file.roles[role].push(person);
+    file.interpreters = [{doc:oral.uid,person:person.uid,appointment:true,oath:false}];
+    assert.equal(D.recordLines(file).length,1);
+    file.roles[role].pop();
+    assert.equal(D.recordLines(file).length,0);
+    D.setEcho(file,D.writtenChoices(file)[0],true);
+    assert.ok(D.filingConflict(file));
+    D.setFiling(file,"written");
+    assert.ok(!oral.on && D.hasWritten(file));
+    D.setFiling(file,"both");
+    assert.ok(oral.on && !D.filingConflict(file));
+    D.setFiling(file,"oral");
+    assert.equal(oral.free.k1,"Δοκιμή");
+    assert.ok(!D.hasWritten(file));
+  }
+  for (const def of [...new Map(D.templates.map(t=>[t.id.split("/").at(-1),t])).values(),...D.worksheets]) {
+    const values = D.blankValues(def);
+    assert.ok(values.every(x=>/^[. ]*$/.test(x)));
+    const bytes = await D.fillTemplate(await D.docOf(def),values);
+    const part = (await D.unzip(bytes)).find(x=>x.name==="word/document.xml");
+    assert.doesNotMatch(new TextDecoder().decode(part.data),/[\ue5d0\ue5d1]/);
+  }
   const store = D.store;
   const previous = { name: "original" }, entries = [{ id: "original" }];
   store.root = previous;

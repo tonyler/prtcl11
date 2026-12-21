@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-JBMIdJShFOpo2FlaHrEi6cGj5/j/MSnhyOkwOmNekg0=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-hOoydKOLQQOEDCkGQU0kzMrq4lWR7IE0TedWEpZxGtE=' 'sha256-ZArIcvQxiwzpQa78NZFw32j+Moz5mCWIN6zcmcxbJdQ=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-+hKG6PA90t1An4CZaUN5pHZSZVZXCBCJl1cVTw7oRZk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-xDZooGn5gI2/qy+KKmvRPlcdWhr+Ql27BNIu2Ei5qTs=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-76WvfAy8/sDdQFeLcm2f9tm6WXc08/BcKRKc9NOcSh8=' 'sha256-E186QXw2Wla31LZXv2OdqlfVeX8UrVcLvDGW0bUUdyY=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-0H3rkO96i0V++9fHTAW3VDe1g9cSsZTx73QsmHFeJ4c='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -294,8 +294,14 @@ dialog h2 { font-size: 1.2rem; font-weight: 700; }
 
 /* Η εκτύπωση από εδώ δεν θα ήταν ίδια με το πρωτότυπο */
 @media print {
-  body * { display: none !important; }
-  body::before { content: "Η εκτύπωση των εγγράφων γίνεται από το Word."; }
+  body > :not(.blank-preview) { display:none !important; }
+  body:has(.blank-preview[open]) { background:white; color:black; }
+  body .blank-preview[open] { position:static; display:block; width:100%; max-width:none; height:auto; max-height:none; overflow:visible; margin:0; border:0; padding:0; box-shadow:none; }
+  .blank-preview::backdrop { background:none; }
+  .blank-preview .case-tools { display:none; }
+  .blank-preview .paper-fit { height:auto !important; overflow:visible; }
+  .blank-preview .fyllo { transform:none !important; width:100% !important; padding:0 !important; box-shadow:none; }
+  body:not(:has(.blank-preview[open]))::before { content: "Η εκτύπωση των εγγράφων γίνεται από το Word."; }
 }
 
 /* ---- μόνο στη δημόσια σελίδα ---- */
@@ -630,6 +636,29 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .sheet .case-tools { position:sticky; top:-1rem; background:var(--karta); z-index:2; justify-content:space-between; padding:.6rem 0; }
   #minymata { bottom:calc(5rem + env(safe-area-inset-bottom)); }
   .field-row, .epitopou { scroll-margin-block:6rem; }
+}
+.record-fields { display:grid; gap:.7rem; max-height:56dvh; overflow-y:auto; padding:.25rem; }
+.record-fields .filtro { display:grid; gap:.3rem; min-width:0; }
+.record-fields select { width:100%; min-width:0; }
+.plai .add-word { overflow-wrap:anywhere; }
+.home-sections { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; margin:.8rem 0 1.15rem; }
+.route { background:var(--karta); display:flex; gap:.65rem; align-items:center; min-height:64px; text-align:left; border:1px solid var(--grammi); border-radius:14px; padding:.7rem; font-size:.96rem; font-weight:600; color:var(--keimeno); }
+.route .ico, .paper-symbol { color:var(--tonos); width:1.55rem; height:1.55rem; flex:none; }
+.route[aria-pressed=true] { background:#38213f; color:#fff5e8; }
+.route[aria-pressed=true] .ico { color:#ffb18e; }
+.route:hover { border-color:var(--tonos); }
+.library { display:grid; gap:1rem; }
+.library h1 { font:500 2rem Georgia,serif; }
+.library input { max-width:32rem; }
+.paper-symbol { position:absolute; left:1.1rem; }
+@media screen {
+  .blank-preview { width:min(900px,96vw); max-height:92dvh; overflow:auto; }
+  .blank-sheet { background:white; padding:.5rem; }
+}
+@media(max-width:850px) {
+  .home-sections { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .route { font-size:.87rem; gap:.4rem; padding:.55rem; overflow-wrap:anywhere; }
+  .route .ico { width:1.2rem; height:1.2rem; }
 }
 </style>
 <script>
@@ -6868,7 +6897,7 @@ window.D = {};
     if (category) for (const t of D.templates) if (t.category === category && !c.docs.some((x) => x.docId === t.id)) c.docs.push(D.newDoc(t.id));
   };
   D.newDoc = (docId) => ({ uid: D.uid(), docId, name: (D.templates.find((t) => t.id === docId) || { title: "" }).title, values: {}, free: {}, who: {}, on: true });
-  D.docDef = (c, doc) => D.templates.find((t) => t.id === doc.docId) || null;
+  D.docDef = (c, doc) => D.templates.find((t) => t.id === doc.docId) || D.worksheets?.find(t => t.id === doc.docId) || null;
   /** Ένα αυτόματο πεδίο ζητά και όσα χρειάζεται για να βγει. Οι λέξεις που αλλάζουν με το φύλο (fylo) δεν φαίνονται ποτέ στη φόρμα. */
   const unfold = (id) => { const f = D.byId.get(id); return !f ? [] : f.fylo ? [D.prefix(id) + ".first_name", D.prefix(id) + ".gender"].flatMap(unfold) : (f.apo || []).filter((x) => x !== "*").flatMap(unfold).concat(id); };
   /** Όλα τα απλά σημεία ενός προτύπου, και όσα είναι μέσα σε φράσεις. */
@@ -6952,6 +6981,11 @@ window.D = {};
 
   /** Τι μπαίνει σε ένα σημείο: {key, label, text, f, v}. Το key είναι το πεδίο που ανοίγει με κλικ. */
   D.point = function (c, doc, def, pt) {
+    if (pt.field === "time.report_date" && D.needsSeizure(c, doc)) {
+      const v = D.sourceDate(c, doc);
+      return { key:"source|" + doc.uid, label:"Ημερομηνία κατάσχεσης", ref:true,
+        v, text:D.isIso(v) ? D.write(D.byId.get(pt.field),v,pt.how) : "" };
+    }
     if (pt.keno) return { key: null, label: "", text: "", v: "" };
     if (pt.frasi) {                                       // φράση με συνθήκες: κλειδί έχει μόνο όταν κάτι της λείπει
       const L = D.frasi(c, doc, def, pt).filter((y) => !y.lipei), P = L.filter((y) => y.x), miss = P.find((y) => y.x.key && !y.x.text);
@@ -7064,7 +7098,12 @@ window.D = {};
     for (const r of D.roles) c.roles[r] = (Array.isArray(c.roles[r]) ? c.roles[r] : []).filter(obj).map((p) => Object.assign(p, { uid: String(p.uid || D.uid()), values: obj(p.values) ? p.values : {} }));
     c.docs = (Array.isArray(c.docs) ? c.docs : []).filter(obj).map((d) => Object.assign(d, { uid: String(d.uid || D.uid()), docId: String(d.docId), name: String(d.name || ""), on: d.on !== false, values: obj(d.values) ? d.values : {}, free: obj(d.free) ? d.free : {}, who: obj(d.who) ? d.who : {} }));
     for (const d of c.docs) for (const r in d.who) if (!Array.isArray(d.who[r])) delete d.who[r];
-    return D.palia(c);
+    for (const key of ["vehicles","interpreters"]) {
+      if (key in c) c[key] = (Array.isArray(c[key]) ? c[key] : []).filter(obj);
+    }
+    D.palia(c);
+    D.bindSources(c);
+    return c;
   };
 
   /** Υπόθεση από πριν γίνουν κοινά το διαβιβαστικό και το Β.Α.Σ.: τα παλιά έντυπα δείχνουν στα κοινά και ό,τι είχε γραφτεί μένει. */
@@ -7870,7 +7909,7 @@ window.D = {};
       if (kind === "add") return roles.has(a);
       if (x.key === ORDER && x.place === "Χρόνος" && x.text.startsWith("Το τέλος")) return dates.every((id) => m.has(id));
       return m.has(kind === "p" ? b : a);
-    });
+    }).concat(D.linkIssues(c));
   };
 })(window.D);
 </script>
@@ -7921,9 +7960,113 @@ window.D = {};
     if (on) chosen.add(y.titlos); else chosen.delete(y.titlos);
     c.echo = [...chosen];
   };
+  // Οι παραπομπές συνδέονται με το συγκεκριμένο αντίγραφο της έκθεσης.
+  D.docKind = (c, d) => D.entry(c, d)?.protypo || "";
+  D.needsSeizure = (c, d) => ["apodosi", "nark_gnostopoiisi"].includes(D.docKind(c, d));
+  D.seizures = c => c.docs.filter(d => d.on && D.docKind(c, d) === "katasxesi" && D.docDef(c, d));
+  D.dateOf = (c, d) => D.val(c, d, D.byId.get("time.doc_date"), null);
+  D.sourceDate = (c, d) => {
+    if (d.seizure === "external") return d.externalDate || "";
+    const sources = D.seizures(c);
+    const source = d.seizure ? sources.find(x => x.uid === d.seizure) : sources.length === 1 && sources[0];
+    return source ? D.dateOf(c, source) : "";
+  };
+  D.bindSources = c => {
+    const sources = D.seizures(c);
+    if (sources.length !== 1) return;
+    for (const d of c.docs) if (d.on && !d.seizure && D.needsSeizure(c, d)) d.seizure = sources[0].uid;
+  };
+  D.writtenChoices = c => D.attachmentChoices(c).filter(x => x.group?.titlos === "Αν φέρει έγγραφη μήνυση");
+  D.hasWritten = c => D.writtenChoices(c).some(x => D.echo(c, x));
+  D.oralDocs = c => c.docs.filter(d => D.docKind(c, d) === "apati_minysi");
+  D.setFiling = (c, mode) => {
+    if (!["oral", "written", "both"].includes(mode)) return;
+    if (mode === "oral") {
+      for (const x of D.writtenChoices(c)) D.setEcho(c, x, false);
+    }
+    for (const d of D.oralDocs(c)) {
+      d.on = mode !== "written";
+      d.cheiro = true;
+    }
+    c.filing = mode;
+  };
+  D.filingConflict = c => D.hasWritten(c) && D.oralDocs(c).some(d => d.on) && c.filing !== "both";
+
+  // Οι αποθηκευμένες γραμμές περιγράφουν όσα επιβεβαίωσε ο χρήστης.
+  D.recordLines = function (c) {
+    const counts = new Map();
+    for (const record of c.interpreters || []) {
+      const exam = c.docs.find(d => d.on && d.uid === record.doc);
+      const def = exam && D.docDef(c,exam);
+      if (!def || !D.docRoles(def).some(r=>D.peopleOf(c,exam,r).some(p=>p.uid===record.person))) continue;
+      for (const [key,label] of [["appointment","Διορισμού Διερμηνέα"],["oath","Ορκοδοσίας Διερμηνέα"]]) {
+        if (record[key] === true) counts.set(label, (counts.get(label) || 0) + 1);
+      }
+    }
+    return [...counts].map(([label,n]) => (n === 1 ? "Μία (1) Έκθεση " : "(" + n + ") Εκθέσεις ") + label + ".");
+  };
+  D.linkIssues = function (c) {
+    const problems = [];
+    const stop = (doc, key, text) => problems.push({kind:"stop", doc:doc.uid, place:D.docTitle(c,doc), key, text});
+    const docs = D.ordered(c), covers = docs.filter(d => D.docKind(c,d).startsWith("diavivastiko_"));
+    for (const d of docs) {
+      if (!D.needsSeizure(c,d)) continue;
+      const key = "source|" + d.uid, date = D.sourceDate(c,d);
+      if (!D.isIso(date)) {
+        const text = "Επίλεξε έκθεση κατάσχεσης με έγκυρη ημερομηνία ή δήλωσε εξωτερική έκθεση.";
+        stop(d, key, text);
+        for (const cover of covers) stop(cover, key, D.docTitle(c,d) + " — " + text);
+      } else if (D.isIso(D.dateOf(c,d)) && date > D.dateOf(c,d)) {
+        problems.push({kind:"elegxos", doc:d.uid, place:D.docTitle(c,d), key,
+          text:"Η κατάσχεση έχει μεταγενέστερη ημερομηνία από αυτό το έγγραφο."});
+      }
+    }
+    if (D.filingConflict(c)) {
+      for (const d of [...covers, ...D.oralDocs(c).filter(d => d.on)]) {
+        stop(d, "filing|case", "Επιβεβαίωσε αν υπάρχει και προφορική και έγγραφη μήνυση.");
+      }
+    }
+    return problems;
+  };
+  // Τα φύλλα εργασίας είναι ανεξάρτητα από τα υπηρεσιακά πρότυπα και τις κατηγορίες.
+  D.worksheets = ["Απώλεια","Ανεύρεση"].map((kind,index) => {
+    const title = kind + " αντικειμένου";
+    const labels = ["Ονοματεπώνυμο δηλούντος","Στοιχεία επικοινωνίας","Είδος και περιγραφή αντικειμένου",
+      "Αριθμός / αναγνωριστικό","Τόπος","Ημερομηνία και ώρα συμβάντος","Συνθήκες",
+      index ? "Χώρος φύλαξης και παραλαβή" : "Πρόσθετες πληροφορίες","Ημερομηνία και ώρα δήλωσης","Υπηρεσία και παραλαβών"];
+    const free = labels.map((label,i) => ({id:"k"+i,label}));
+    const points = free.map(({id},i) => ({free:id, len:[2,6].includes(i)?160:55,lines:true}));
+    const para = (text,size,bold) => '<w:p><w:pPr><w:spacing w:after="110"/></w:pPr><w:r><w:rPr>' +
+      (bold?'<w:b/>':'')+'<w:sz w:val="'+size+'"/></w:rPr><w:t>'+text+'</w:t></w:r></w:p>';
+    const xml = '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+      para(title,32,true)+para("Βοηθητικό φύλλο καταγραφής · Δεν αποτελεί επίσημη δήλωση",19) +
+      labels.map((label,i)=>para(label,21,true)+para("\ue5d0"+i+"\ue5d1",22)).join("")+
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="980" w:bottom="980" w:left="1080" w:right="1080"/></w:sectPr></w:body></w:document>';
+    const parts = {
+      "[Content_Types].xml":'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+      "_rels/.rels":'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+      "word/document.xml":xml
+    };
+    return {id:"worksheet/"+(index?"found":"lost"),title,category:"Απώλειες και ανευρέσεις",free,points,fields:[],
+      load:async()=>new Uint8Array(await D.zip(Object.entries(parts).map(([name,value])=>({name,data:new TextEncoder().encode(value)}))).arrayBuffer())};
+  });
+  D.blankValues = def => def.points.map(p => {
+    if (p.keno) return "";
+    const width = Math.min(p.tight?28:68, Math.max(3, Math.round(p.len*1.35)));
+    const line = ".".repeat(width);
+    return p.lines && !p.tight && p.len>=100 ? Array(3).fill(line).join(" ") : line;
+  });
+  D.blankWord = async function (def) {
+    const original = await D.docOf(def), values = D.blankValues(def);
+    const bytes = await D.fillTemplate(original,values);
+    const diff = await D.compare(original.bytes,bytes,values);
+    if (diff.length) throw new Error(diff.join(" "));
+    return new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  };
   D.applyRules = function (c) {
     const r = D.rule(c); if (!r) return;
     for (const d of c.docs) { const e = r.eggrafa.find((x) => x.id === d.docId); if (e && !d.cheiro) { d.on = D.needed(c, e); delete d.aside; } }
+    D.bindSources(c);
   };
   // Η αναίρεση ακολουθεί τις τρέχουσες απαντήσεις και διατηρεί τα συμπληρωμένα πεδία.
   D.restoreRemoved = function (c, doc, index, manual) {
@@ -8042,6 +8185,7 @@ window.D = {};
     for (const d of c.docs) { const e = d.on && D.docDef(c, d) && D.entry(c, d); if (e && e.syn) n.set(e.syn[0], { k: ((n.get(e.syn[0]) || {}).k || 0) + 1, many: e.syn[1] }); }
     const L = [...n].map(([one, { k, many }]) => (k === 1 ? one : ((/^Δελτία/.test(many) && NUMO[k]) || NUM[k] || "") + " (" + k + ") " + many).trim());
     for (const y of D.attachmentChoices(c)) if (D.echo(c, y)) for (const x of y.syn) if (!L.includes(x)) L.push(x);      // χαρτιά εκτός εφαρμογής που ο χρήστης είπε ότι έχει
+    for (const line of D.recordLines(c)) if (!L.includes(line)) L.push(line);
     return L.join("\n");
   }
   /**
@@ -8103,6 +8247,7 @@ window.D = {};
    */
   D.segs = function (c, doc, def, pt) {
     const x = D.point(c, doc, def, pt), name = (f, p) => (p ? D.short(f) : f.label).replace(/ \(.*$/, ""), how = pt.how, W = (t) => (/^\^/.test(how || "") ? caps(t) : t);
+    if (x.ref) return [{ key:x.key, f:null, label:x.label, t:x.text }];
     if (pt.keno) return [];
     if (pt.frasi) return D.frasi(c, doc, def, pt).flatMap((y) => (y.x ? D.segs(c, doc, def, y.pt).map((s) => (y.pt.proair ? Object.assign(s, { opt: true }) : s)) : [{ t: y.lipei ? y.t.replace(/[^\n]/g, "") : y.t }]));
     if (pt.free) return [{ key: x.key, f: x.f, p: null, label: name(x.f), t: x.text }];
@@ -8113,7 +8258,7 @@ window.D = {};
     const one = r && D.personOf(c, doc, r), who = !r ? [null] : pt.ola ? D.peopleOf(c, doc, r) : [one];
     const part = (g, q) => {                                // ένα πεδίο για ένα πρόσωπο
       const self = { key: D.keyOf(g, doc, q), f: g, p: q, r: q ? D.prefix(g.id) : null, label: name(g, q) }, mine = D.slot(c, self.key), full = () => [Object.assign(self, { t: D.write(g, D.val(c, doc, g, q), how) })];
-      if (!D.empty(mine.get()) || !g.apo) return full();
+      if (!D.empty(mine.get()) || !g.apo || (g.id==="time.doc_date" && D.docKind(c,doc)==="katasxesi")) return full();
       if (g.id === "time.doc_date") { const b = D.byId.get("time.report_date"); return [{ key: "c|" + b.id, f: b, p: null, r: null, label: "Ημερομηνία", t: D.write(b, c.values[b.id], how), whole: self }]; }
       if (g.id === "case.against_gen" && D.answers(c).gnostos && c.roles.suspect.length) return c.roles.suspect.flatMap((y, i) => (i ? [{ t: " και " }] : []).concat(part(D.byId.get("suspect.gen"), y)));
       const made = g.id === "arrest.place_in" && !D.empty(D.auto(c, doc, g, q)) ? null : D.compose(c, doc, g, q);
@@ -8597,6 +8742,7 @@ window.D = {};
   // ---- εικονίδια (inline SVG, χωρίς εξωτερικές κλήσεις) ----
   const NS = "http://www.w3.org/2000/svg";
   const ICONS = {
+    road: ["M3 19L8 4M21 19L16 4M12 5V8M12 12V16M12 19V21"],
     check: ["M4 12l5 5L20 6"],
     doc: ["M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z", "M14 2v6h6", "M8 13h8", "M8 17h6"],
     search: ["M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z", "M21 21l-4.35-4.35"],
@@ -8860,6 +9006,78 @@ window.D = {};
   function folderIcon() { return h("span", { class: "folio-art", "aria-hidden": "true" }, h("span", {})); }
 
   // Μία λίστα αποτελεσμάτων για ποντίκι, αφή και πληκτρολόγιο.
+  const traffic = name => /^(Οδήγηση |Τροχαίο )/.test(name);
+  let section = "case";
+  function homeSections() {
+    const options = [["case","Νέα δικογραφία","folder"],["paper","Μεμονωμένο έγγραφο","doc"],
+      ["road","Τροχαία συμβάντα","road"],["loss","Απώλειες και ανευρέσεις","search"]];
+    return h("nav",{class:"home-sections","aria-label":"Επιλογή εργασίας"},options.map(([id,text,icon])=>
+      h("button",{type:"button",class:"route",disabled:loading,"aria-pressed":String(id===section),
+        onclick:()=>{section=id; V.search=""; render();}},ico(icon),text)));
+  }
+  async function singleDocument(def) {
+    if (!(await leave())) return;
+    resetWorkspace();
+    const c=D.newCase(def.title,null);
+    c.category=def.category;
+    c.single=true;
+    const d=D.newDoc(def.id);
+    d.name=def.title; d.cheiro=true;
+    c.docs=[d];
+    c.apantiseis={gnostos:!def.id.endsWith("/diavivastiko_agnostos"),syllipsi:def.id.endsWith("/syllipsi")};
+    people(c);
+    Object.assign(V,{c,doc:d.uid,view:"case",dirty:false,at:null,ask:false,setup:null});
+    render(); $("kyrio").focus();
+  }
+  async function previewBlank(defs) {
+    const def=defs[0], original=await D.docOf(def), values=D.blankValues(def);
+    const frame=h("div",{class:"paper-fit"}, D.paper(original, i=>values[i]));
+    const category=selectField("Αδίκημα για ηλεκτρονική συμπλήρωση", [["","Διάλεξε αδίκημα…"],...defs.map(t=>[t.id,t.category])],"");
+    const panel=h("dialog",{class:"blank-preview","aria-label":def.title},
+      h("div",{class:"case-tools"},h("strong",{},def.title),
+        h("button",{type:"button",class:"btn",onclick:()=>panel.close()},"Κλείσιμο")),
+      h("div",{class:"case-tools"},
+        h("button",{type:"button",class:"btn",onclick:()=>window.print()},"Εκτύπωση κενού / PDF"),
+        h("button",{type:"button",class:"btn",onclick:()=>trying(async()=>S.download(await D.blankWord(def),D.fileName(def.title)+" - κενό.docx"))},"Κενό Word"),
+        defs.length>1 && category.node,
+        h("button",{type:"button",class:"btn kyrio",onclick:()=>{
+          const chosen=defs.length===1 ? def : defs.find(t=>t.id===category.input.value);
+          if (!chosen) { category.input.required=true; category.input.reportValidity(); return; }
+          panel.close(); singleDocument(chosen);
+        }},"Συμπλήρωση")),
+      h("div",{class:"blank-sheet"},frame));
+    const fit=()=>D.fitPaper(frame);
+    panel.addEventListener("close",()=>{window.removeEventListener("resize",fit);panel.remove();});
+    document.body.append(panel); panel.showModal(); fit(); window.addEventListener("resize",fit);
+  }
+  function paperLibrary(loss) {
+    const groups=new Map();
+    for (const t of loss ? D.worksheets : D.templates) {
+      const key=t.etoimo ? t.id.split("/").at(-1) : t.id;
+      if (!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(t);
+    }
+    const grid=h("div",{class:"ad-grid"});
+    const search=h("input",{type:"text",placeholder:"Τίτλος ή αδίκημα", "aria-label":"Αναζήτηση εγγράφου", oninput:draw});
+    function draw() {
+      const words=D.norm(search.value).split(/\s+/);
+      const results=[];
+      for (const [key,defs] of groups) {
+        const t=defs[0], detail=key==="diavivastiko_agnostos"?"Άγνωστος δράστης":key==="diavivastiko_syllipsi"?"Γνωστός δράστης":
+          defs.length>2 ? defs.length+" κατηγορίες" : defs.map(t=>t.category).join(" · ");
+        const subset = defs.filter(x=>words.every(w=>D.norm([x.title, x.category, detail, key].join(" ")).includes(w)));
+        if (!subset.length) continue;
+        results.push(h("button",{class:"ad-karta",type:"button",onclick:()=>trying(()=>previewBlank(subset))},
+          h("span",{class:"ad-karta-titlos"},t.title),h("span",{class:"ad-karta-arthro"},detail),ico("doc","paper-symbol"),ico("arrow","ad-karta-velos")));
+      }
+      grid.replaceChildren(...results);
+      if (!results.length) grid.append(h("p",{class:"ad-empty"},"Δεν βρέθηκε έγγραφο."));
+    }
+    draw();
+    return h("section",{class:"library"},h("h1",{},loss?"Απώλειες και ανευρέσεις":"Μεμονωμένο έγγραφο"),
+      h("p",{},loss?"Βοηθητικά φύλλα καταγραφής για συμπλήρωση ή εκτύπωση. Δεν αποτελούν επίσημες δηλώσεις.":"Διάλεξε έντυπο για προεπισκόπηση, κενό Word ή συμπλήρωση."),
+      !loss && search,grid);
+  }
   function crimeBox(cats, folder, archive) {
     const all = cats.map((name) => {
       const r = D.rule({ category: name }), n = D.norm(name);
@@ -8904,7 +9122,7 @@ window.D = {};
     filter();
     return h("section", { class: "catalogue" },
       h("div", { class: "index-tools" },
-        h("div", { class: "cover" }, h("h1", { id: "adtitlos" }, "Νέα\nδικογραφία"),
+        h("div", { class: "cover" }, h("h1", { id: "adtitlos" }, section==="road" ? "Τροχαία\nσυμβάντα" : "Νέα\nδικογραφία"),
           folderIcon()),
         h("p", { class: "ypogrammi" }, "Διάλεξε αδίκημα για να δεις τα έγγραφα."),
         h("div", { class: "anadik-pedio" }, ico("search", "anadik-ico"), box, clear),
@@ -8965,7 +9183,9 @@ window.D = {};
       : S.root && h("p", { class: "simeiosi" }, "Δεν υπάρχουν αποθηκευμένες υποθέσεις σε αυτόν τον φάκελο.");
     const E = h("div", { class: "arxiki welcome" },
       loading && h("p", { id: "loading-docs", role: "status" }, "Φόρτωση εγγράφων…"),
-      cats2.length > 0 && crimeBox(cats2, folder, archive), empty,
+      homeSections(),
+      section === "paper" || section === "loss" ? paperLibrary(section==="loss") :
+        [cats2.length > 0 && crimeBox(cats2.filter(name => traffic(name)===(section==="road")), folder, archive), empty],
       archive && h("div", { class: "archive-head" },
         h("h2", { id: "archive-title", tabindex: "-1" }, "Αποθηκευμένες υποθέσεις"),
         S.root && h("button", { type: "button", class: "btn", onclick: () => trying(async () => { await S.scan(); render(); toast("Η λίστα υποθέσεων ενημερώθηκε."); }) }, "Ανανέωση λίστας")), table, !cats2.length && folder);
@@ -9121,6 +9341,7 @@ window.D = {};
   const missing = (c, d) => new Map(segsOf(c, d).filter((x) => !x.t && !x.opt).map((x) => [x.key, x.label + (x.r ? " (" + roleName(c, x.r) + ")" : "")]));
   /** Ανοίγει το έγγραφο που έχει αυτό το στοιχείο, πάνω στο στοιχείο. */
   function go(key, preferred) {
+    if (handleLink(key)) return;
     const c = V.c, has = (d) => segsOf(c, d).some((x) => x.key === key || (x.whole && x.whole.key === key)), d = good(c).find(x => x.uid === preferred && has(x)) || good(c).find((x) => key.split("|")[1] === x.uid) || good(c).find(has);
     if (!d) return toast("Έλεγξε τις επιλογές και τα πρόσωπα της υπόθεσης.");
     if (V.doc !== d.uid) positions.set(V.doc, window.scrollY);
@@ -9213,7 +9434,159 @@ window.D = {};
         if (choice) word(choice === "one" ? [doc] : good(c), "export-status", choice === "zip");
       }, {disabled:!doc}));
   }
+  function linkedChange(c) {
+    if (V.c !== c) return;
+    V.dirty = true;
+    clearExport();
+    render();
+  }
+  function selectField(label, options, current) {
+    const input = h("select", {}, options.map(([value, name]) =>
+      h("option", {value, selected:value === current}, name)));
+    return { input, node:h("label", {class:"filtro"}, label, input) };
+  }
+  async function editSource(c, d) {
+    const sources = D.seizures(c);
+    const selection = selectField("Έκθεση", [["","Επιλογή έκθεσης…"],
+      ...sources.map((s,i) => [s.uid, (i+1) + ". " + D.docTitle(c,s) + " · " + D.showDate(D.dateOf(c,s)) +
+        " " + (s.values["time.doc_start_time"] || "") + " " + (s.free.k1 || "").slice(0,42)]),
+      ["external","Εξωτερική έκθεση"]], d.seizure || "");
+    const date = h("input", {type:"date", value:d.externalDate || ""});
+    const dateRow = h("label", {class:"filtro"}, "Ημερομηνία εξωτερικής έκθεσης", date);
+    const error = h("p", {role:"alert"});
+    const update = () => { dateRow.hidden = selection.input.value !== "external"; error.textContent = ""; };
+    selection.input.addEventListener("change", update);
+    update();
+    const ok = await dialog("Παραπομπή σε κατάσχεση", [h("p",{},D.docTitle(c,d)), selection.node, dateRow, error],
+      [["Σύνδεση",true,"kyrio"],["Ακύρωση",null]], () => {
+        if (selection.input.value && (selection.input.value !== "external" || D.isIso(date.value))) return true;
+        error.textContent = "Διάλεξε έκθεση ή συμπλήρωσε ημερομηνία."; return false;
+      });
+    if (!ok || V.c !== c) return;
+    d.seizure = selection.input.value;
+    if (d.seizure === "external") d.externalDate = date.value;
+    linkedChange(c);
+  }
+  async function chooseFiling(c, firstChoice) {
+    const papers = D.writtenChoices(c).map(x=>[x,h("input",{type:"checkbox",checked:x.titlos===firstChoice?.titlos || D.echo(c,x)})]);
+    const mode = await dialog("Τρόπος υποβολής μήνυσης", [
+      h("p",{}, "Η έγγραφη μήνυση απενεργοποιεί την προφορική έκθεση χωρίς να διαγράφει τα στοιχεία της."),
+      h("p",{}, "Για έγγραφη μήνυση επίλεξε όσα θα επισυνάψεις χωριστά."),
+      papers.map(([x,box])=>h("label",{class:"tik"},box,x.titlos))],
+      [["Μόνο προφορική","oral"], ["Μόνο έγγραφη","written"], ["Υπάρχουν και οι δύο","both"], ["Ακύρωση",null]]);
+    if (!mode || V.c !== c) return false;
+    for (const [x,box] of papers) D.setEcho(c,x,mode !== "oral" && box.checked);
+    D.setFiling(c, mode);
+    people(c); linkedChange(c);
+    return true;
+  }
+  function handleLink(key) {
+    if (key === "filing|case") { chooseFiling(V.c); return true; }
+    if (!key.startsWith("source|")) return false;
+    const d = V.c.docs.find(x => x.uid === key.slice(7));
+    if (d) editSource(V.c,d);
+    return true;
+  }
+
+  const recordTypes = {
+    item: ["Πειστήριο", "Πειστήρια", [
+      ["item.description","Περιγραφή"], ["item.identifier","Αναγνωριστικό / αριθμός πειστηρίου"],
+      ["item.quantity","Ποσότητα"], ["unit","Μονάδα"], ["weight","Βάρος με μονάδα"],
+      ["item.estimated_value","Εκτιμώμενη αξία (€)"], ["item.role","Κατάσταση"],
+      ["item.storage_location","Χώρος φύλαξης"], ["history","Ενέργειες και ημερομηνίες","textarea"]]],
+    vehicles: ["Όχημα", "Οχήματα", [
+      ["plate","Πινακίδα ή άλλο αναγνωριστικό"], ["make","Μάρκα και μοντέλο"], ["color","Χρώμα"],
+      ["vin","Αριθμός πλαισίου"], ["owner","Ιδιοκτήτης"], ["driver","Οδηγός"],
+      ["tests","Μετρήσεις και ώρες","textarea"]]],
+    interpreters: ["Διερμηνέας", "Διερμηνείς", [
+      ["name","Ονοματεπώνυμο διερμηνέα"], ["language","Γλώσσα"], ["reference","Αριθμός και ημερομηνία διορισμού"],
+      ["appointment","Επισυνάπτω έκθεση διορισμού","checkbox"], ["oath","Επισυνάπτω έκθεση ορκοδοσίας","checkbox"]]]
+  };
+  const records = (c,type) => type === "item" ? c.roles.item : c[type] || [];
+  const recordTitle = (type,row) => type === "item" ? row.values["item.description"] : type === "vehicles" ? row.plate : row.name;
+  async function editRecord(c,type,row) {
+    const [title,,fields] = recordTypes[type], original = type === "item" ? row?.values : row;
+    const inputs = {}, body = [], error = h("p",{role:"alert"});
+    const personOptions = [["","Χωρίς σύνδεση"]];
+    for (const role of ["suspect","complainant","witness"]) c.roles[role].forEach((p,i) =>
+      personOptions.push([p.uid, D.groupOf(role) + " · " + D.personName(role,p,i)]));
+    function select(key,label,options) {
+      const field = selectField(label,options,original?.[key] || "");
+      inputs[key] = field.input; body.push(field.node);
+    }
+    if (type === "interpreters") {
+      select("person","Εξεταζόμενο πρόσωπο",[["","Επιλογή…"],...personOptions.slice(1)]);
+      const exams = good(c).filter(d => /^(apologia|enorki|endo_choris_orko|listeia_enorki|apati_minysi|.*astynomikos)$/.test(D.docKind(c,d)));
+      select("doc","Εξέταση",[["","Επιλογή…"],...exams.map(d=>[d.uid,D.docTitle(c,d)])]);
+      body.push(h("p",{}, "Οι επιλογές προσθέτουν περιγραφές στα συνημμένα. Χρησιμοποίησε το κατάλληλο έντυπο εξέτασης με διερμηνέα χωριστά."));
+    }
+    if (type === "item") {
+      select("person","Σχετικό πρόσωπο",personOptions);
+      select("source","Κατάσχεση",[["","Χωρίς σύνδεση"], ...D.seizures(c).map((d,i)=>[d.uid,(i+1)+". "+D.showDate(D.dateOf(c,d))+" "+(d.free.k1 || "").slice(0,40)])]);
+    }
+    for (const [key,label,kind="text"] of fields) {
+      const check = kind === "checkbox";
+      const field = h(kind === "textarea" ? "textarea" : "input", check ?
+        {type:kind,checked:original?.[key]===true} : {type:kind,autocomplete:"off",value:original?.[key] || ""});
+      inputs[key]=field;
+      body.push(h("label",{class:check?"tik":"filtro"},check ? [field,label] : [label,field]));
+    }
+    let data;
+    const actions = [["Καταχώριση","save","kyrio"],["Ακύρωση",null]];
+    if (row) actions.push(["Αφαίρεση","remove","kindynos"]);
+    const choice = await dialog(title,[h("div",{class:"record-fields"},body),error],actions, action => {
+      if (action !== "save") return true;
+      data = Object.fromEntries(Object.entries(inputs).map(([k,el])=>[k,el.type==="checkbox"?el.checked:el.value.trim()]));
+      if (!data[fields[0][0]]) { error.textContent="Συμπλήρωσε το πεδίο «"+fields[0][1]+"»."; return false; }
+      if (type === "interpreters") {
+        const d = c.docs.find(x=>x.uid===data.doc);
+        if (!d || !data.language || !D.docRoles(D.docDef(c,d)).some(r=>D.peopleOf(c,d,r).some(p=>p.uid===data.person))) {
+          error.textContent="Διάλεξε το πρόσωπο της συγκεκριμένης εξέτασης και συμπλήρωσε τη γλώσσα."; return false;
+        }
+      }
+      return true;
+    });
+    if (!choice || V.c!==c) return;
+    const list = records(c,type);
+    if (choice==="remove") {
+      if (!(await dialog("Αφαίρεση εγγραφής",h("p",{}, "Θα αφαιρεθεί μόνο η εγγραφή. Έλεγξε και το κείμενο που έχει ήδη μεταφερθεί στα έγγραφα."),[["Ακύρωση",null,"kyrio"],["Αφαίρεση",true,"kindynos"]]))) return;
+      list.splice(list.indexOf(row),1);
+    } else {
+      const target = row || (type==="item"?D.newPerson():{uid:D.uid()});
+      Object.assign(type==="item"?target.values:target,data);
+      if (!row) list.push(target);
+    }
+    if (type!=="item") c[type]=list;
+    linkedChange(c);
+  }
+  function recordTools(c,doc) {
+    const buttons = [];
+    const button = (label,fn) => h("button",{type:"button",class:"add-word",onclick:fn},label);
+    for (const [type,[title,plural]] of Object.entries(recordTypes)) {
+      const list = records(c,type);
+      if (!list.length && type==="interpreters" && !good(c).some(d=>/^(apologia|enorki|endo_choris_orko|listeia_enorki|apati_minysi|.*astynomikos)$/.test(D.docKind(c,d)))) continue;
+      buttons.push(h("details",{class:"karta"},h("summary",{},plural + (list.length?" · "+list.length:""),ico("down","chev")),
+        list.map((r,i)=>button((i+1)+". "+(recordTitle(type,r)||title),()=>editRecord(c,type,r))),
+        button("+ "+title,()=>editRecord(c,type))));
+    }
+    return buttons;
+  }
+  async function insertRecords(c,d) {
+    const kind = D.docKind(c,d), vehicle = kind === "akinitopoiisi", field = vehicle?"k3":"k1";
+    const list = records(c,vehicle?"vehicles":"item");
+    const checks = list.map(() => h("input",{type:"checkbox"}));
+    const text = h("textarea",{rows:5,value:d.free[field]||""});
+    const lines = list.map(r=>vehicle ? [r.plate,r.make,r.color,r.vin,r.owner].filter(Boolean).join(", ") :
+      ["item.description","item.identifier","item.quantity","unit","weight"].map(k=>r.values[k]).filter(Boolean).join(" "));
+    checks.forEach(el=>el.addEventListener("change",()=>{text.value=lines.filter((_,i)=>checks[i].checked).join(", ");}));
+    const ok=await dialog(vehicle?"Περιγραφή οχήματος":"Περιγραφή πειστηρίων", [
+      h("p",{}, "Διάλεξε όσα αφορά η έκθεση. Έλεγξε τη διατύπωση πριν αντικαταστήσεις το πεδίο."),
+      lines.map((line,i)=>h("label",{class:"tik"},checks[i],line)),text],
+      [["Μεταφορά στο έγγραφο",true,"kyrio"],["Ακύρωση",null]],()=>!!text.value.trim());
+    if (ok) { d.free[field]=text.value.trim(); linkedChange(c); }
+  }
   function caseView() {
+    D.bindSources(V.c);
     const c = V.c, q = D.rule(c), a = D.answers(c), marks = [], L = good(c);
     const start = () => L.find((d) => /\/syllipsi$/.test(d.docId)) || L.find((d) => /\/(\w*enorki|apati_minysi)$/.test(d.docId)) || L[0] || null, doc = L.find((d) => d.uid === V.doc) || start();
     V.doc = doc ? doc.uid : null;
@@ -9242,7 +9615,12 @@ window.D = {};
       choices.length > 0 && h("h3", {}, "Συνημμένα διαβιβαστικού"),
       choices.length > 0 && h("p", { class: "simeiosi" }, "Επίλεξε όσα θα επισυνάψεις χωριστά. Εδώ προστίθεται μόνο η περιγραφή τους."),
       choices.map(x => h("label", { class: "echo" }, h("input", { type: "checkbox", checked: D.echo(c, x), onchange: event => {
-        D.setEcho(c, x, event.target.checked); V.dirty = true; updateCaption(); paintState(); live();
+        if (event.target.checked && D.writtenChoices(c).some(y => y.titlos === x.titlos) && D.oralDocs(c).some(d=>d.on) && c.filing !== "both") {
+          event.target.checked = false; chooseFiling(c, x); return;
+        }
+        D.setEcho(c, x, event.target.checked);
+        if (!D.hasWritten(c)) delete c.filing;
+        V.dirty = true; updateCaption(); paintState(); live();
       } }), x.titlos)),
       h("label", { class: "filtro" }, "Προσθήκη άλλου εγγράφου", h("select", { onchange: (e) => {
         if (!e.target.value) return;
@@ -9250,14 +9628,16 @@ window.D = {};
       } }, h("option", { value: "" }, "Όλα τα πρότυπα Word…"),
         D.categories().map(k => h("optgroup", { label: k }, D.templates.filter(t => t.category === k).map(t => h("option", { value: t.id }, t.title)))))));
     const aside = h("aside", { class: "plai" },
-      q && h("details", { class: "karta", open: V.ask, ontoggle: (e) => (V.ask = e.target.open) }, h("summary", {}, h("span", {}, answerSummary(q, a)), ico("down", "chev")),
-        askList(q, a, answer)),
+      !c.single && q && h("details", { class: "karta", open: V.ask, ontoggle: (e) => (V.ask = e.target.open) }, h("summary", {}, h("span", {}, answerSummary(q, a)), ico("down", "chev")),
+        askList(q, a, answer),
+        D.writtenChoices(c).length > 0 && h("button",{type:"button",class:"btn",onclick:()=>chooseFiling(c)}, "Τρόπος υποβολής μήνυσης")),
       h("section", { class: "karta" }, h("h2", {}, "Έγγραφα δικογραφίας"), h("div", { class: "proodos", "aria-hidden": "true" }, pbarFill), total,
         h("ol", { class: "lista" }, D.ordered(c).map((d) => { const m = h("span", { class: "metritis" }), e = D.entry(c, d); marks.push([d, m]); return h("li", {}, h("button", { type: "button", "aria-current": d === doc ? "true" : null, title: e ? e.logos : null, onclick: () => pick(d) }, h("span", {}, D.docTitle(c, d)), m)); })),
         L.length > 1 && h("button", { type: "button", class: "btn kyrio", onclick: () => word(good(c), "export-all") }, ico("dl"), "Λήψη όλων σε Word"),
         L.length > 1 && h("button", { type:"button", class:"btn", onclick:() => word(good(c),"export-all",true) }, ico("dl"), "Λήψη όλων σε ZIP"),
         h("p", { id: "export-all", class: "export-status", role: "status" })),
-      extras,
+      !c.single && extras,
+      !c.single && recordTools(c,doc),
       notes.length > 0 && h("details", { class: "karta checks" },
         h("summary", {}, h("span", {}, "Τι να ελέγξω"), ico("down", "chev")),
         notes.map(x => h("p", { class: "simeiosi" }, h("strong", {}, x.titlos), " — ", x.logos.replace(/([^.!;])$/, "$1.")))),
@@ -9284,7 +9664,7 @@ window.D = {};
     };
     return h("div", { class: "ypothesi" }, h("div", { class: "ybar" }, h("button", { type: "button", class: "btn sm", onclick: home }, ico("back"), "Αρχική"),
       q && h("span", { class: "sima tonos" }, c.category), title,
-      !q && h("label", { class: "filtro" }, h("span", { class: "kryfo" }, "Αδίκημα"), catSelect(c.category, (v) => { D.setCategory(c, v); people(c); V.doc = null; V.dirty = true; render(); })),
+      !q && !c.single && h("label", { class: "filtro" }, h("span", { class: "kryfo" }, "Αδίκημα"), catSelect(c.category, (v) => { D.setCategory(c, v); people(c); V.doc = null; V.dirty = true; render(); })),
       h("span", { id: "katastasi", role: "status" }), h("button", { type: "button", class: "btn sm", onclick: save }, ico("save"), "Αποθήκευση υπόθεσης")), lostCard(c),
       undoDoc && !good(c).includes(undoDoc.doc) && h("div", { class:"undo-doc", role:"status" }, "Αφαιρέθηκε το έγγραφο «" + D.docTitle(c, undoDoc.doc) + "». ",
         h("button", { type:"button", class:"apla", onclick:() => restoreDoc(c) }, "Αναίρεση")),
@@ -9348,6 +9728,7 @@ window.D = {};
     function open(id, whole, far) {
       close(); const x = at(id), e = find(id); if (!x || !x.key || !e) return;
       const [kind, a, b] = x.key.split("|");
+      if (handleLink(x.key)) return;
       if (kind === "add") return addPerson(a);
       if (kind === "w") {
         const s = h("select", { "aria-label": "Για ποιον είναι το έγγραφο", onchange: () => { if (s.value) { doc.who[b] = [s.value]; V.dirty = true; render(); } } }, h("option", { value: "" }, "Για ποιον είναι;"), c.roles[b].map((p, i) => h("option", { value: p.uid }, i + 1 + ". " + D.personName(b, p, i))));
@@ -9418,6 +9799,11 @@ window.D = {};
           nextDoc && h("button", { type: "button", class: "btn sm", title: "Επόμενο: " + D.docTitle(c, nextDoc), "aria-label": "Επόμενο έγγραφο", onclick: () => pick(nextDoc) }, ico("next"))),
         h("button", {type:"button", class:"btn sm", onclick:toggleMode}, formMode ? "Προεπισκόπηση Word" : "Φόρμα συμπλήρωσης"),
         h("button", {type:"button", class:"btn sm desktop-check", onclick:() => reviewCase(c)}, "Έλεγχος"),
+        D.needsSeizure(c,doc) && h("button",{type:"button",class:"btn sm",onclick:()=>editSource(c,doc)}, "Σύνδεση κατάσχεσης"),
+        ["katasxesi","apodosi"].includes(D.docKind(c,doc)) && c.roles.item.length > 0 &&
+          h("button",{type:"button",class:"btn sm",onclick:()=>insertRecords(c,doc)}, "Από πειστήρια"),
+        D.docKind(c,doc)==="akinitopoiisi" && c.vehicles?.length > 0 &&
+          h("button",{type:"button",class:"btn sm",onclick:()=>insertRecords(c,doc)}, "Από οχήματα"),
         next,
         h("button", { type: "button", class: "btn sm kyrio", onclick: () => word([doc]) }, ico("dl"), "Λήψη σε Word"),
         h("button", { type: "button", class: "apla", onclick: () => removeWithUndo(c, doc, e) }, "Αφαίρεση εγγράφου"))),
@@ -9429,10 +9815,15 @@ window.D = {};
   /** Τι πρέπει να ξέρει ο χρήστης πριν βγουν έγγραφα. Επιστρέφει όσα μπορούν να βγουν ή null. */
   async function sure(list) {
     const c = V.c, all = D.check(c), ids = new Set(list.map((d) => d.uid)), stop = all.filter((x) => x.kind === "stop" && ids.has(x.doc)), ok = list.filter((d) => !stop.some((x) => x.doc === d.uid));
+    const links = stop.filter(x => /^(source|filing)\|/.test(x.key));
+    if (links.length) {
+      await dialog("Έλεγξε τις συνδέσεις πριν από τη λήψη", issueLinks([...new Map(links.map(x=>[x.key,x])).values()]), [["Κλείσιμο",null,"kyrio"]]);
+      return null;
+    }
     const halt = stop.length > 0 && [h("p", {}, ok.length ? "Τα παρακάτω έγγραφα θα εξαιρεθούν από τη λήψη." : "Διόρθωσε πρώτα τα παρακάτω σημεία."), issueLinks(stop.map(x => ({...x,text:x.place + " — " + x.text})))];
     if (!ok.length) { if (await dialog("Δεν είναι δυνατή η δημιουργία αρχείου Word", halt, [["Μετάβαση στο πρόβλημα", true, "kyrio"], ["Κλείσιμο", null]])) go(stop[0].key); return null; }
     const keno = gapsFor(c, ok), keys = new Set(ok.flatMap((d) => D.points(c, d, D.docDef(c, d)).flatMap(D.keysOf)));
-    const bad = all.filter((x) => x.kind === "elegxos" && keys.has(x.key)), mine = (k) => all.filter((x) => x.kind === k && ok.some((d) => d.uid === x.doc)), makry = mine("makry"), where = (x) => x.text + (list.length > 1 && x.place ? " (" + x.place + ")" : "");
+    const bad = all.filter((x) => x.kind === "elegxos" && (keys.has(x.key) || ids.has(x.doc))), mine = (k) => all.filter((x) => x.kind === k && ok.some((d) => d.uid === x.doc)), makry = mine("makry"), where = (x) => x.text + (list.length > 1 && x.place ? " (" + x.place + ")" : "");
     if (!halt && !keno.length && !bad.length && !makry.length) return ok;
     const go2 = await dialog(keno.length || bad.length || halt ? "Υπάρχουν εκκρεμότητες" : "Έλεγχος σελιδοποίησης", [halt,
       keno.length > 0 && [h("p", {}, "Τα παρακάτω πεδία θα παραμείνουν κενά."), issueLinks(keno)], bad.length > 0 && [h("p", {}, "Έλεγξε τις ακόλουθες καταχωρίσεις."), issueLinks(bad.map(x => ({...x,text:where(x)})))],
@@ -9532,7 +9923,7 @@ window.D = {};
         render();
       } else {
         $("loading-docs")?.remove();
-        document.querySelectorAll(".ad-karta, .xekinima button, #open-case").forEach(button => button.disabled = false);
+        document.querySelectorAll(".route, .ad-karta, .xekinima button, #open-case").forEach(button => button.disabled = false);
       }
       if (bad) toast("Δεν άνοιξαν " + bad + " από τα πρότυπα. Φόρτωσε ξανά τη σελίδα.", true);
     } catch (error) {
