@@ -10,7 +10,11 @@ folder = root / 'protocol' / 'ΑΣΤΥΝΟΜΙΚΗ ΠΡΟΑΝΑΚΡΙΣΗ' / 'Ε
 files = sorted(p for p in folder.rglob('*') if p.suffix.lower() == '.doc' and not p.name.startswith('~'))
 if not files:
     raise SystemExit('Δεν βρέθηκαν πρωτότυπα Word')
-records = [[p.relative_to(folder).as_posix(), base64.b64encode(gzip.compress(p.read_bytes(), mtime=0)).decode()] for p in files]
+groups = {}
+for path in files:
+    groups.setdefault(path.read_bytes(), []).append(path.relative_to(folder).as_posix())
+records = [[paths[0], base64.b64encode(gzip.compress(raw, mtime=0)).decode(), paths[1:]]
+           for raw, paths in groups.items()]
 html = (root / 'app/index.html').read_text()
 marker = '<script id="originals" type="application/json">[]</script>'
 assert html.count(marker) == 1

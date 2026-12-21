@@ -152,6 +152,39 @@ async function check() {
     assert.deepEqual(f.data, new Uint8Array(await files[i].blob.arrayBuffer()));
   }
   assert.equal(await D.loadReady(), 0);
+  D.installAdditional(JSON.parse(html.match(/<script id="additional-forms" type="application\/json">(.*?)<\/script>/)[1]));
+  for (const id of ["extra/inspection","extra/written"]) {
+    const c=D.newCase("Δοκιμή","Κλοπή");
+    c.apantiseis={syllipsi:true,gnostos:true};
+    D.applyRules(c);
+    c.values={"service.name":"Α.Τ. Δοκιμής","time.report_date":"2026-03-05","arrest.time":"09:20",
+      "officer.surname":"Δοκιμής","officer.first_name":"Νίκος","officer.rank":"Αστυνόμος"};
+    const d=D.addDoc(c,id);
+    d.cheiro=true;
+    const def=D.docDef(c,d), get=()=>D.points(c,d,def).map(x=>x.text);
+    assert.ok(get().some(x=>x.includes("Δοκιμής")));
+    assert.ok(get().includes("Μαρτίου"));
+    assert.ok(!get().includes("09:20"));
+    c.values["officer.surname"]="Αλλαγή";
+    assert.ok(get().some(x=>x.includes("ΑΛΛΑΓ")));
+    if (id==="extra/written") {
+      const person=D.newPerson();
+      person.values["suspect.surname"]="Επώνυμο";
+      c.roles.suspect.push(person);
+      assert.ok(get().includes("Επώνυμο"));
+    }
+    const before=D.val(c,null,D.byId.get("case.attachments"));
+    assert.ok(before.includes(def.entry.syn[0]));
+    const copy=D.parseCase(JSON.stringify(c));
+    assert.equal(D.docDef(copy,copy.docs.find(x=>x.uid===d.uid)).id,id);
+    const bytes=await D.fillTemplate(await D.docOf(def),get());
+    const xml=new TextDecoder().decode((await D.unzip(bytes)).find(x=>x.name==="word/document.xml").data);
+    assert.ok(xml.includes("ΑΛΛΑΓ"));
+    assert.doesNotMatch(xml,/[\ue5d0\ue5d1]/);
+    d.on=false;
+    assert.ok(!D.val(c,null,D.byId.get("case.attachments")).includes(def.entry.syn[0]));
+  }
+
   for (const category of ["Κλοπή", "Διακίνηση ναρκωτικών"]) {
     const file = D.newCase("Δοκιμή", category);
     file.apantiseis = { syllipsi:true, gnostos:true, katasxesi:true, apodosi:true };
