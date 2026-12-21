@@ -221,10 +221,26 @@ def receipt(xml):
     return xml[:paragraphs[first].start()] + "".join(block) + xml[paragraphs[end].end():]
 
 
+# Πόσα γράμματα χωρά κάθε κελί της δήλωσης χωρίς να αλλάξει σελίδα. Η παλιά τιμή ήταν τυχαία μικρή.
+CHOROS = {"dilosi.ti": 600, "dilosi.onoma": 45, "dilosi.dieythynsi": 75, "dilosi.taytotita": 60, "dilosi.topos": 75, "dilosi.pote": 45, "dilosi.fylaxi": 90,
+          "dilosi.synthikes_apoleia": 90, "dilosi.synthikes_anevresi": 90, "dilosi.topos_gennisis": 30, "dilosi.patronymo": 30, "dilosi.mitronymo": 30}
+
+
+def keli_fylaxis(xml):
+    """Το κελί «ΥΠΗΡΕΣΙΑ ΦΥΛΑΞΗΣ» είναι κενό στο πρωτότυπο. Παίρνει προσωρινό κείμενο, για να μπει εκεί προαιρετικό σημείο."""
+    at = xml.index("ΥΠΗΡΕΣΙΑ ΦΥΛΑΞΗΣ ΑΝΕΥΡΕΘΕΝΤΟΣ")
+    row = xml.index("<w:tr>", at)
+    end = xml.index("</w:rPr></w:r></w:p>", row) + len("</w:rPr>")
+    assert not re.search(r"<w:t[ >]", xml[row:end])
+    return xml[:end] + "<w:t>ΦΥΛΑΞΗ ΕΔΩ</w:t>" + xml[end:]
+
+
 def simeiose(key, spec, koina):
     z = zipfile.ZipFile(os.path.join(ERGASIA, "docx", spec["pigi"] + ".docx"))
     parts = katharise({n: z.read(n) for n in z.namelist()})
     parts["word/document.xml"] = enimerose(key, parts["word/document.xml"].decode("utf-8")).encode("utf-8")      # κείμενα νόμου όπως ισχύουν
+    if key == "dilosi_anevresi":
+        parts["word/document.xml"] = keli_fylaxis(parts["word/document.xml"].decode("utf-8")).encode("utf-8")
     parts["word/document.xml"], simeia, vgikan = (lambda r: (r[0].encode("utf-8"), r[1], r[2]))(vgale_paragrafous(parts["word/document.xml"].decode("utf-8"), mia_lista(parts["word/document.xml"].decode("utf-8"), spec["simeia"])))
     mera = {n: Meros(b.decode("utf-8")) for n, b in parts.items() if STORY.search(n)}
     flat = [(n, p) for n, m in mera.items() for p in m.paras]
@@ -258,7 +274,7 @@ def simeiose(key, spec, koina):
         pt = stoxos(target, free, fields)
         if spec.get("ola") and pt.get("field", "").split(".")[0] in ("suspect", "complainant"):
             pt["ola"] = True                                        # το διαβιβαστικό αναφέρει όλα τα πρόσωπα μαζί
-        pt.update(len=b - a, lines=not p["box"] and "spasi" not in p, tight=p["box"] or p["cell"])
+        pt.update(len=max(b - a, CHOROS.get(pt.get("field"), 0)), lines=not p["box"] and "spasi" not in p, tight=p["box"] or p["cell"])
         points.append(pt)
         p["pts"].append((a, b, pt))
         return True

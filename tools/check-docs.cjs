@@ -81,6 +81,47 @@ function checkLayout(key, xml) {
   }
 }
 
+// Δηλώσεις απώλειας και ανεύρεσης: το πρωτότυπο έντυπο, οι ετικέτες του και η ενημέρωση για ό,τι λείπει.
+async function checkForms() {
+  const forms = D.worksheets.filter(t => !t.palio);
+  assert.deepEqual(forms.map(t => t.id), ["dilosi/apoleia", "dilosi/anevresi"]);
+  for (const def of forms) {
+    const c = D.newCase(def.title, null), d = D.newDoc(def.id);
+    c.single = true; c.docs = [d];
+    const text = async values => {
+      const bytes = await D.fillTemplate(await D.docOf(def), values);
+      const xml = new TextDecoder().decode((await D.unzip(bytes)).find(f => f.name === "word/document.xml").data);
+      assert.deepEqual(["tbl", "tr", "tc"].map(tag => xml.split("<w:" + tag + ">").length - 1), [3, 18, 45], def.id);
+      return xml.replace(/<[^>]+>/g, "");
+    };
+    const tags = await text(D.tagValues(def));
+    assert.match(tags, /ΥΠΟΔΕΙΓΜΑ 4/);
+    assert.match(await text(D.blankValues(def)), /Δ\/ΝΣΗ ΑΣΤΥΝ\. ΚΟΡΙΝΘΙΑΣ/);
+    assert.match(tags, /\[Ονοματεπώνυμο\]/);
+    assert.match(tags, /Ν\. 1599\/86/);
+    for (const f of D.docFields(def)) if (f.id.startsWith("dilosi.")) assert.ok(f.odigia, f.id);
+    const missing = () => D.check(c).filter(x => x.kind === "keno").map(x => x.text);
+    assert.ok(["Ονοματεπώνυμο", "Περιγραφή αντικειμένου", "Ώρα δήλωσης", "Αριθμός πρωτοκόλλου"].every(x => missing().includes(x)));
+    assert.ok(!missing().includes("Υπηρεσία φύλαξης"));
+    c.values = { "time.report_date": "2026-12-21", "officer.rank": "Αρχιφύλακας", "officer.surname": "Δοκιμής", "officer.first_name": "Νίκος",
+      "service.phone": "0000", "service.commander": "ΔΟΚΙΜΗΣ Άλλος", "service.commander_rank": "Αστυνόμος" };
+    d.values = Object.fromEntries(["patronymo", "mitronymo", "topos_gennisis", "taytotita", "dieythynsi", "tilefono", "topos", "pote", "protokollo"].map(k => ["dilosi." + k, "Δοκιμή"]));
+    Object.assign(d.values, { "dilosi.onoma": "ΔΟΚΙΜΗ Μαρία", "dilosi.gennisi": "1980-02-01", "dilosi.ora": "09:05",
+      "dilosi.ti": D.byId.get("dilosi.ti").protaseis[def.id][0][1] });
+    assert.deepEqual(missing(), []);
+    assert.ok(D.check(c).some(x => x.kind === "elegxos" && x.text.includes("[αριθμός]")));
+    d.values["dilosi.ti"] = "Δοκιμή αντικειμένου";
+    assert.deepEqual(D.gaps(c), []);
+    const done = await text(D.points(c, d, def).map(x => x.text));
+    assert.match(done, /Η ΔΗΛΟΥΣΑ/);
+    assert.match(done, /09:05’/);
+    assert.match(done, /Κιάτο, 21-12-2026/);
+    assert.match(done, new RegExp("ΑΝΕΥΡΕΣΗΣ" + (def.id.endsWith("apoleia") ? "[^Α-Ω]*ΑΠΩΛΕΙΑ" : "[^Α-Ω]*ΑΝΕΥΡΕΣΗ")));
+    d.values["dilosi.onoma"] = "ΔΟΚΙΜΗΣ Γεώργιος";
+    assert.equal(D.points(c, d, def).filter(x => x.text === "Ο ΔΗΛΩΝ").length, 1);
+  }
+}
+
 async function check() {
   (0, eval)(scripts.find(s => s.includes("S.exportDocs =")));
   const downloads = [];
@@ -168,7 +209,7 @@ async function check() {
   }
   for (const def of [...new Map(D.templates.map(t=>[t.id.split("/").at(-1),t])).values(),...D.worksheets]) {
     const values = D.blankValues(def);
-    assert.ok(values.every(x=>/^[. ]*$/.test(x)));
+    assert.ok(values.every((x,i)=>/^[. ]*$/.test(x) || (def.id.startsWith("dilosi/") && x===D.formFixed(def.points[i]))));
     const bytes = await D.fillTemplate(await D.docOf(def),values);
     const part = (await D.unzip(bytes)).find(x=>x.name==="word/document.xml");
     assert.doesNotMatch(new TextDecoder().decode(part.data),/[\ue5d0\ue5d1]/);
@@ -237,7 +278,8 @@ async function check() {
       tested.add(key);
     }
   }
-  assert.equal(tested.size, ETOIMA.length);
+  assert.equal(tested.size, ETOIMA.length - DILOSEIS.length);
+  await checkForms();
   for (const known of [false, true]) for (const manual of [false, true]) {
     const test = D.newCase("Δοκιμή", "Κλοπή");
     test.apantiseis = { syllipsi: known };
