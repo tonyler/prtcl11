@@ -116,6 +116,23 @@ async function check() {
     file.values["time.report_date"] = "2026-12-10";
     source.values["time.doc_date"] = "2026-12-11";
     assert.equal(D.points(file,target,D.docDef(file,target))[2].text, "11-12-2026");
+    const blockedSigner = () => D.check(file).filter(x=>x.key==="c|arrest.who" && x.kind==="stop");
+    assert.ok(blockedSigner().some(x=>x.doc===source.uid));
+    assert.ok(blockedSigner().some(x=>x.doc===target.uid));
+    assert.ok(blockedSigner().some(x=>file.docs.find(d=>d.uid===x.doc).docId.includes("/diavivastiko")));
+    file.values["arrest.who"] = "Δοκιμή";
+    assert.equal(blockedSigner().length,0);
+    source.cheiro = true;
+    source.free.k1 = "Δοκιμή";
+    const old = JSON.parse(JSON.stringify(file));
+    old.apantiseis.syllipsi = false;
+    const reopened = D.parseCase(JSON.stringify(old));
+    assert.ok(!D.ordered(reopened).some(d=>D.requiresArrest(d.docId)));
+    assert.equal(D.addDoc(reopened,source.docId),null);
+    assert.doesNotMatch(D.val(reopened,null,D.byId.get("case.attachments")),/Παράδοσης και Κατάσχεσης/);
+    reopened.apantiseis.syllipsi = true;
+    D.applyRules(reopened);
+    assert.equal(D.seizures(reopened)[0].free.k1,"Δοκιμή");
     source.on = false;
     D.addDoc(file,source.docId);
     assert.equal(D.sourceDate(file,target), "");
@@ -175,6 +192,10 @@ async function check() {
       c.apantiseis = Object.fromEntries(r.erotiseis.map(([k], j) => [k, !!(i & (1 << j))]));
       D.applyRules(c);
       const docs = D.ordered(c);
+      if (!c.apantiseis.syllipsi) {
+        assert.ok(!docs.some(d=>D.requiresArrest(d.docId)));
+        assert.ok(!D.questions(r,c.apantiseis).some(([k])=>["katasxesi","apodosi"].includes(k)));
+      }
       assert.equal(docs.some(d => D.entry(c, d).protypo === "dikaiomata"), !!D.answers(c).gnostos);
       const extras = D.attachmentChoices(c);
       assert.equal(new Set(extras.map(x => x.titlos)).size, extras.length);

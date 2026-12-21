@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-xDZooGn5gI2/qy+KKmvRPlcdWhr+Ql27BNIu2Ei5qTs=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-y8hGu5NYNnUe4y7z3uPCFbnoVRPkoOsgJpgcLO3Tqbc=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-76WvfAy8/sDdQFeLcm2f9tm6WXc08/BcKRKc9NOcSh8=' 'sha256-E186QXw2Wla31LZXv2OdqlfVeX8UrVcLvDGW0bUUdyY=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-0H3rkO96i0V++9fHTAW3VDe1g9cSsZTx73QsmHFeJ4c='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-hPn2VtkFq18CQKcwrHAdlH8wSS1Y4cF7RvY5HTekmUE=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-ZWP/Au/n9mCGCX6rTn0ye5w9TmOxaKE/nv7cDgbJr0M=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-pa+mm1DkdOMafffVC46hZ2VywiwSgP1RygY1/pGSZPk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -7102,6 +7102,7 @@ window.D = {};
       if (key in c) c[key] = (Array.isArray(c[key]) ? c[key] : []).filter(obj);
     }
     D.palia(c);
+    D.syncArrest(c);
     D.bindSources(c);
     return c;
   };
@@ -7800,6 +7801,7 @@ window.D = {};
   /** Φτιάχνει ένα έγγραφο. Επιστρέφει {blob} ή {diff: [διαφορές]}. Με διαφορές δεν υπάρχει αρχείο για παράδοση. */
   D.produce = async function (c, doc) {
     const def = D.docDef(c, doc), stop = D.check(c).filter((x) => x.doc === doc.uid && x.kind === "stop").map((x) => x.text);
+    if (!D.canInclude(c,doc.docId)) return {diff:["Δεν έχει δηλωθεί σύλληψη."]};
     if (!def || stop.length) return { diff: stop.length ? stop : ["Δεν υπάρχει πρότυπο."] };
     const d = await D.docOf(def), values = D.points(c, doc, def).map((x) => x.text), out = await D.fillTemplate(d, values), diff = await D.compare(d.bytes, out, values);
     return diff.length ? { diff } : { blob: new Blob([out], { type: MIME }) };
@@ -7894,6 +7896,7 @@ window.D = {};
     if (home && !c.docs.some((d) => d.docId === doc.docId)) c.gone = [...new Set((Array.isArray(c.gone) ? c.gone : []).concat(doc.docId))];
   };
   D.addDoc = function (c, docId) {
+    if (!D.canInclude(c,docId)) return null;
     const d = D.newDoc(docId); c.docs.push(d);
     if (Array.isArray(c.gone)) c.gone = c.gone.filter((id) => id !== docId);
     return d;
@@ -7922,9 +7925,9 @@ window.D = {};
   "use strict";
   const R = (window.KATALOGOS && window.KATALOGOS.periptoseis) || [];
   D.rule = (c) => R.find((x) => x.adikima === c.category) || null;
-  D.answers = (c) => { const a = Object.assign({}, c.apantiseis && typeof c.apantiseis === "object" ? c.apantiseis : {}); const r = D.rule(c); if (a.syllipsi || (r && !r.erotiseis.some((q) => q[0] === "gnostos"))) a.gnostos = true; if (!a.katasxesi) a.apodosi = false; return a; };
+  D.answers = (c) => { const a = Object.assign({}, c.apantiseis && typeof c.apantiseis === "object" ? c.apantiseis : {}); const r = D.rule(c); if (a.syllipsi || (r && !r.erotiseis.some((q) => q[0] === "gnostos"))) a.gnostos = true; if (!a.syllipsi) a.katasxesi = false; if (!a.katasxesi) a.apodosi = false; return a; };
   /** Ερωτήσεις που έχουν νόημα τώρα: με σύλληψη ο δράστης είναι γνωστός, και χωρίς κατάσχεση δεν υπάρχει τι να αποδοθεί. */
-  D.questions = (r, a) => r.erotiseis.filter(([k]) => !(k === "gnostos" && a.syllipsi) && !(k === "apodosi" && !a.katasxesi));
+  D.questions = (r, a) => r.erotiseis.filter(([k]) => !(k === "gnostos" && a.syllipsi) && !(k === "katasxesi" && !a.syllipsi) && !(k === "apodosi" && (!a.syllipsi || !a.katasxesi)));
   const fits = (L, a) => L.every((k) => (k[0] === "!" ? !a[k.slice(1)] : a[k] === true));
   D.paperRank = (entry) => {
     const k = entry && entry.protypo;
@@ -7963,6 +7966,20 @@ window.D = {};
   // Οι παραπομπές συνδέονται με το συγκεκριμένο αντίγραφο της έκθεσης.
   D.docKind = (c, d) => D.entry(c, d)?.protypo || "";
   D.needsSeizure = (c, d) => ["apodosi", "nark_gnostopoiisi"].includes(D.docKind(c, d));
+  D.requiresArrest = id => /\/(katasxesi|apodosi|nark_gnostopoiisi)$/.test(id);
+  D.canInclude = (c,id) => !D.requiresArrest(id) || c.single || !!D.answers(c).syllipsi;
+  // Διατήρηση στοιχείων από παλιές υποθέσεις και χειροκίνητες προσθήκες.
+  D.syncArrest = c => {
+    for (const d of c.docs) {
+      if (!D.canInclude(c,d.docId)) {
+        if (d.on) d.pausedForArrest = true;
+        d.on = false;
+      } else if (d.pausedForArrest) {
+        if (d.cheiro || !D.rule(c)) d.on = true;
+        delete d.pausedForArrest;
+      }
+    }
+  };
   D.seizures = c => c.docs.filter(d => d.on && D.docKind(c, d) === "katasxesi" && D.docDef(c, d));
   D.dateOf = (c, d) => D.val(c, d, D.byId.get("time.doc_date"), null);
   D.sourceDate = (c, d) => {
@@ -8009,6 +8026,13 @@ window.D = {};
     const problems = [];
     const stop = (doc, key, text) => problems.push({kind:"stop", doc:doc.uid, place:D.docTitle(c,doc), key, text});
     const docs = D.ordered(c), covers = docs.filter(d => D.docKind(c,d).startsWith("diavivastiko_"));
+    const unsigned = D.seizures(c).filter(d => D.empty(D.val(c,d,D.byId.get("arrest.who"),null)));
+    if (unsigned.length) {
+      const affected = docs.filter(d=>D.needsSeizure(c,d) && unsigned.some(s=>s.uid===d.seizure));
+      for (const d of [...unsigned,...covers,...affected]) {
+        stop(d,"c|arrest.who","Συμπλήρωσε τον συλλαβόντα που υπογράφει την έκθεση παράδοσης και κατάσχεσης.");
+      }
+    }
     for (const d of docs) {
       if (!D.needsSeizure(c,d)) continue;
       const key = "source|" + d.uid, date = D.sourceDate(c,d);
@@ -8066,6 +8090,7 @@ window.D = {};
   D.applyRules = function (c) {
     const r = D.rule(c); if (!r) return;
     for (const d of c.docs) { const e = r.eggrafa.find((x) => x.id === d.docId); if (e && !d.cheiro) { d.on = D.needed(c, e); delete d.aside; } }
+    D.syncArrest(c);
     D.bindSources(c);
   };
   // Η αναίρεση ακολουθεί τις τρέχουσες απαντήσεις και διατηρεί τα συμπληρωμένα πεδία.
@@ -9232,14 +9257,17 @@ window.D = {};
     const titleOf = (e) => (D.templates.find((x) => x.id === e.id) || { title: e.id }).title;
     const base = new Set(docsNow().map(titleOf));      // με τον τίτλο: το ίδιο έγγραφο έχει άλλο πρότυπο με και χωρίς σύλληψη
     const rows = q.erotiseis.map(([k, t, why]) => {
-      const box = h("input", { type: "checkbox", role: "switch", checked: !!a[k], class: "diakoptis", onchange: () => { a[k] = box.checked; draw(); } }), word = h("span", { class: "er-nai", "aria-hidden": "true" });
+      const box = h("input", { type: "checkbox", role: "switch", checked: !!a[k], class: "diakoptis", onchange: () => { a[k] = box.checked;
+        if (!a.syllipsi) a.katasxesi = false;
+        if (!a.katasxesi) a.apodosi = false;
+        draw(); } }), word = h("span", { class: "er-nai", "aria-hidden": "true" });
       return { k, box, word, el: h("label", { class: "er" + (k === "apodosi" ? " er-mesa" : "") }, h("span", { class: "er-keimeno" }, h("span", { class: "er-titlos" }, t), why && h("small", {}, why)), word, box) };
     });
     /** Δεξιά φαίνεται αμέσως ποια έγγραφα βγαίνουν. Με «+» όσα έφεραν οι απαντήσεις. */
     let previousTitles;
     const draw = () => {
       const on = D.questions(q, a).map((x) => x[0]), L = docsNow();
-      for (const r of rows) { r.el.hidden = !on.includes(r.k); r.word.textContent = r.box.checked ? "Ναι" : "Όχι"; }
+      for (const r of rows) { r.box.checked = !!a[r.k]; r.el.hidden = !on.includes(r.k); r.word.textContent = r.box.checked ? "Ναι" : "Όχι"; }
       total.textContent = L.length === 1 ? "1 έγγραφο" : L.length + " έγγραφα";
       const titles = L.map(titleOf);
       docs.replaceChildren(...titles.map(title => {
@@ -9586,18 +9614,22 @@ window.D = {};
     if (ok) { d.free[field]=text.value.trim(); linkedChange(c); }
   }
   function caseView() {
+    D.syncArrest(V.c);
     D.bindSources(V.c);
     const c = V.c, q = D.rule(c), a = D.answers(c), marks = [], L = good(c);
     const start = () => L.find((d) => /\/syllipsi$/.test(d.docId)) || L.find((d) => /\/(\w*enorki|apati_minysi)$/.test(d.docId)) || L[0] || null, doc = L.find((d) => d.uid === V.doc) || start();
     V.doc = doc ? doc.uid : null;
     const title = h("input", { class: "ttitlos", "aria-label": "Τίτλος υπόθεσης", autocomplete: "off", maxlength: 120, value: c.title, oninput: (e) => { c.title = e.target.value.trim() || "Χωρίς τίτλο"; V.dirty = true; paintState(); }, onblur: (e) => (e.target.value = c.title) });
-    const answer = (k, v) => { c.apantiseis = Object.assign({}, c.apantiseis, { [k]: v }); if (k === "gnostos" && !v) c.apantiseis.syllipsi = false; D.applyRules(c); people(c); V.dirty = true; V.ask = true; render(); document.querySelector('.plai input[data-k="' + k + '"]')?.focus({ preventScroll: true }); };
+    const answer = (k, v) => { c.apantiseis = Object.assign({}, c.apantiseis, { [k]: v }); if (k === "gnostos" && !v) c.apantiseis.syllipsi = false;
+      if (!c.apantiseis.syllipsi) c.apantiseis.katasxesi = false;
+      if (!c.apantiseis.katasxesi) c.apantiseis.apodosi = false;
+      D.applyRules(c); people(c); V.dirty = true; V.ask = true; render(); document.querySelector('.plai input[data-k="' + k + '"]')?.focus({ preventScroll: true }); };
     const pick = (d, to) => {
       if (doc && doc !== d) positions.set(doc.uid, window.scrollY);
       if (to) positions.delete(d.uid);
       V.doc = d.uid; V.goto = to || null; render(); window.scrollTo(0, 0);
     };
-    const off = c.docs.filter((d) => { const e = !d.on && D.docDef(c, d) && D.entry(c, d); return e && (e.proairetiko || (d.cheiro && D.needed(c, e))); }), later = D.reminders(c), total = h("p", { class: "synolo", role: "status" }), pbarFill = h("div", { class: "proodos-bar" });
+    const off = c.docs.filter((d) => { const e = !d.on && D.canInclude(c,d.docId) && D.docDef(c, d) && D.entry(c, d); return e && (e.proairetiko || (d.cheiro && D.needed(c, e))); }), later = D.reminders(c), total = h("p", { class: "synolo", role: "status" }), pbarFill = h("div", { class: "proodos-bar" });
     const roles = D.roles.filter((r) => c.roles[r].length && L.some((d) => D.spots(D.docDef(c, d)).some((pt) => pt.field && D.prefix(pt.field) === r)));
     const choices = D.attachmentChoices(c);
     const notes = later.filter(x => !x.attachmentOnly);
@@ -9626,7 +9658,7 @@ window.D = {};
         if (!e.target.value) return;
         const d = D.addDoc(c, e.target.value); d.cheiro = true; V.dirty = true; people(c); pick(d, "first");
       } }, h("option", { value: "" }, "Όλα τα πρότυπα Word…"),
-        D.categories().map(k => h("optgroup", { label: k }, D.templates.filter(t => t.category === k).map(t => h("option", { value: t.id }, t.title)))))));
+        D.categories().map(k => h("optgroup", { label: k }, D.templates.filter(t => t.category === k && D.canInclude(c,t.id)).map(t => h("option", { value: t.id }, t.title)))))));
     const aside = h("aside", { class: "plai" },
       !c.single && q && h("details", { class: "karta", open: V.ask, ontoggle: (e) => (V.ask = e.target.open) }, h("summary", {}, h("span", {}, answerSummary(q, a)), ico("down", "chev")),
         askList(q, a, answer),
@@ -9815,7 +9847,7 @@ window.D = {};
   /** Τι πρέπει να ξέρει ο χρήστης πριν βγουν έγγραφα. Επιστρέφει όσα μπορούν να βγουν ή null. */
   async function sure(list) {
     const c = V.c, all = D.check(c), ids = new Set(list.map((d) => d.uid)), stop = all.filter((x) => x.kind === "stop" && ids.has(x.doc)), ok = list.filter((d) => !stop.some((x) => x.doc === d.uid));
-    const links = stop.filter(x => /^(source|filing)\|/.test(x.key));
+    const links = stop.filter(x => x.key === "c|arrest.who" || /^(source|filing)\|/.test(x.key));
     if (links.length) {
       await dialog("Έλεγξε τις συνδέσεις πριν από τη λήψη", issueLinks([...new Map(links.map(x=>[x.key,x])).values()]), [["Κλείσιμο",null,"kyrio"]]);
       return null;
