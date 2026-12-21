@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-hPn2VtkFq18CQKcwrHAdlH8wSS1Y4cF7RvY5HTekmUE=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-ZWP/Au/n9mCGCX6rTn0ye5w9TmOxaKE/nv7cDgbJr0M=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-NjZRzrVjAk167p7P3yLh9mtWTO8miOMgL5oGr/s29bM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-hPn2VtkFq18CQKcwrHAdlH8wSS1Y4cF7RvY5HTekmUE=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-ZWP/Au/n9mCGCX6rTn0ye5w9TmOxaKE/nv7cDgbJr0M=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-EeA84IqYyQikshMDDyk0ZPxkM2UYfVBc1M8uhlp4SWE='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -679,6 +679,7 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   document.documentElement.dataset.theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 })();
 </script>
+<script id="originals" type="application/json">[]</script>
 </head>
 <body>
 <a class="skip" href="#kyrio">Μετάβαση στο περιεχόμενο</a>
@@ -9081,28 +9082,74 @@ window.D = {};
     Object.assign(V,{c,doc:d.uid,view:"case",dirty:false,at:null,ask:false,setup:null});
     render(); $("kyrio").focus();
   }
+  let originals, libraryMode = "original";
+  function originalLibrary() {
+    originals ??= JSON.parse($("originals").textContent).map(([path,data])=>({path,data}));
+    const picker=h("input",{type:"file",hidden:true,onchange:()=>{
+      const files=Array.from(picker.files).filter(f=>/\.docx?$/i.test(f.name) && !f.name.startsWith("~"));
+      if (!files.length) return toast("Δεν βρέθηκαν έγγραφα Word.",true);
+      originals=files.map(file=>({path:file.webkitRelativePath.split("/").slice(1).join("/"),file}));
+      render();
+    }});
+    picker.webkitdirectory=true;
+    const search=h("input",{type:"text",placeholder:"Τίτλος, κωδικός ή φάκελος","aria-label":"Αναζήτηση πρωτοτύπου",oninput:draw});
+    const grid=h("div",{class:"ad-grid"});
+    async function download(entry) {
+      let file=entry.file;
+      if (!file) {
+        const bytes=Uint8Array.from(atob(entry.data),c=>c.charCodeAt(0));
+        const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        file=new Blob([await new Response(stream).arrayBuffer()],{type:"application/msword"});
+      }
+      S.download(file,entry.path.split("/").pop());
+    }
+    function draw() {
+      const words=D.norm(search.value).split(/\s+/);
+      const cards=originals.filter(o=>words.every(w=>D.norm(o.path).includes(w))).map(o=>{
+        const parts=o.path.split("/"), title=parts.pop().replace(/\.docx?$/i,"").trim();
+        return h("button",{type:"button",class:"ad-karta",title:"Λήψη πρωτοτύπου Word",onclick:()=>trying(()=>download(o))},
+          h("span",{class:"ad-karta-titlos"},title),h("span",{class:"ad-karta-arthro"},parts.join(" / ")),ico("dl","paper-symbol"));
+      });
+      grid.replaceChildren(...cards);
+      if (!cards.length) grid.append(h("p",{class:"ad-empty"},"Δεν βρέθηκε έγγραφο."));
+    }
+    draw();
+    return [h("div",{class:"case-tools"},picker,
+      originals.length>0 && search,
+      h("button",{type:"button",class:"btn",onclick:()=>picker.click()},originals.length?"Αλλαγή φακέλου εντύπων":"Επιλογή φακέλου «ΕΝΤΥΠΑ ΠΡΟΑΝΑΚΡΙΣΗΣ»")),
+      originals.length ? h("p",{},"Επίλεξε πρωτότυπο για λήψη. Για εκτύπωση ή PDF άνοιξέ το στο Word και πάτησε Ctrl + P.") :
+        h("p",{},"Διάλεξε τον φάκελο με τα πρωτότυπα Word. Τα αρχεία μένουν στον υπολογιστή σου."),
+      originals.length>0 && grid];
+  }
   async function previewBlank(defs) {
-    const def=defs[0], original=await D.docOf(def), values=D.blankValues(def);
-    const frame=h("div",{class:"paper-fit"}, D.paper(original, i=>values[i]));
+    const def=defs[0], worksheet=D.worksheets.includes(def);
+    if (!worksheet && defs.length===1) return singleDocument(def);
+    const original=worksheet && await D.docOf(def), values=worksheet && D.blankValues(def);
+    const frame=worksheet && h("div",{class:"paper-fit"}, D.paper(original, i=>values[i]));
     const category=selectField("Αδίκημα για ηλεκτρονική συμπλήρωση", [["","Διάλεξε αδίκημα…"],...defs.map(t=>[t.id,t.category])],"");
     const panel=h("dialog",{class:"blank-preview","aria-label":def.title},
       h("div",{class:"case-tools"},h("strong",{},def.title),
         h("button",{type:"button",class:"btn",onclick:()=>panel.close()},"Κλείσιμο")),
       h("div",{class:"case-tools"},
-        h("button",{type:"button",class:"btn",onclick:()=>window.print()},"Εκτύπωση κενού / PDF"),
-        h("button",{type:"button",class:"btn",onclick:()=>trying(async()=>S.download(await D.blankWord(def),D.fileName(def.title)+" - κενό.docx"))},"Κενό Word"),
+        worksheet && h("button",{type:"button",class:"btn",onclick:()=>window.print()},"Εκτύπωση κενού / PDF"),
+        worksheet && h("button",{type:"button",class:"btn",onclick:()=>trying(async()=>S.download(await D.blankWord(def),D.fileName(def.title)+" - κενό.docx"))},"Κενό Word"),
         defs.length>1 && category.node,
         h("button",{type:"button",class:"btn kyrio",onclick:()=>{
           const chosen=defs.length===1 ? def : defs.find(t=>t.id===category.input.value);
           if (!chosen) { category.input.required=true; category.input.reportValidity(); return; }
           panel.close(); singleDocument(chosen);
         }},"Συμπλήρωση")),
-      h("div",{class:"blank-sheet"},frame));
+      worksheet && h("div",{class:"blank-sheet"},frame));
     const fit=()=>D.fitPaper(frame);
     panel.addEventListener("close",()=>{window.removeEventListener("resize",fit);panel.remove();});
-    document.body.append(panel); panel.showModal(); fit(); window.addEventListener("resize",fit);
+    document.body.append(panel); panel.showModal(); if (!worksheet) return; fit(); window.addEventListener("resize",fit);
   }
   function paperLibrary(loss) {
+    const heading=!loss && [h("h1",{},"Μεμονωμένα έγγραφα"),
+      h("div",{class:"case-tools"},[["original","Πρωτότυπα Word"],["fill","Ηλεκτρονική συμπλήρωση"]].map(([mode,label])=>
+        h("button",{type:"button",class:"btn"+(libraryMode===mode?" kyrio":""),"aria-pressed":String(libraryMode===mode),
+          onclick:()=>{libraryMode=mode;render();}},label)))];
+    if (!loss && libraryMode==="original") return h("section",{class:"library"},heading,originalLibrary());
     const groups=new Map();
     for (const t of loss ? D.worksheets : D.templates) {
       const key=t.etoimo ? t.id.split("/").at(-1) : t.id;
@@ -9126,8 +9173,8 @@ window.D = {};
       if (!results.length) grid.append(h("p",{class:"ad-empty"},"Δεν βρέθηκε έγγραφο."));
     }
     draw();
-    return h("section",{class:"library"},h("h1",{},loss?"Απώλειες και ανευρέσεις":"Μεμονωμένο έγγραφο"),
-      h("p",{},loss?"Βοηθητικά φύλλα καταγραφής για συμπλήρωση ή εκτύπωση. Δεν αποτελούν επίσημες δηλώσεις.":"Διάλεξε έντυπο για προεπισκόπηση, κενό Word ή συμπλήρωση."),
+    return h("section",{class:"library"},loss?h("h1",{},"Απώλειες και ανευρέσεις"):heading,
+      h("p",{},loss?"Βοηθητικά φύλλα καταγραφής για συμπλήρωση ή εκτύπωση. Δεν αποτελούν επίσημες δηλώσεις.":"Διάλεξε πρότυπο της εφαρμογής για συμπλήρωση."),
       !loss && search,grid);
   }
   function crimeBox(cats, folder, archive) {
