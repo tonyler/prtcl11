@@ -100,7 +100,11 @@ async function checkForms() {
     };
     const tags = await text(D.tagValues(def));
     assert.match(tags, /ΥΠΟΔΕΙΓΜΑ 4/);
-    assert.match(await text(D.blankValues(def)), /Δ\/ΝΣΗ ΑΣΤΥΝ\. ΚΟΡΙΝΘΙΑΣ/);
+    assert.match(await text(D.blankValues(def)), /ΤΑΧ\. Δ\/ΝΣΗ/);
+    // τα στοιχεία της υπηρεσίας (ypiresies/*.json) φτάνουν σε κάθε νέο έγγραφο
+    const station = await text(D.blankValues(def));
+    for (const k of ["Διεύθυνση", "Οδός", "Τηλέφωνο", "Διοικητής"]) if (YPIRESIA[k]) assert.ok(station.includes(YPIRESIA[k]), k);
+    assert.equal(D.val(c, d, D.byId.get("place.report_in")), YPIRESIA["Στην πόλη"]);
     assert.match(tags, /\[Ονοματεπώνυμο\]/);
     assert.match(tags, /Ν\. 1599\/86/);
     for (const f of D.docFields(def)) if (f.id.startsWith("dilosi.")) assert.ok(f.odigia, f.id);
@@ -119,7 +123,7 @@ async function checkForms() {
     const done = await text(D.points(c, d, def).map(x => x.text));
     assert.match(done, /Η ΔΗΛΟΥΣΑ/);
     assert.match(done, /09:05’/);
-    assert.match(done, /Κιάτο, 21-12-2026/);
+    assert.ok(done.includes(YPIRESIA["Πόλη"] + ", 21-12-2026"));
     assert.match(done, new RegExp("ΑΝΕΥΡΕΣΗΣ" + (def.id.endsWith("apoleia") ? "[^Α-Ω]*ΑΠΩΛΕΙΑ" : "[^Α-Ω]*ΑΝΕΥΡΕΣΗ")));
     d.values["dilosi.onoma"] = "ΔΟΚΙΜΗΣ Γεώργιος";
     assert.equal(D.points(c, d, def).filter(x => x.text === "Ο ΔΗΛΩΝ").length, 1);

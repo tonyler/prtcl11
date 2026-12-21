@@ -4,6 +4,8 @@
 # Εξαίρεση: κενά έντυπα, ελεγμένα ένα προς ένα και χωρίς ονόματα συντακτών
 !entypa/**/*.doc
 !entypa/**/*.DOC
+!entypa/**/*.docx
+!entypa_protypa/**/*.docx
 *.docx
 *.pdf
 *.protypo
