@@ -92,6 +92,10 @@ async function checkForms() {
       const bytes = await D.fillTemplate(await D.docOf(def), values);
       const xml = new TextDecoder().decode((await D.unzip(bytes)).find(f => f.name === "word/document.xml").data);
       assert.deepEqual(["tbl", "tr", "tc"].map(tag => xml.split("<w:" + tag + ">").length - 1), [3, 18, 45], def.id);
+      // κάθε γεμάτο κελί των δύο πινάκων στοιχείων, εκτός από την περιγραφή, είναι κεντραρισμένο χωρίς κενά γύρω
+      const cells = xml.match(/<w:tbl>[\s\S]*?<\/w:tbl>/g).slice(1).join("").match(/<w:tc>[\s\S]*?<\/w:tc>/g).filter(x => x.replace(/<[^>]+>/g, "").trim());
+      const loose = cells.filter(x => !/<w:vAlign w:val="center"\/>/.test(x) || !(x.match(/<w:p[ >][\s\S]*?<\/w:p>/g).every(p => /<w:jc w:val="center"\/>/.test(p) && !/^\s|\s$/.test(p.replace(/<[^>]+>/g, "")))));
+      assert.ok(loose.length <= 1, loose.map(x => x.replace(/<[^>]+>/g, "")).join(" | "));
       return xml.replace(/<[^>]+>/g, "");
     };
     const tags = await text(D.tagValues(def));

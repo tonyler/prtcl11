@@ -235,6 +235,46 @@ def keli_fylaxis(xml):
     return xml[:end] + "<w:t>ΦΥΛΑΞΗ ΕΔΩ</w:t>" + xml[end:]
 
 
+def kentrare(xml, points):
+    """Δήλωση απώλειας: τα κελιά κεντράρονται πραγματικά, όχι με κενά που ταίριαζαν μόνο στις παλιές τιμές.
+
+    Μένουν όπως είναι ο πρώτος πίνακας (στοιχεία εντύπου) και η περιγραφή, που είναι συνεχές κείμενο.
+    """
+    keimeno = lambda p: "".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", p))  # noqa: E731
+
+    def paragrafos(m):
+        p = m[0]
+        ts = list(re.finditer(r"(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)", p))
+        new = [t[2] for t in ts]
+        for seq, strip in ((range(len(new)), str.lstrip), (range(len(new) - 1, -1, -1), str.rstrip)):
+            for i in seq:
+                new[i] = strip(new[i])
+                if new[i]:
+                    break
+        for t, s in reversed(list(zip(ts, new))):
+            p = p[:t.start(2)] + s + p[t.end(2):]
+        ppr = re.search(r"<w:pPr>.*?</w:pPr>", p, re.S)[0]
+        neo = re.sub(r"<w:(?:ind|jc)\b[^>]*/>", "", ppr)
+        at = neo.find("<w:rPr>")
+        at = at if at >= 0 else neo.index("</w:pPr>")
+        return p.replace(ppr, neo[:at] + '<w:jc w:val="center"/>' + neo[at:], 1)
+
+    def keli(m):
+        c = m[0]
+        fields = [points[int(n)].get("field") for n in re.findall("\ue5d0(\\d+)\ue5d1", c)]
+        if "dilosi.ti" in fields or not keimeno(c).strip():
+            return c
+        c = re.sub(r"<w:p\b.*?</w:p>", lambda p: paragrafos(p) if keimeno(p[0]).strip() else "", c, flags=re.S)
+        return c.replace("</w:tcPr>", '<w:vAlign w:val="center"/></w:tcPr>', 1)
+
+    tables = list(re.finditer(r"<w:tbl>.*?</w:tbl>", xml, re.S))
+    assert len(tables) == 3
+    for t in reversed(tables[1:]):
+        assert "<w:vAlign" not in t[0]
+        xml = xml[:t.start()] + re.sub(r"<w:tc>.*?</w:tc>", keli, t[0], flags=re.S) + xml[t.end():]
+    return xml
+
+
 def simeiose(key, spec, koina):
     z = zipfile.ZipFile(os.path.join(ERGASIA, "docx", spec["pigi"] + ".docx"))
     parts = katharise({n: z.read(n) for n in z.namelist()})
@@ -318,6 +358,8 @@ def simeiose(key, spec, koina):
         x = re.sub(r"<w:t>(\s[^<]*|[^<]*\s)</w:t>", r'<w:t xml:space="preserve">\1</w:t>', x)
         if n == "word/document.xml":
             x = witness_table(key, signatures(key, columns(key, x, points), points))
+            if key.startswith("dilosi_"):
+                x = kentrare(x, points)
             if key == "dikaiomata":
                 x = receipt(x)
             if key == "akinitopoiisi":
