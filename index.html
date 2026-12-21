@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-qCAUOHNDqWMa0nziS5nUu7Eqwnr8xkJT+l95s5oJLXo=' 'sha256-c0D1qQJNRUKAFKZQTvXzv9UOrPahTJ7mhxFO0LzcW9M=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-Zj8jtj1JSufzprFqtPGtHyKTsopC1HGG1YaW4Ed3CSU=' 'sha256-DVoBdUrlao16KFCPRJUQi66TFsj9mgzUoUoiP9h/iT8=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-oz7gpsKoauTduymIIcr75IkHhC+Dy3cFaq9SvG3MYQQ=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-SAKKw6XUK58bMjZ26/a6PlzKSdp2WLqsuxwT0ZRoY2g=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-CqA7vP3K/MXywGixuL6IR9Skbx1RrebtDuCm+0urlxY='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-qCAUOHNDqWMa0nziS5nUu7Eqwnr8xkJT+l95s5oJLXo=' 'sha256-c0D1qQJNRUKAFKZQTvXzv9UOrPahTJ7mhxFO0LzcW9M=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-Zj8jtj1JSufzprFqtPGtHyKTsopC1HGG1YaW4Ed3CSU=' 'sha256-DVoBdUrlao16KFCPRJUQi66TFsj9mgzUoUoiP9h/iT8=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-oz7gpsKoauTduymIIcr75IkHhC+Dy3cFaq9SvG3MYQQ=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-SAKKw6XUK58bMjZ26/a6PlzKSdp2WLqsuxwT0ZRoY2g=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-G4cFQGu7oBuYSpfjLHmmk//dTOxYtJ2KqOLBRiyfS18='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -663,6 +663,9 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
 .paper-symbol { position:absolute; left:1.1rem; }
 @media screen {
   .blank-preview { width:min(900px,96vw); max-height:92dvh; overflow:auto; }
+  .blank-preview .blank-head { position:sticky; top:0; z-index:5; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; margin-top:0; background:inherit; }
+  .blank-x { flex:none; width:44px; height:44px; margin-right:-10px; border:0; border-radius:10px; background:none; color:inherit; font-size:20px; line-height:1; cursor:pointer; }
+  .blank-x:hover { background:color-mix(in srgb, currentColor 10%, transparent); }
   .fyllo .grammi > .enomeno { position: relative; z-index: 1; contain: size; }      /* το κείμενο απλώνεται στις από κάτω γραμμές, δεν ψηλώνει την πρώτη */
   .blank-sheet { background:white; padding:.5rem; }
 }
@@ -9417,11 +9420,10 @@ window.D = {};
     const frame=worksheet && h("div",{class:"paper-fit"}, D.paper(original, i=>form && values[i][0]==="["?h("span",{class:"leipei"},values[i].slice(1,-1)):values[i]));
     const category=selectField("Αδίκημα για ηλεκτρονική συμπλήρωση", [["","Διάλεξε αδίκημα…"],...defs.map(t=>[t.id,t.category])],"");
     const panel=h("dialog",{class:"blank-preview","aria-label":def.title},
-      h("div",{class:"case-tools"},h("strong",{},def.title),
-        h("button",{type:"button",class:"btn",onclick:()=>panel.close()},"Κλείσιμο")),
+      h("div",{class:"case-tools blank-head"},h("strong",{},def.title),
+        h("button",{type:"button",class:"blank-x","aria-label":"Κλείσιμο",title:"Κλείσιμο",onclick:()=>panel.close()},"✕")),
       h("div",{class:"case-tools"},
         worksheet && !form && h("button",{type:"button",class:"btn",onclick:()=>window.print()},"Εκτύπωση κενού / PDF"),
-        form && h("button",{type:"button",class:"btn",onclick:()=>trying(async()=>S.download(await D.blankWord(def,values),D.fileName(def.title)+" - με ετικέτες.docx"))},"Word με ετικέτες"),
         worksheet && h("button",{type:"button",class:"btn",onclick:()=>trying(async()=>S.download(await D.blankWord(def),D.fileName(def.title)+" - κενό.docx"))},"Κενό Word"),
         defs.length>1 && category.node,
         h("button",{type:"button",class:"btn kyrio",onclick:()=>{
