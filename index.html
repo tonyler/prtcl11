@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-hPn2VtkFq18CQKcwrHAdlH8wSS1Y4cF7RvY5HTekmUE=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-ZWP/Au/n9mCGCX6rTn0ye5w9TmOxaKE/nv7cDgbJr0M=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-CubIGjF2j6XQXbG50bJDlAaGPYYZlBR4fFGXITXrupM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-hPn2VtkFq18CQKcwrHAdlH8wSS1Y4cF7RvY5HTekmUE=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-ZWP/Au/n9mCGCX6rTn0ye5w9TmOxaKE/nv7cDgbJr0M=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-NjZRzrVjAk167p7P3yLh9mtWTO8miOMgL5oGr/s29bM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -604,9 +604,7 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .view-enter .cover .folio-art span { animation: unfold .55s cubic-bezier(.2,.8,.2,1); }
 }
 
-.index-tools .case-tools .portable { display:inline-flex; margin:0; }
-.recent, .case-tools { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin:.75rem 0; }
-.recent button { border:1px solid var(--grammi); border-radius:1rem; padding:.42rem .7rem; background:var(--apalo); color:var(--tonos); }
+.case-tools { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin:.75rem 0; }
 .field-list { display:grid; gap:1rem; margin-block:1rem; }
 .field-list .field-row { display:grid; min-width:0; gap:.35rem; font-size:1rem; }
 .field-list [data-seg] { padding:.7rem; min-height:46px; background:var(--karta); border:1px solid var(--pedio-grammi); border-radius:10px; white-space:pre-wrap; overflow-wrap:anywhere; cursor:pointer; }
@@ -641,12 +639,24 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
 .record-fields .filtro { display:grid; gap:.3rem; min-width:0; }
 .record-fields select { width:100%; min-width:0; }
 .plai .add-word { overflow-wrap:anywhere; }
-.home-sections { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; margin:.8rem 0 1.15rem; }
-.route { background:var(--karta); display:flex; gap:.65rem; align-items:center; min-height:64px; text-align:left; border:1px solid var(--grammi); border-radius:14px; padding:.7rem; font-size:.96rem; font-weight:600; color:var(--keimeno); }
-.route .ico, .paper-symbol { color:var(--tonos); width:1.55rem; height:1.55rem; flex:none; }
-.route[aria-pressed=true] { background:#38213f; color:#fff5e8; }
-.route[aria-pressed=true] .ico { color:#ffb18e; }
-.route:hover { border-color:var(--tonos); }
+#kefalida:has(.home-sections) { flex-wrap:wrap; }
+.home-sections { display:flex; align-items:center; gap:.25rem; }
+.route { position:relative; display:flex; align-items:center; justify-content:center; gap:.45rem; min-height:44px;
+  padding:.55rem .8rem; color:var(--sigano); background:transparent; border:0; border-radius:9px;
+  font:inherit; font-size:.92rem; font-weight:600; text-decoration:none; transition:background-color .2s,color .2s; }
+.route .ico, .paper-symbol { color:var(--tonos); width:1.2rem; height:1.2rem; flex:none; }
+.route:hover, .route[aria-pressed=true] { color:var(--tonos); background:var(--apalo); }
+.route-line { position:absolute; bottom:0; inset-inline:.7rem; height:3px; border-radius:3px; background:currentColor; transform-origin:left; }
+@media(max-width:1199px) {
+  .home-sections { order:5; width:100%; justify-content:center; }
+  .route { padding-inline:.5rem; }
+}
+@media(max-width:700px) {
+  .route { color:#fff5ea; }
+  .route .ico { color:#ffb18e; }
+  .route:hover, .route[aria-pressed=true] { background:#503657; color:#ffb18e; }
+}
+@media(prefers-reduced-motion:reduce) { .route { transition:none; } }
 .library { display:grid; gap:1rem; }
 .library h1 { font:500 2rem Georgia,serif; }
 .library input { max-width:32rem; }
@@ -656,7 +666,8 @@ h2.meros { margin: .4rem 0 -.3rem; color: var(--sigano); font-size: 1rem; overfl
   .blank-sheet { background:white; padding:.5rem; }
 }
 @media(max-width:850px) {
-  .home-sections { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-sections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-sections a { grid-column:1/-1; }
   .route { font-size:.87rem; gap:.4rem; padding:.55rem; overflow-wrap:anywhere; }
   .route .ico { width:1.2rem; height:1.2rem; }
 }
@@ -8848,6 +8859,7 @@ window.D = {};
     const dark = document.documentElement.dataset.theme === "dark";
     $("kefalida").replaceChildren(
       h("span", { class: "marka" }, h("span", { class: "marka-sima" }, ico("doc")), "Δικογραφίες"),
+      ...(V.view === "home" ? [homeSections()] : []),
       h("div", { class: "fakelos" }, S.root ? [ico("folder"), h("span", { class: "ftext" }, "Φάκελος: ", h("strong", {}, S.root.name)), h("button", { type: "button", class: "apla", onclick: pickFolder }, "Αλλαγή")] : null),
       ...(ADMIN ? [V.view === "protypa" || V.view === "protypo"
         ? h("button", { type: "button", class: "apla", onclick: home }, "Αρχική")
@@ -8911,7 +8923,6 @@ window.D = {};
   const home = () => goView("home");
   const COLS = [["title", "Υπόθεση"], ["category", "Κατηγορία"], ["number", "Αριθμός"], ["date", "Συμβάν"], ["first", "Πρώτο πρόσωπο"], ["gaps", "Εκκρεμότητες"], ["modified", "Τελευταία αλλαγή"]];
   const compare = D.collate;
-  const recent = [];
   const positions = new Map();
   let undoDoc = null, formMode = false, sheet = null;
   function resetWorkspace() {
@@ -9034,11 +9045,27 @@ window.D = {};
   const traffic = name => /^(Οδήγηση |Τροχαίο )/.test(name);
   let section = "case";
   function homeSections() {
-    const options = [["case","Νέα δικογραφία","folder"],["paper","Μεμονωμένο έγγραφο","doc"],
-      ["road","Τροχαία συμβάντα","road"],["loss","Απώλειες και ανευρέσεις","search"]];
+    const options = [["case","Νέα δικογραφία","folder"],["paper","Μεμονωμένα έγγραφα","doc"],
+      ["road","Τροχαία","road"],["loss","Απώλειες και ανευρέσεις","search"]];
+    function activate(id) {
+      if (section === id) return;
+      const before = document.querySelector(".route-line").getBoundingClientRect();
+      section = id;
+      V.search = "";
+      render();
+      const line = document.querySelector(".route-line");
+      line.parentElement.focus({preventScroll:true});
+      const after = line.getBoundingClientRect();
+      if (after.width && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        line.animate([{transform:`translate(${before.x-after.x}px,${before.y-after.y}px) scaleX(${before.width/after.width})`},
+          {transform:"none"}], {duration:320, easing:"cubic-bezier(.22,1,.36,1)"});
+      }
+    }
     return h("nav",{class:"home-sections","aria-label":"Επιλογή εργασίας"},options.map(([id,text,icon])=>
       h("button",{type:"button",class:"route",disabled:loading,"aria-pressed":String(id===section),
-        onclick:()=>{section=id; V.search=""; render();}},ico(icon),text)));
+        onclick:()=>activate(id)},ico(icon),text,id===section && h("span",{class:"route-line"}))),
+      h("a",{class:"route",href:appDownload,
+        download:"Dikografies.html",title:"Λήψη εφαρμογής"},ico("dl"),"Λήψη"));
   }
   async function singleDocument(def) {
     if (!(await leave())) return;
@@ -9151,11 +9178,7 @@ window.D = {};
           folderIcon()),
         h("p", { class: "ypogrammi" }, "Διάλεξε αδίκημα για να δεις τα έγγραφα."),
         h("div", { class: "anadik-pedio" }, ico("search", "anadik-ico"), box, clear),
-        recent.length > 0 && h("div", { class: "recent" }, "Πρόσφατα", recent.filter(name => cats.includes(name)).map(name =>
-          h("button", { type: "button", onclick: () => newCase(name) }, name))),
-        h("div", { class: "case-tools" }, h("button", { type:"button", class:"apla", disabled:loading, id:"open-case", onclick:() => pickFiles(".dikografia") }, ico("open"), "Άνοιγμα αρχείου υπόθεσης"),
-          /^https?:$/.test(location.protocol) && h("a", { class:"apla portable", href:"./index.html", download:"Dikografies.html" }, ico("dl"), "Λήψη εφαρμογής για USB"),
-          archive && h("button", { type:"button", class:"apla", onclick:() => $("archive-title").scrollIntoView() }, "Αποθηκευμένες υποθέσεις ↓")), folder),
+        archive && h("div", { class: "case-tools" }, h("button", { type:"button", class:"apla", onclick:() => $("archive-title").scrollIntoView() }, "Αποθηκευμένες υποθέσεις ↓")), folder),
       h("div", { class: "index-results" }, h("div", { class: "index-heading" }, h("h2", {}, "Αδικήματα"), count), none, grid));
   }
 
@@ -9208,7 +9231,6 @@ window.D = {};
       : S.root && h("p", { class: "simeiosi" }, "Δεν υπάρχουν αποθηκευμένες υποθέσεις σε αυτόν τον φάκελο.");
     const E = h("div", { class: "arxiki welcome" },
       loading && h("p", { id: "loading-docs", role: "status" }, "Φόρτωση εγγράφων…"),
-      homeSections(),
       section === "paper" || section === "loss" ? paperLibrary(section==="loss") :
         [cats2.length > 0 && crimeBox(cats2.filter(name => traffic(name)===(section==="road")), folder, archive), empty],
       archive && h("div", { class: "archive-head" },
@@ -9236,8 +9258,6 @@ window.D = {};
   async function newCase(cat) {
     if (!(await leave())) return;
     resetWorkspace();
-    if (recent.includes(cat)) recent.splice(recent.indexOf(cat), 1);
-    recent.unshift(cat); recent.length = Math.min(3, recent.length);
     const c = D.newCase(cat + " " + D.showDate(D.today()), cat);
     V.setup = { c, a: {}, scroll: window.scrollY, trigger: document.activeElement?.id === "adikima" };
     if (!D.rule(c)) return startCase(V.setup);
@@ -9955,7 +9975,7 @@ window.D = {};
         render();
       } else {
         $("loading-docs")?.remove();
-        document.querySelectorAll(".route, .ad-karta, .xekinima button, #open-case").forEach(button => button.disabled = false);
+        document.querySelectorAll("button.route, .ad-karta, .xekinima button").forEach(button => button.disabled = false);
       }
       if (bad) toast("Δεν άνοιξαν " + bad + " από τα πρότυπα. Φόρτωσε ξανά τη σελίδα.", true);
     } catch (error) {
@@ -9966,6 +9986,10 @@ window.D = {};
         h("button", { class: "btn", onclick: () => location.reload() }, "Επαναφόρτωση"));
     }
   }
+  // Κρατάμε το τοπικό αντίγραφο πριν εμφανιστούν στοιχεία υπόθεσης.
+  const appDownload = location.protocol === "file:"
+    ? URL.createObjectURL(new Blob(["<!DOCTYPE html>\n", document.documentElement.outerHTML], {type:"text/html;charset=utf-8"}))
+    : "./index.html";
   start();
 })(window.D);
 </script>
