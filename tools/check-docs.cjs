@@ -44,36 +44,23 @@ const tableShape = {
   enorki: [1, 2, 4], diavivastiko_syllipsi: [1, 1, 2], enimerosi: [2, 2, 4],
   apati_astynomikos: [1, 2, 6], astynomikos: [1, 2, 6],
 };
-const centers = {
-  deltio: [4970], iatriki: [1400, 6050], apati_parochos: [6215],
-  diavivastiko_syllipsi: [6490], diavivastiko_agnostos: [6645], enimerosi: [2340],
-};
-const columnStops = {
-  akinitopoiisi: [4760], apati_astynomikos: [2364], apati_minysi: [2354],
-  apodosi: [2235], astynomikos: [1264], enorki: [2300], apologia: [3450, 2650, 3450, 2650],
-  listeia_astynomikos: [2239], listeia_enorki: [2140], reyma_astynomikos: [2070],
-  somatiki_erevna: [2438], syllipsi: [1570], endo_choris_orko: [3399],
-  nark_gnostopoiisi: [2350], deltio: [2162], apati_parochos: [5955],
-  iatriki: [5598, 4736, 5708], diavivastiko_agnostos: [6012, 4875, 5617],
-};
-function checkLayout(key, xml) {
-  if (columnStops[key]) {
-    const active = [...xml.matchAll(/<w:p\b[\s\S]*?<\/w:p>/g)].filter(([p]) => p.includes("<w:tab/>")).map(([p]) => p).join("");
-    const stops = [...active.matchAll(/<w:tab w:val="left" w:pos="(\d+)"/g)].map(m => Number(m[1]));
-    assert.deepEqual(stops, columnStops[key], key);
+const layoutTable = /<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="\d+"\/><w:jc w:val="center"\/><w:tblBorders><w:top w:val="nil"\/>[\s\S]*?<\/w:tbl>/g;
+function nativeTables(xml) {
+  for (const t of xml.match(layoutTable) || []) {
+    assert.match(t, /<w:tblLayout w:type="fixed"\/>/);
+    assert.doesNotMatch(t, /<w:(tab|noWrap|tcFitText)\b/);
+    const grid = [...t.matchAll(/<w:gridCol w:w="(\d+)"/g)].map(m=>m[1]);
+    for (const row of t.match(/<w:tr>.*?<\/w:tr>/gs))
+      assert.deepEqual([...row.matchAll(/<w:tcW w:w="(\d+)"/g)].map(m=>m[1]),grid);
   }
-  const shape = ["tbl", "tr", "tc"].map(tag => xml.split("<w:" + tag + ">").length - 1);
+  return xml.replace(layoutTable,"");
+}
+function checkLayout(key, xml) {
+  const shape = ["tbl", "tr", "tc"].map(tag => nativeTables(xml).split("<w:" + tag + ">").length - 1);
   assert.deepEqual(shape, tableShape[key] || [0, 0, 0], key);
   if (["apati_astynomikos", "reyma_astynomikos"].includes(key)) {
     assert.match(xml, /<w:body><w:tbl><w:tblPr><w:tblpPr /);
     assert.doesNotMatch(xml, /<w:txbxContent>/);
-  }
-  for (const pos of centers[key] || []) {
-    const stop = '<w:tab w:val="center" w:pos="' + pos + '"/>';
-    const rows = [...xml.matchAll(/<w:p\b[\s\S]*?<\/w:p>/g)].filter(([p]) => p.includes(stop));
-    assert.equal(rows.length, 2, key);
-    assert.match(rows[0][0], /<w:keepNext\/>/, key);
-    for (const [p] of rows) assert.equal(p.split("<w:tab/>").length - 1, centers[key].length, key);
   }
   if (key === "dikaiomata") {
     assert.match(xml, /<w:keepNext\/><w:keepLines\/>/);
@@ -91,9 +78,9 @@ async function checkForms() {
     const text = async values => {
       const bytes = await D.fillTemplate(await D.docOf(def), values);
       const xml = new TextDecoder().decode((await D.unzip(bytes)).find(f => f.name === "word/document.xml").data);
-      assert.deepEqual(["tbl", "tr", "tc"].map(tag => xml.split("<w:" + tag + ">").length - 1), [3, 18, 45], def.id);
+      assert.deepEqual(["tbl", "tr", "tc"].map(tag => nativeTables(xml).split("<w:" + tag + ">").length - 1), [3, 18, 45], def.id);
       // κάθε γεμάτο κελί των δύο πινάκων στοιχείων, εκτός από την περιγραφή, είναι κεντραρισμένο χωρίς κενά γύρω
-      const cells = xml.match(/<w:tbl>[\s\S]*?<\/w:tbl>/g).slice(1).join("").match(/<w:tc>[\s\S]*?<\/w:tc>/g).filter(x => x.replace(/<[^>]+>/g, "").trim());
+      const cells = nativeTables(xml).match(/<w:tbl>[\s\S]*?<\/w:tbl>/g).slice(1).join("").match(/<w:tc>[\s\S]*?<\/w:tc>/g).filter(x => x.replace(/<[^>]+>/g, "").trim());
       const loose = cells.filter(x => !/<w:vAlign w:val="center"\/>/.test(x) || !(x.match(/<w:p[ >][\s\S]*?<\/w:p>/g).every(p => /<w:jc w:val="center"\/>/.test(p) && !/^\s|\s$/.test(p.replace(/<[^>]+>/g, "")))));
       assert.ok(loose.length <= 1, loose.map(x => x.replace(/<[^>]+>/g, "")).join(" | "));
       return xml.replace(/<[^>]+>/g, "");
@@ -145,16 +132,7 @@ async function check() {
       assert.equal(downloads[i].blob, f.blob);
     });
   }
-  downloads.length = 0;
-  assert.deepEqual(await D.store.downloadZip(files, "Δοκιμή"), { n: 2, zip: true });
-  assert.equal(downloads.length, 1);
-  assert.equal(downloads[0].name, "Δοκιμή.zip");
-  assert.equal(downloads[0].blob.type, "application/zip");
-  const archive = await D.unzip(new Uint8Array(await downloads[0].blob.arrayBuffer()));
-  assert.deepEqual(archive.map(f => f.name), files.map(f => f.name + ".docx"));
-  for (const [i, f] of archive.entries()) {
-    assert.deepEqual(f.data, new Uint8Array(await files[i].blob.arrayBuffer()));
-  }
+  assert.equal(D.store.downloadZip, undefined);
   assert.equal(await D.loadReady(), 0);
   D.installAdditional(JSON.parse(html.match(/<script id="additional-forms" type="application\/json">(.*?)<\/script>/)[1]));
   for (const id of ["extra/inspection","extra/written"]) {
@@ -189,6 +167,70 @@ async function check() {
     assert.ok(!D.val(c,null,D.byId.get("case.attachments")).includes(def.entry.syn[0]));
   }
 
+  {
+    const c=D.newCase("Δοκιμή","Οδήγηση υπό την επήρεια αλκοόλ");
+    const d=c.docs.find(d=>D.docKind(c,d)==="akinitopoiisi");
+    c.vehicles=[{uid:"v1",plate:"TEST-1",owner:"Δοκιμή"}];
+    const def=D.docDef(c,d), get=()=>D.point(c,d,def,def.points.find(p=>p.free==="k3")).text;
+    assert.ok(get().includes("TEST-1"));
+    c.vehicles[0].plate="TEST-2";
+    assert.ok(get().includes("TEST-2"));
+    d.free.k3="Χειροκίνητη περιγραφή";
+    assert.equal(get(),d.free.k3);
+  }
+  const shapes={service:[1,2,4],traffic:[2,7,29],theft:[10,17,47],recovery:[0,0,0],blood:[2,2,4]};
+  for (const [kind,shape] of Object.entries(shapes)) {
+    const c=D.newCase("Δοκιμή","Κλοπή");
+    c.apantiseis={gnostos:true,syllipsi:true};
+    D.applyRules(c);
+    c.values={"time.report_date":"2026-03-05","time.incident_date_from":"2026-03-03",
+      "time.incident_time_from":"20:45","service.name":"Α.Τ. Δοκιμής","numbers.protocol":"TEST99"};
+    c.vehicles=[{uid:"A",plate:"ABC123",color:"μπλε",vin:"VIN123",owner:"Δοκιμή"}];
+    const d=D.addDoc(c,"extra/"+kind);
+    d.cheiro=true;
+    const def=D.docDef(c,d);
+    assert.ok(def,kind);
+    if (def.personRole) {
+      const person=D.newPerson();
+      person.values["complainant.surname"]="ΔΟΚΙΜΗ";
+      c.roles.complainant.push(person);
+      d.personRole="complainant";
+      d.who.complainant=[person.uid];
+    }
+    const values=()=>D.points(c,d,D.docDef(c,d)).map(x=>x.text);
+    if (def.personRole) assert.ok(values().includes("ΔΟΚΙΜΗ"));
+    if (def.vehicles) {
+      assert.ok(values().includes("ABC123"));
+      c.vehicles[0].plate="CHANGED";
+      assert.ok(values().includes("CHANGED"));
+      c.vehicles.unshift({uid:"B",plate:"NEW"});
+      assert.ok(!values().includes("NEW"));
+      if(kind==="traffic") {
+        d.vehicleIds=["B","A"];
+        assert.ok(values().indexOf("NEW")<values().indexOf("CHANGED"));
+      }
+      assert.ok(!D.linkIssues(c).some(x=>x.doc===d.uid));
+    }
+    const bytes=await D.fillTemplate(await D.docOf(def),values());
+    const parts=await D.unzip(bytes);
+    assert.ok(!parts.some(p=>p.name.includes("embeddings/")));
+    const xml=new TextDecoder().decode(parts.find(p=>p.name==="word/document.xml").data);
+    assert.deepEqual(["tbl","tr","tc"].map(tag=>nativeTables(xml).split("<w:"+tag+">").length-1),shape);
+    assert.doesNotMatch(xml,/[\ue5d0\ue5d1]|Καρδίτσας|43500\/5691|<w:object/);
+    if (def.vehicles) assert.match(xml,/CHANGED/);
+    if (kind==="blood") assert.match(xml,/TEST99/);
+    const copy=D.parseCase(JSON.stringify(c));
+    const saved=copy.docs.find(x=>x.uid===d.uid);
+    assert.deepEqual(D.points(copy,saved,D.docDef(copy,saved)).map(x=>x.text),values());
+    const list=()=>D.val(c,null,D.byId.get("case.attachments"));
+    assert.ok(list().includes(def.entry.syn[0]));
+    if (def.vehicles) {
+      c.vehicles=c.vehicles.filter(v=>v.uid!=="A");
+      assert.ok(D.linkIssues(c).some(x=>x.doc===d.uid && x.kind==="stop"));
+    }
+    d.on=false;
+    assert.ok(!list().includes(def.entry.syn[0]));
+  }
   for (const category of ["Κλοπή", "Διακίνηση ναρκωτικών"]) {
     const file = D.newCase("Δοκιμή", category);
     file.apantiseis = { syllipsi:true, gnostos:true, katasxesi:true, apodosi:true };
@@ -254,6 +296,22 @@ async function check() {
     const bytes = await D.fillTemplate(await D.docOf(def),values);
     const part = (await D.unzip(bytes)).find(x=>x.name==="word/document.xml");
     assert.doesNotMatch(new TextDecoder().decode(part.data),/[\ue5d0\ue5d1]/);
+  }
+  // Check real exports with long unbroken words and multi-line prose.
+  const editable = [...new Map(D.templates.map(t=>[t.id.split("/").at(-1),t])).values(),
+    ...D.worksheets.filter(t=>!t.palio), ...D.additional.values()];
+  for (const def of editable) {
+    const key = def.id.split("/").at(-1);
+    const values = def.points.map((_,i)=>"Μ".repeat(145)+"\n"+"Δοκιμή ".repeat(35)+"END_"+i+"_");
+    const bytes = await D.fillTemplate(await D.docOf(def),values);
+    const xml = new TextDecoder().decode((await D.unzip(bytes)).find(x=>x.name==="word/document.xml").data);
+    nativeTables(xml);
+    assert.equal(xml.split("<w:tbl>").length,xml.split('<w:tblLayout w:type="fixed"/>').length,key);
+    assert.doesNotMatch(xml, /w:hRule="exact"|<w:(noWrap|tcFitText)\b/,key);
+    const expected = {apologia:2, iatriki:2, endo_choris_orko:2, apoleia:3,
+      anevresi:3, traffic:3, diavivastiko_syllipsi:0, enimerosi:0, vas:0, inspection:0, theft:0};
+    assert.equal((xml.match(layoutTable)||[]).length,expected[key] ?? 1,key);
+    for (const i of values.keys()) assert.ok(xml.includes("END_"+i+"_"),key+" "+i);
   }
   const store = D.store;
   const previous = { name: "original" }, entries = [{ id: "original" }];
@@ -351,6 +409,6 @@ async function check() {
   a.values["time.doc_start_time"] = "10:10";
   assert.deepEqual(warnings(), []);
   assert.equal(b.values["time.doc_start_time"], "10:00");
-  console.log(count, "answer combinations,", tested.size, "DOCX templates, timing checks passed");
+  console.log(count, "answer combinations,", tested.size, "case templates,", D.additional.size, "additional forms, timing checks passed");
 }
 check().catch(error => { console.error(error); process.exitCode = 1; });

@@ -98,7 +98,8 @@ def main():
         return
     s = s[:a] + json.dumps({"pedia": pedia, "periptoseis": per}, ensure_ascii=False, indent=1).replace("</", "<\\/") + s[end:]
     xrisi = [[keys.index(e["protypo"]), e["id"], r["adikima"]] for r in per for e in r["eggrafa"]]
-    block = "window.ETOIMA = " + json.dumps([base64.b64encode(raw[k]).decode() for k in keys]) + ";\nwindow.XRISI = " + json.dumps(xrisi, ensure_ascii=False) + ";\nwindow.DILOSEIS = " + json.dumps([[keys.index(k), i, c] for k, i, c in kanones.DILOSEIS], ensure_ascii=False) + ";"
+    import word_layout
+    block = "window.ETOIMA = " + json.dumps([base64.b64encode(word_layout.template(raw[k])).decode() for k in keys]) + ";\nwindow.XRISI = " + json.dumps(xrisi, ensure_ascii=False) + ";\nwindow.DILOSEIS = " + json.dumps([[keys.index(k), i, c] for k, i, c in kanones.DILOSEIS], ensure_ascii=False) + ";"
     s, n = re.subn(r"window\.ETOIMA = \[.*?\];(?:\nwindow\.XRISI = \[.*?\]\];)?(?:\nwindow\.DILOSEIS = \[.*?\]\];)?", lambda m: block, s, count=1, flags=re.S)
     assert n == 1
     # Η σελίδα τρέχει μόνο κώδικα με εγκεκριμένο αποτύπωμα (Content-Security-Policy). Μετά από κάθε αλλαγή στο index.html πρέπει να ξανατρέχει αυτό.

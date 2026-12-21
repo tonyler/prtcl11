@@ -126,6 +126,9 @@ if __name__=="__main__":
     # Pass DOCX conversions in the order Δ-21, Δ-2β, Δ-16, ΤΡ-14α, Α-31, recovery, blood.
     from case_forms import FORMS, build_case_form
     forms.extend(build_case_form(src,spec) for src,spec in zip(sys.argv[3:],FORMS,strict=True))
+    import word_layout
+    for form in forms:
+        form["data"]=base64.b64encode(word_layout.docx(form["id"],base64.b64decode(form["data"]))).decode()
     path=Path(__file__).resolve().parents[1]/"index.html"
     s=path.read_text()
     block='<script id="additional-forms" type="application/json">'+json.dumps(forms,ensure_ascii=False)+'</script>'
