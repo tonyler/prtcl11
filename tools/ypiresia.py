@@ -69,8 +69,10 @@ def main():
             for i, data in parts:
                 z.writestr(i, data)
     index.write_text(s, encoding="utf-8", newline="\n")
-    with zipfile.ZipFile(APP / "Dikografies.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        z.write(index, "Dikografies.html")
+    paki = APP / "Dikografies.zip"
+    if paki.exists():
+        with zipfile.ZipFile(paki, "w", zipfile.ZIP_DEFLATED) as z:
+            z.write(index, "Dikografies.html")
     print(f"✔ {y['Υπηρεσία']}: εφαρμογή και {len(etoima)} έντυπα")
     kena = [k for k, v in y.items() if not v]
     if kena:
