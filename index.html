@@ -6,7 +6,7 @@
 <meta name="theme-color" media="(max-width: 700px)" content="#281a37">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-hPn2VtkFq18CQKcwrHAdlH8wSS1Y4cF7RvY5HTekmUE=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-ZWP/Au/n9mCGCX6rTn0ye5w9TmOxaKE/nv7cDgbJr0M=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-pa+mm1DkdOMafffVC46hZ2VywiwSgP1RygY1/pGSZPk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-84d3GN3tMJQzLOn++OHhQZ8Umbws5vyaECyrCnqARTs=' 'sha256-vm1ZW9YvU7LT7CC8VenYB9lMXzt+LN9uGnNM609gX68=' 'sha256-K333SDwGHy/8B0R/PN32QSnCWFldA7wYaSoRcfcS3oA=' 'sha256-EvpWiIa+fDZWLR/NwBqqtWco+Flq8Tc02g/zbSzzijU=' 'sha256-hPn2VtkFq18CQKcwrHAdlH8wSS1Y4cF7RvY5HTekmUE=' 'sha256-K1zDWF9EdjWsW0Z7rbr/WK+Y1rgDGrk+3B5pBEDaw0c=' 'sha256-uVmYFBScMg7W4zx5ZJETKFQAy2Irjq2ntMIjmmDO2d8=' 'sha256-HeRcnZJ8iY688n0ogPiIyDD8pTbI3NoB3H0qnaEdZ40=' 'sha256-e5pK1qeN5lnJOozsFnxj5iDL/D6Frn/ASZg2sqfEq/0=' 'sha256-13IM2MDCDaOJtcyyv7WbmWgIRnTu1M9CbFTbIWqGykw=' 'sha256-ZWP/Au/n9mCGCX6rTn0ye5w9TmOxaKE/nv7cDgbJr0M=' 'sha256-1ac+X98CSZvwvO2tpsDKxve8A9G7KTnT/8ZyVMXobJc=' 'sha256-Mv4r5y1YOVrhauMI82eIZYVa0NDJ8gvhMK6rD021pAI=' 'sha256-CubIGjF2j6XQXbG50bJDlAaGPYYZlBR4fFGXITXrupM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="ekdosi" content="2.0">
 <title>Δικογραφίες</title>
 <link rel="icon" href="data:,">
@@ -8916,7 +8916,7 @@ window.D = {};
   let undoDoc = null, formMode = false, sheet = null;
   function resetWorkspace() {
     positions.clear(); undoDoc = null; V.goto = null; V.downloaded = false;
-    formMode = window.matchMedia?.("(max-width: 700px)").matches || false;
+    formMode = false;
   }
   // One history entry for the workspace. No case data in the URL or history.
   function syncHistory() {
